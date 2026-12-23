@@ -1,251 +1,254 @@
+
 # RAG API
 
-A Retrieval-Augmented Generation (RAG) project built with Python, Sentence Transformers, PostgreSQL, pgvector, and Google Gemini.
+A Retrieval-Augmented Generation (RAG) API built with Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, and Google Gemini.
 
-The project extracts text from PDF documents, splits the content into meaningful chunks, generates multilingual vector embeddings, stores them in PostgreSQL, and retrieves relevant information using semantic search. Retrieved context is then passed to Google Gemini to generate grounded answers with source references.
-
-## Technologies Used
-
-- Python 3.12
-- Sentence Transformers
-- `paraphrase-multilingual-MiniLM-L12-v2`
-- NumPy
-- PostgreSQL 16
-- pgvector
-- Psycopg 3
-- Docker Compose
-- Google Gemini API (`google-genai`)
-- python-dotenv
-- Pytest
-- Ruff
+The system ingests PDF documents, converts their content into vector embeddings, stores them in PostgreSQL, retrieves relevant information through semantic search, and generates context-grounded answers using an LLM.
 
 ## Architecture
 
-```text
-PDF Documents
-      |
-      v
-PDF Text Extraction
-      |
-      v
-Section-Aware Text Chunking
-      |
-      v
-Embedding Generation
-      |
-      v
-PostgreSQL + pgvector
-      |
-      v
-Semantic Search
-      |
-      v
-Relevant Context Retrieval
-      |
-      v
-RAG Pipeline
-      |
-      v
-Google Gemini
-      |
-      v
-Grounded Answer + Sources
-```
+The application consists of two main pipelines:
+
+### 1. Document Ingestion Pipeline
+
+1. Upload a PDF document through the API.
+2. Validate the file type, size, and PDF structure.
+3. Extract text from each page.
+4. Split extracted text into overlapping chunks.
+5. Generate multilingual embeddings.
+6. Store document metadata and chunks in PostgreSQL with pgvector.
+
+### 2. Question Answering Pipeline
+
+1. Receive a user question.
+2. Generate an embedding for the question.
+3. Retrieve the most relevant chunks using vector similarity search.
+4. Construct a context from retrieved documents.
+5. Send the question and context to Google Gemini.
+6. Return the generated answer with source metadata.
+
+## Tech Stack
+
+- Python
+- FastAPI
+- PostgreSQL
+- pgvector
+- Sentence Transformers
+- Google Gemini API
+- PyTorch
+- NumPy
+- Psycopg
+- PyPDF
+- Pydantic
+- Pytest
+- Ruff
+- Docker
+
+## Embedding Model
+
+`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`
+
+- Multilingual embedding model
+- Vector dimension: 384
+- Cosine similarity for semantic retrieval
 
 ## Project Structure
 
 ```text
 rag-api/
-|
-|-- data/
-|   `-- chunks.json
-|
-|-- eval/
-|   `-- results_generation.json
-|
-|-- notes/
-|   `-- rag_v1.md
-|
-|-- prompts/
-|   `-- rag_v1.txt
-|
-|-- sql/
-|   `-- init.sql
-|
-|-- tests/
-|   |-- test_chunking.py
-|   |-- test_rag.py
-|   `-- test_similarity.py
-|
-|-- .gitignore
-|-- chunking.py
-|-- pdf_reader.py
-|-- embed.py
-|-- similarity.py
-|-- store.py
-|-- search.py
-|-- llm.py
-|-- rag.py
-|-- eval_rag.py
-|-- docker-compose.yml
-|-- requirements.txt
-`-- README.md
+├── sql/
+│   └── init.sql
+├── tests/
+│   └── test_api.py
+├── eval/
+│   └── results_generation.json
+├── chunking.py
+├── database.py
+├── embed.py
+├── llm.py
+├── main.py
+├── rag.py
+├── schemas.py
+├── search.py
+├── store.py
+├── eval_rag.py
+├── requirements.txt
+├── .env.example
+└── README.md
 ```
 
-## Installation
+## Setup
 
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/alvanoghlu/rag-api.git
 cd rag-api
 ```
 
-Create and activate a virtual environment:
+### 2. Create a virtual environment
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install dependencies:
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Environment Configuration
+### 4. Configure environment variables
 
 Create a `.env` file in the project root:
 
 ```env
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/ragdb
 GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-The API key is loaded using `python-dotenv`.
+Never commit your `.env` file or expose your API key.
 
-**Important:** Never commit your `.env` file or expose your API key.
+### 5. Start PostgreSQL with pgvector
 
-## PDF Processing
-
-Place your PDF documents inside:
-
-```text
-data/pdfs/
-```
-
-Extract text and generate chunks:
+Start the database using Docker Compose:
 
 ```bash
-python pdf_reader.py
+docker compose up -d db
 ```
 
-The extracted chunks are saved in:
-
-```text
-data/chunks.json
-```
-
-### Chunking Configuration
-
-The default chunking configuration uses:
-
-- Chunk size: 500 characters
-- Overlap: 50 characters
-- Section-aware splitting for numbered document sections
-- Word-boundary preservation
-- Small trailing chunk merging
-
-Section-aware chunking keeps related information together and helps improve retrieval quality.
-
-## Database Setup
-
-Start PostgreSQL with pgvector:
-
-```bash
-docker compose up -d
-```
-
-Initialize the database:
+Initialize the database schema:
 
 ```bash
 docker compose exec -T db psql -U postgres -d ragdb < sql/init.sql
 ```
 
-The database contains a `chunks` table with the following columns:
+## Running the API
 
-- `id`
-- `content`
-- `source`
-- `page`
-- `embedding` (`VECTOR(384)`)
-
-## Generate and Store Embeddings
-
-Generate embeddings and store them in PostgreSQL:
+Start the FastAPI application:
 
 ```bash
-python store.py
+uvicorn main:app --reload
 ```
 
-The project uses the multilingual MiniLM model to generate 384-dimensional embeddings.
-
-The embedding model is loaded locally, so its files must be available in the local Hugging Face cache.
-
-## Semantic Search
-
-Run semantic search:
-
-```bash
-python search.py
-```
-
-The search process:
-
-1. Converts the user query into an embedding.
-2. Compares it with stored document embeddings.
-3. Calculates cosine distance using pgvector.
-4. Retrieves the top 5 most relevant chunks.
-
-The database uses an HNSW index with cosine distance for approximate nearest neighbor search.
-
-## RAG Pipeline
-
-The RAG pipeline combines semantic retrieval with LLM-based answer generation.
-
-The process:
-
-1. Receives a user question.
-2. Retrieves relevant document chunks from PostgreSQL.
-3. Builds a context from the retrieved chunks.
-4. Loads the system prompt from `prompts/rag_v1.txt`.
-5. Sends the question and context to Google Gemini.
-6. Returns the generated answer and source metadata.
-
-The system prompt instructs the model to:
-
-- Answer using only the retrieved context.
-- Avoid inventing information.
-- Return `I don't know.` when the context is insufficient.
-- Include relevant source filenames and page numbers.
-
-## LLM Integration
-
-Google Gemini is integrated through the `google-genai` SDK.
-
-Configuration is managed using environment variables:
-
-- `GEMINI_API_KEY`
-- `GEMINI_MODEL`
-
-The current model is:
+The API will be available at:
 
 ```text
-gemini-3.5-flash-lite
+http://127.0.0.1:8000
 ```
 
-The integration uses a low thinking level to reduce unnecessary reasoning overhead.
+Interactive Swagger documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+## API Endpoints
+
+### 1. Health Check
+
+**GET /**
+
+Checks whether the API is running.
+
+Example response:
+
+```json
+{
+  "status": "ok",
+  "message": "RAG API is running."
+}
+```
+
+### 2. Document Ingestion
+
+**POST /ingest**
+
+Uploads a PDF document, extracts its text, generates chunks and embeddings, and stores the document and its chunks in PostgreSQL.
+
+Validation rules:
+
+- PDF files only.
+- Maximum file size: 10 MB.
+- Empty files are rejected.
+- Invalid and encrypted PDFs are rejected.
+- PDFs without extractable text are rejected.
+
+Example request:
+
+```bash
+curl -X POST "http://127.0.0.1:8000/ingest" \
+  -F "file=@company_policy.pdf"
+```
+
+Example response:
+
+```json
+{
+  "document_id": 1,
+  "filename": "company_policy.pdf",
+  "chunks_created": 5
+}
+```
+
+### 3. Ask a Question
+
+**POST /ask**
+
+Accepts a question, retrieves relevant document chunks, and generates an answer using Google Gemini.
+
+Example request:
+
+```json
+{
+  "question": "What are the rules for remote work?"
+}
+```
+
+Example response:
+
+```json
+{
+  "answer": "Employees may request remote-working days subject to manager approval.",
+  "sources": [
+    {
+      "source": "company_policy.pdf",
+      "page": 1
+    }
+  ]
+}
+```
+
+The actual answer and sources depend on the uploaded documents and retrieved context.
+
+## Database Schema
+
+### documents
+
+Stores metadata about uploaded PDF documents.
+
+| Column | Type | Description |
+|---|---|---|
+| id | BIGSERIAL | Primary key |
+| filename | TEXT | Uploaded PDF filename |
+| created_at | TIMESTAMPTZ | Upload timestamp |
+
+### chunks
+
+Stores extracted document chunks and their embeddings.
+
+| Column | Type | Description |
+|---|---|---|
+| id | BIGSERIAL | Primary key |
+| document_id | BIGINT | Reference to documents.id |
+| content | TEXT | Extracted text chunk |
+| source | TEXT | Original filename |
+| page | INTEGER | Source page number |
+| embedding | VECTOR(384) | Text embedding |
+
+The `document_id` foreign key uses `ON DELETE CASCADE`, so deleting a document also deletes its associated chunks.
 
 ## Evaluation
 
@@ -262,7 +265,7 @@ The evaluation checks:
 - Whether the model returns `I don't know.` when information is unavailable.
 - Response latency.
 
-The evaluation results are saved in:
+Evaluation results are saved in:
 
 ```text
 eval/results_generation.json
@@ -300,13 +303,14 @@ Current test coverage includes:
 - Text chunking
 - Section-aware chunking
 - RAG context construction
-- XML character escaping
 - Prompt loading
 - RAG answer generation
 - Input validation
 - Vector similarity calculations
+- FastAPI endpoint behavior
+- API error handling
 
-Latest test result: **22 tests passed.**
+Latest test result: **25 tests passed.**
 
 ## Current Features
 
@@ -322,12 +326,15 @@ Latest test result: **22 tests passed.**
 - Source metadata in generated answers
 - Unanswerable question handling
 - RAG generation evaluation
-- Unit testing with Pytest
+- FastAPI REST API
+- PDF document ingestion endpoint
+- Question-answering endpoint
+- Document and chunk relationship management
+- Unit and API testing with Pytest
 - Code quality checks with Ruff
 
 ## Future Improvements
 
-- FastAPI REST endpoints
 - Metadata filtering
 - Improved retrieval evaluation
 - Hybrid search (keyword + vector search)

@@ -1,9 +1,8 @@
 import psycopg
 from pgvector.psycopg import register_vector
 
+from database import DATABASE_URL
 from embed import embed
-
-DATABASE_URL = "postgresql://postgres:postgres@localhost:5432/ragdb"
 
 
 def search(query: str, limit: int = 5):
