@@ -1,6 +1,7 @@
 from html import escape
 from pathlib import Path
 
+from llm import ask_gemini
 from search import search
 
 PROMPT_PATH = Path(__file__).parent / "prompts" / "rag_v1.txt"
@@ -29,23 +30,14 @@ def build_context(results: list[tuple]) -> str:
     return "<context>\n" + "\n".join(chunks) + "\n</context>"
 
 
-def fake_ask(system_prompt: str, user_prompt: str) -> str:
-    """
-    Offline placeholder for a real LLM call.
-    It verifies pipeline integration, not answer quality.
-    """
-    return (
-        "OFFLINE MOCK: LLM generation was skipped. "
-        "The retrieved context was prepared successfully."
-    )
-
-
 def answer(question: str, k: int = 5) -> dict:
     if not question.strip():
         raise ValueError("Question cannot be empty.")
 
     if k < 1:
         raise ValueError("k must be at least 1.")
+
+    question = question.strip()
 
     results = search(question, limit=k)
 
@@ -56,7 +48,7 @@ def answer(question: str, k: int = 5) -> dict:
         f"Question:\n{question}\n\nUse the following context to answer:\n{context}"
     )
 
-    generated_answer = fake_ask(system_prompt, user_prompt)
+    generated_answer = ask_gemini(system_prompt, user_prompt)
 
     sources = []
     seen_sources = set()

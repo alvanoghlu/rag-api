@@ -6,3 +6,6 @@ __pycache__/
 .vscode/
 .idea/
 data/pdfs/
+.env
+.env.*
+!.env.example

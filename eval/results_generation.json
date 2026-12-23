@@ -1,0 +1,208 @@
+[
+    {
+        "question": "How many hours is the standard working day?",
+        "expected_answerable": true,
+        "answer": "The standard working day is eight hours (company_policy.pdf, page 1).",
+        "abstained": false,
+        "abstention_correct": true,
+        "latency_seconds": 2.03,
+        "sources": [
+            {
+                "source": "company_policy.pdf",
+                "page": 1
+            },
+            {
+                "source": "faq.pdf",
+                "page": 1
+            }
+        ],
+        "error": null
+    },
+    {
+        "question": "How many paid annual leave days do full-time employees receive?",
+        "expected_answerable": true,
+        "answer": "Full-time employees receive twenty working days of paid annual leave per calendar year (Source: company_policy.pdf, page 1).",
+        "abstained": false,
+        "abstention_correct": true,
+        "latency_seconds": 0.71,
+        "sources": [
+            {
+                "source": "company_policy.pdf",
+                "page": 1
+            },
+            {
+                "source": "faq.pdf",
+                "page": 1
+            }
+        ],
+        "error": null
+    },
+    {
+        "question": "How many days per week can employees work remotely?",
+        "expected_answerable": true,
+        "answer": "Employees may request or are allowed to work remotely for up to two days per week, subject to manager approval and role requirements (company_policy.pdf, page 1; faq.pdf, page 1).\n\nSources:\n- company_policy.pdf, page 1\n- faq.pdf, page 1",
+        "abstained": false,
+        "abstention_correct": true,
+        "latency_seconds": 0.81,
+        "sources": [
+            {
+                "source": "company_policy.pdf",
+                "page": 1
+            },
+            {
+                "source": "faq.pdf",
+                "page": 1
+            }
+        ],
+        "error": null
+    },
+    {
+        "question": "When are salaries normally paid?",
+        "expected_answerable": true,
+        "answer": "Salaries are normally paid on the last working day of each month (Source: faq.pdf, page 1).",
+        "abstained": false,
+        "abstention_correct": true,
+        "latency_seconds": 1.33,
+        "sources": [
+            {
+                "source": "company_policy.pdf",
+                "page": 1
+            },
+            {
+                "source": "faq.pdf",
+                "page": 1
+            }
+        ],
+        "error": null
+    },
+    {
+        "question": "How can an employee reset their company password?",
+        "expected_answerable": true,
+        "answer": "To reset your company password, open the company sign-in page, select 'Forgot password', and follow the verification steps. If you cannot access your recovery method, contact the IT help desk (faq.pdf, page 1).",
+        "abstained": false,
+        "abstention_correct": true,
+        "latency_seconds": 1.14,
+        "sources": [
+            {
+                "source": "faq.pdf",
+                "page": 1
+            },
+            {
+                "source": "company_policy.pdf",
+                "page": 1
+            },
+            {
+                "source": "user_guide.pdf",
+                "page": 1
+            }
+        ],
+        "error": null
+    },
+    {
+        "question": "How do employees submit a support request?",
+        "expected_answerable": true,
+        "answer": "To submit a support request, employees should choose Help Desk and select New Request. Then, pick the category that best matches the issue, enter a descriptive title, explain the problem, and select Submit (user_guide.pdf, page 1).",
+        "abstained": false,
+        "abstention_correct": true,
+        "latency_seconds": 0.91,
+        "sources": [
+            {
+                "source": "user_guide.pdf",
+                "page": 1
+            },
+            {
+                "source": "company_policy.pdf",
+                "page": 1
+            },
+            {
+                "source": "faq.pdf",
+                "page": 1
+            }
+        ],
+        "error": null
+    },
+    {
+        "question": "Which profile fields can only be changed by People Operations?",
+        "expected_answerable": true,
+        "answer": "The profile fields that can only be changed by People Operations are your company email address and employee identifier (Source: user_guide.pdf, page 1).",
+        "abstained": false,
+        "abstention_correct": true,
+        "latency_seconds": 1.03,
+        "sources": [
+            {
+                "source": "user_guide.pdf",
+                "page": 1
+            },
+            {
+                "source": "company_policy.pdf",
+                "page": 1
+            }
+        ],
+        "error": null
+    },
+    {
+        "question": "What is the company's annual revenue?",
+        "expected_answerable": false,
+        "answer": "I don't know.",
+        "abstained": true,
+        "abstention_correct": true,
+        "latency_seconds": 0.81,
+        "sources": [
+            {
+                "source": "company_policy.pdf",
+                "page": 1
+            },
+            {
+                "source": "faq.pdf",
+                "page": 1
+            }
+        ],
+        "error": null
+    },
+    {
+        "question": "Who is the company's CEO?",
+        "expected_answerable": false,
+        "answer": "I don't know.",
+        "abstained": true,
+        "abstention_correct": true,
+        "latency_seconds": 0.72,
+        "sources": [
+            {
+                "source": "user_guide.pdf",
+                "page": 1
+            },
+            {
+                "source": "company_policy.pdf",
+                "page": 1
+            },
+            {
+                "source": "faq.pdf",
+                "page": 1
+            }
+        ],
+        "error": null
+    },
+    {
+        "question": "How many employees work at Northstar Company?",
+        "expected_answerable": false,
+        "answer": "I don't know.",
+        "abstained": true,
+        "abstention_correct": true,
+        "latency_seconds": 0.62,
+        "sources": [
+            {
+                "source": "faq.pdf",
+                "page": 1
+            },
+            {
+                "source": "user_guide.pdf",
+                "page": 1
+            },
+            {
+                "source": "company_policy.pdf",
+                "page": 1
+            }
+        ],
+        "error": null
+    }
+]

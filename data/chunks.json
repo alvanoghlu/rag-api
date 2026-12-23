@@ -1,51 +1,71 @@
 [
     {
-        "text": "Northstar Company Policy\nTraining sample document for practicing PDF text extraction, chunking, and metadata handling.\n1. Working Hours\nThe standard working day is eight hours, from 9:00 AM to 5:00 PM, Monday through Friday. Employees\nshould notify their manager if they expect to arrive late.\nA lunch break of one hour is provided. Teams may agree on a different schedule when business needs\nrequire it.\n2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calend",
+        "text": "Northstar Company Policy\nTraining sample document for practicing PDF text extraction, chunking, and metadata handling.",
         "source": "company_policy.pdf",
         "page": 1
     },
     {
-        "text": "wenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement.\n3. Remote Work\nEmployees may request up to two remote-working days per week, subject to manager approval and role\nrequirements.\nEmployees working remotely must protect confidential information a",
+        "text": "1. Working Hours\nThe standard working day is eight hours, from 9:00 AM to 5:00 PM, Monday through Friday. Employees\nshould notify their manager if they expect to arrive late.\nA lunch break of one hour is provided. Teams may agree on a different schedule when business needs\nrequire it.",
         "source": "company_policy.pdf",
         "page": 1
     },
     {
-        "text": "g remotely must protect confidential information and remain reachable during agreed\nworking hours.\n4. Information Security\nCompany documents must be stored only in approved company systems. Employees must not share\npasswords or customer information with unauthorized people.\nLost devices or suspected security incidents must be reported to the IT team immediately.",
+        "text": "2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement.",
         "source": "company_policy.pdf",
         "page": 1
     },
     {
-        "text": "Northstar Employee FAQ\nTraining sample document for practicing PDF text extraction, chunking, and metadata handling.\nHow do I request annual leave?\nSubmit a leave request to your direct manager at least ten working days before the planned start date.\nWait for written approval before making non-refundable travel arrangements.\nWhen is payday?\nSalaries are normally paid on the last working day of each month. If the scheduled date falls on a public\nholiday, payment is usually made on the preceding w",
+        "text": "3. Remote Work\nEmployees may request up to two remote-working days per week, subject to manager approval and role\nrequirements.\nEmployees working remotely must protect confidential information and remain reachable during agreed\nworking hours.",
+        "source": "company_policy.pdf",
+        "page": 1
+    },
+    {
+        "text": "4. Information Security\nCompany documents must be stored only in approved company systems. Employees must not share\npasswords or customer information with unauthorized people.\nLost devices or suspected security incidents must be reported to the IT team immediately.",
+        "source": "company_policy.pdf",
+        "page": 1
+    },
+    {
+        "text": "Northstar Employee FAQ\nTraining sample document for practicing PDF text extraction, chunking, and metadata handling.\nHow do I request annual leave?\nSubmit a leave request to your direct manager at least ten working days before the planned start date.\nWait for written approval before making non-refundable travel arrangements.\nWhen is payday?\nSalaries are normally paid on the last working day of each month. If the scheduled date falls on a public\nholiday, payment is usually made on the preceding",
         "source": "faq.pdf",
         "page": 1
     },
     {
-        "text": "oliday, payment is usually made on the preceding working day.\nHow can I reset my company password?\nOpen the company sign-in page and select 'Forgot password'. Follow the verification steps. If you cannot\naccess your recovery method, contact the IT help desk.\nWho should I contact about payroll errors?\nSend a message to the People Operations team with the pay period and a short description of the issue.\nDo not send your password or full payment-card details.\nCan I work remotely?\nRemote work may be",
+        "text": "holiday, payment is usually made on the preceding working day.\nHow can I reset my company password?\nOpen the company sign-in page and select 'Forgot password'. Follow the verification steps. If you cannot\naccess your recovery method, contact the IT help desk.\nWho should I contact about payroll errors?\nSend a message to the People Operations team with the pay period and a short description of the issue.\nDo not send your password or full payment-card details.\nCan I work remotely?\nRemote work may",
         "source": "faq.pdf",
         "page": 1
     },
     {
-        "text": "d details.\nCan I work remotely?\nRemote work may be available for up to two days per week when approved by your manager. Some roles\nmay require more frequent on-site attendance.",
+        "text": "details.\nCan I work remotely?\nRemote work may be available for up to two days per week when approved by your manager. Some roles\nmay require more frequent on-site attendance.",
         "source": "faq.pdf",
         "page": 1
     },
     {
-        "text": "Northstar Internal Portal User Guide\nTraining sample document for practicing PDF text extraction, chunking, and metadata handling.\n1. Signing In\nOpen the Northstar internal portal in your browser. Enter your company email address and password, then\ncomplete multi-factor authentication if prompted.\nIf sign-in fails, check that Caps Lock is off and that your device has an internet connection.\n2. Finding Documents\nSelect the Documents tab from the main navigation. Use the search field to find a doc",
+        "text": "Northstar Internal Portal User Guide\nTraining sample document for practicing PDF text extraction, chunking, and metadata handling.",
         "source": "user_guide.pdf",
         "page": 1
     },
     {
-        "text": "ain navigation. Use the search field to find a document by title or\nkeyword.\nUse the department filter to narrow results. Select a document title to open its details and view its current\nversion.\n3. Submitting a Support Request\nChoose Help Desk and select New Request. Pick the category that best matches your issue, enter a\ndescriptive title, and explain the problem.\nAttach a screenshot only if it does not contain passwords, personal financial information, or other\nconfidential data. Select Submi",
+        "text": "1. Signing In\nOpen the Northstar internal portal in your browser. Enter your company email address and password, then\ncomplete multi-factor authentication if prompted.\nIf sign-in fails, check that Caps Lock is off and that your device has an internet connection.",
         "source": "user_guide.pdf",
         "page": 1
     },
     {
-        "text": "ormation, or other\nconfidential data. Select Submit to create the request.\n4. Updating Your Profile\nOpen your profile menu and select My Profile. You can update your phone extension, preferred display\nname, and notification settings.\nSome fields, including your company email address and employee identifier, can only be changed by\nPeople Operations.\n5. Signing Out\nSelect your profile menu and choose Sign Out. On a shared computer, close the browser after signing out.",
+        "text": "2. Finding Documents\nSelect the Documents tab from the main navigation. Use the search field to find a document by title or\nkeyword.\nUse the department filter to narrow results. Select a document title to open its details and view its current\nversion.",
         "source": "user_guide.pdf",
         "page": 1
     },
     {
-        "text": "r after signing out.",
+        "text": "3. Submitting a Support Request\nChoose Help Desk and select New Request. Pick the category that best matches your issue, enter a\ndescriptive title, and explain the problem.\nAttach a screenshot only if it does not contain passwords, personal financial information, or other\nconfidential data. Select Submit to create the request.",
+        "source": "user_guide.pdf",
+        "page": 1
+    },
+    {
+        "text": "4. Updating Your Profile\nOpen your profile menu and select My Profile. You can update your phone extension, preferred display\nname, and notification settings.\nSome fields, including your company email address and employee identifier, can only be changed by\nPeople Operations.",
+        "source": "user_guide.pdf",
+        "page": 1
+    },
+    {
+        "text": "5. Signing Out\nSelect your profile menu and choose Sign Out. On a shared computer, close the browser after signing out.",
         "source": "user_guide.pdf",
         "page": 1
     }
