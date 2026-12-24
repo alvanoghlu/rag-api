@@ -1,3 +1,4 @@
+import logging
 from io import BytesIO
 
 import psycopg
@@ -8,6 +9,8 @@ from pypdf import PdfReader
 from chunking import chunk_text
 from database import DATABASE_URL
 from schemas import AskRequest, AskResponse
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="RAG API",
@@ -91,6 +94,8 @@ def ingest(file: UploadFile = File(...)):  # noqa: B008
         raise
 
     except Exception as exc:
+        logger.exception("PDF text extraction failed.")
+
         raise HTTPException(
             status_code=422,
             detail="Unable to read or extract text from the PDF.",
@@ -102,11 +107,10 @@ def ingest(file: UploadFile = File(...)):  # noqa: B008
             detail="No extractable text found in the PDF.",
         )
 
-    texts = [item["text"] for item in chunks_data]
-
     try:
         from embed import embed
 
+        texts = [item["text"] for item in chunks_data]
         embeddings = embed(texts)
 
         records = [
@@ -131,12 +135,22 @@ def ingest(file: UploadFile = File(...)):  # noqa: B008
                     """
                     INSERT INTO documents (filename)
                     VALUES (%s)
+                    ON CONFLICT (filename)
+                    DO UPDATE SET created_at = NOW()
                     RETURNING id
                     """,
                     (filename,),
                 )
 
                 document_id = cursor.fetchone()[0]
+
+                cursor.execute(
+                    """
+                    DELETE FROM chunks
+                    WHERE document_id = %s
+                    """,
+                    (document_id,),
+                )
 
                 cursor.executemany(
                     """
@@ -162,6 +176,8 @@ def ingest(file: UploadFile = File(...)):  # noqa: B008
                 )
 
     except Exception as exc:
+        logger.exception("Document ingestion failed.")
+
         raise HTTPException(
             status_code=500,
             detail="Document ingestion failed.",
@@ -181,6 +197,8 @@ def ask(request: AskRequest):
         return result
 
     except Exception as exc:
+        logger.exception("RAG answer generation failed.")
+
         raise HTTPException(
             status_code=502,
             detail="The RAG answer generation service failed.",

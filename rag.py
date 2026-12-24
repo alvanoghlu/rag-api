@@ -2,9 +2,10 @@ from html import escape
 from pathlib import Path
 
 from llm import ask_gemini
+from schemas import GeneratedRAGAnswer
 from search import search
 
-PROMPT_PATH = Path(__file__).parent / "prompts" / "rag_v1.txt"
+PROMPT_PATH = Path(__file__).parent / "prompts" / "rag_v3.txt"
 
 
 def load_system_prompt() -> str:
@@ -30,7 +31,41 @@ def build_context(results: list[tuple]) -> str:
     return "<context>\n" + "\n".join(chunks) + "\n</context>"
 
 
-def answer(question: str, k: int = 5) -> dict:
+def validate_sources(
+    generated_sources: list,
+    results: list[tuple],
+) -> list[dict]:
+    allowed_sources = {
+        (source, page)
+        for content, source, page, distance in results
+        if source is not None and page is not None
+    }
+
+    validated_sources = []
+    seen_sources = set()
+
+    for item in generated_sources:
+        source_key = (item.source, item.page)
+
+        if source_key not in allowed_sources:
+            continue
+
+        if source_key in seen_sources:
+            continue
+
+        validated_sources.append(
+            {
+                "source": item.source,
+                "page": item.page,
+            }
+        )
+
+        seen_sources.add(source_key)
+
+    return validated_sources
+
+
+def answer(question: str, k: int = 10) -> dict:
     if not question.strip():
         raise ValueError("Question cannot be empty.")
 
@@ -48,25 +83,17 @@ def answer(question: str, k: int = 5) -> dict:
         f"Question:\n{question}\n\nUse the following context to answer:\n{context}"
     )
 
-    generated_answer = ask_gemini(system_prompt, user_prompt)
+    generated_response = ask_gemini(system_prompt, user_prompt)
 
-    sources = []
-    seen_sources = set()
+    parsed_response = GeneratedRAGAnswer.model_validate_json(generated_response)
 
-    for content, source, page, distance in results:
-        source_key = (source, page)
-
-        if source is not None and source_key not in seen_sources:
-            sources.append(
-                {
-                    "source": source,
-                    "page": page,
-                }
-            )
-            seen_sources.add(source_key)
+    sources = validate_sources(
+        parsed_response.sources,
+        results,
+    )
 
     return {
-        "answer": generated_answer,
+        "answer": parsed_response.answer,
         "sources": sources,
     }
 

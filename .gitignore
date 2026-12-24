@@ -9,3 +9,7 @@ data/pdfs/
 .env
 .env.*
 !.env.example
+
+# Local database backups and generated evaluation output
+backups/
+eval/day53_rag_test.json

@@ -1,6 +1,7 @@
 import re
 
 SECTION_PATTERN = re.compile(r"(?m)(?=^\s*\d+\.\s+\S)")
+QUESTION_PATTERN = re.compile(r"^\s*.+\?\s*$")
 
 
 def _split_long_text(
@@ -48,6 +49,40 @@ def _split_long_text(
     return chunks
 
 
+def _split_faq(
+    text: str,
+    size: int,
+    overlap: int,
+) -> list[str] | None:
+    lines = text.splitlines()
+
+    question_indices = [
+        index
+        for index, line in enumerate(lines)
+        if QUESTION_PATTERN.match(line.strip())
+    ]
+
+    if len(question_indices) < 2:
+        return None
+
+    chunks = []
+
+    for position, start in enumerate(question_indices):
+        if position + 1 < len(question_indices):
+            end = question_indices[position + 1]
+        else:
+            end = len(lines)
+
+        question_answer = "\n".join(
+            line.strip() for line in lines[start:end] if line.strip()
+        ).strip()
+
+        if question_answer:
+            chunks.extend(_split_long_text(question_answer, size, overlap))
+
+    return chunks
+
+
 def chunk_text(
     text: str,
     size: int = 500,
@@ -63,6 +98,11 @@ def chunk_text(
 
     if not text:
         return []
+
+    faq_chunks = _split_faq(text, size, overlap)
+
+    if faq_chunks is not None:
+        return faq_chunks
 
     sections = SECTION_PATTERN.split(text)
 

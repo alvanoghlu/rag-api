@@ -1,3 +1,4 @@
+cat > sql/init.sql <<'SQL'
 CREATE EXTENSION IF NOT EXISTS vector;
 
 CREATE TABLE IF NOT EXISTS documents (
@@ -36,3 +37,7 @@ $$;
 
 CREATE INDEX IF NOT EXISTS idx_chunks_document_id
 ON chunks(document_id);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_documents_filename_unique
+ON documents(filename);
+SQL

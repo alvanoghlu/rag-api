@@ -1,35 +1,37 @@
-
 # RAG API
 
 A Retrieval-Augmented Generation (RAG) API built with Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, and Google Gemini.
 
-The system ingests PDF documents, converts their content into vector embeddings, stores them in PostgreSQL, retrieves relevant information through semantic search, and generates context-grounded answers using an LLM.
+The application ingests PDF documents, extracts and chunks their text, generates multilingual embeddings, stores them in PostgreSQL, retrieves relevant information through vector similarity search, and generates context-grounded answers using Google Gemini.
 
 ## Architecture
 
-The application consists of two main pipelines:
+The application consists of two main pipelines.
 
 ### 1. Document Ingestion Pipeline
 
-1. Upload a PDF document through the API.
-2. Validate the file type, size, and PDF structure.
-3. Extract text from each page.
-4. Split extracted text into overlapping chunks.
-5. Generate multilingual embeddings.
-6. Store document metadata and chunks in PostgreSQL with pgvector.
+1. A client uploads a PDF through the `/ingest` endpoint.
+2. The API validates the file type, size, PDF signature, and document structure.
+3. Text is extracted from individual PDF pages.
+4. Extracted text is split into overlapping, section-aware chunks.
+5. Sentence Transformers generates multilingual embeddings.
+6. Document metadata, text chunks, page numbers, and embeddings are stored in PostgreSQL with pgvector.
 
 ### 2. Question Answering Pipeline
 
-1. Receive a user question.
-2. Generate an embedding for the question.
-3. Retrieve the most relevant chunks using vector similarity search.
-4. Construct a context from retrieved documents.
-5. Send the question and context to Google Gemini.
-6. Return the generated answer with source metadata.
+1. A client submits a question through the `/ask` endpoint.
+2. The question is converted into an embedding using the same embedding model.
+3. PostgreSQL retrieves relevant chunks using vector similarity search.
+4. The retrieved chunks are assembled into a structured context.
+5. The question and context are sent to Google Gemini.
+6. Gemini generates a JSON response containing an answer and source references.
+7. Pydantic validates the generated response.
+8. Source references are checked against the retrieved chunks, and duplicate references are removed.
+9. The API returns the answer and validated source metadata.
 
 ## Tech Stack
 
-- Python
+- Python 3.13
 - FastAPI
 - PostgreSQL
 - pgvector
@@ -43,39 +45,59 @@ The application consists of two main pipelines:
 - Pytest
 - Ruff
 - Docker
+- Docker Compose
 
 ## Embedding Model
 
 `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`
 
-- Multilingual embedding model
+- Multilingual sentence embedding model
 - Vector dimension: 384
-- Cosine similarity for semantic retrieval
+- Used for both document chunks and user questions
+- Cosine similarity-based semantic retrieval
+
+The same embedding model must be used for documents and queries to keep their vectors in the same embedding space.
 
 ## Project Structure
 
 ```text
 rag-api/
+├── eval/
+│   ├── day53_rag_test.py
+│   ├── diagnose_retrieval.py
+│   └── results_generation.json
+├── prompts/
+│   ├── rag_v1.txt
+│   ├── rag_v2.txt
+│   └── rag_v3.txt
 ├── sql/
 │   └── init.sql
 ├── tests/
-│   └── test_api.py
-├── eval/
-│   └── results_generation.json
+│   ├── test_api.py
+│   ├── test_chunking.py
+│   ├── test_rag.py
+│   └── test_similarity.py
 ├── chunking.py
 ├── database.py
 ├── embed.py
 ├── llm.py
 ├── main.py
+├── pdf_reader.py
 ├── rag.py
 ├── schemas.py
 ├── search.py
+├── similarity.py
 ├── store.py
 ├── eval_rag.py
+├── Dockerfile
+├── docker-compose.yml
+├── .dockerignore
+├── .gitignore
 ├── requirements.txt
-├── .env.example
 └── README.md
 ```
+
+Local environment files, PDF uploads, database backups, and generated evaluation output are excluded from version control where appropriate.
 
 ## Setup
 
@@ -86,7 +108,7 @@ git clone https://github.com/alvanoghlu/rag-api.git
 cd rag-api
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
 ```bash
 python3 -m venv .venv
@@ -109,41 +131,76 @@ GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-Never commit your `.env` file or expose your API key.
+Replace `your_gemini_api_key` with your own Google Gemini API key.
+
+Never commit `.env` or expose API credentials.
 
 ### 5. Start PostgreSQL with pgvector
 
-Start the database using Docker Compose:
+Start the database service:
 
 ```bash
 docker compose up -d db
 ```
 
-Initialize the database schema:
+Initialize the database schema when setting up a new database:
 
 ```bash
 docker compose exec -T db psql -U postgres -d ragdb < sql/init.sql
 ```
 
+Do not rerun database initialization blindly on an existing database. Check the SQL script and current schema first.
+
 ## Running the API
 
-Start the FastAPI application:
+### Option A: Run the API locally
+
+With PostgreSQL running, start FastAPI:
 
 ```bash
 uvicorn main:app --reload
 ```
 
-The API will be available at:
+### Option B: Run the application with Docker Compose
 
-```text
-http://127.0.0.1:8000
+Build the API image:
+
+```bash
+docker compose build api
 ```
 
-Interactive Swagger documentation:
+Start the application:
 
-```text
-http://127.0.0.1:8000/docs
+```bash
+docker compose up -d
 ```
+
+Check the service status:
+
+```bash
+docker compose ps
+```
+
+View API logs:
+
+```bash
+docker compose logs -f api
+```
+
+Stop the services without deleting persistent database data:
+
+```bash
+docker compose down
+```
+
+The PostgreSQL volume contains persistent application data. Do not use `docker compose down -v` unless intentionally deleting that data.
+
+## API Documentation
+
+When the API is running:
+
+- API base URL: `http://127.0.0.1:8000`
+- Interactive Swagger documentation: `http://127.0.0.1:8000/docs`
 
 ## API Endpoints
 
@@ -166,14 +223,15 @@ Example response:
 
 **POST /ingest**
 
-Uploads a PDF document, extracts its text, generates chunks and embeddings, and stores the document and its chunks in PostgreSQL.
+Uploads a PDF, extracts its text, generates chunks and embeddings, and stores the document and its chunks in PostgreSQL.
 
-Validation rules:
+Validation includes:
 
 - PDF files only.
 - Maximum file size: 10 MB.
 - Empty files are rejected.
-- Invalid and encrypted PDFs are rejected.
+- Invalid PDF signatures are rejected.
+- Encrypted PDFs are rejected.
 - PDFs without extractable text are rejected.
 
 Example request:
@@ -192,6 +250,8 @@ Example response:
   "chunks_created": 5
 }
 ```
+
+The returned values depend on the uploaded document.
 
 ### 3. Ask a Question
 
@@ -223,6 +283,30 @@ Example response:
 
 The actual answer and sources depend on the uploaded documents and retrieved context.
 
+## LLM Output Validation
+
+The RAG pipeline uses a structured JSON output contract.
+
+Gemini is instructed to return:
+
+- `answer`: the generated answer.
+- `sources`: a list of source filenames and page numbers.
+
+The response is validated using Pydantic models:
+
+- `GeneratedRAGAnswer`
+- `GeneratedSource`
+
+The API rejects malformed or structurally invalid model responses instead of silently treating them as valid answers.
+
+### Source Validation
+
+The application checks whether each model-provided `(source, page)` pair exists among the retrieved chunks. Duplicate source references are removed.
+
+This validation ensures that returned source metadata refers to retrieved material.
+
+**Important limitation:** Matching a source filename and page number does not independently prove that the cited text semantically supports every claim in the generated answer. Semantic citation verification remains a potential improvement.
+
 ## Database Schema
 
 ### documents
@@ -250,42 +334,47 @@ Stores extracted document chunks and their embeddings.
 
 The `document_id` foreign key uses `ON DELETE CASCADE`, so deleting a document also deletes its associated chunks.
 
+The database uses pgvector for vector storage and similarity search, with HNSW indexing configured in the database schema.
+
 ## Evaluation
 
-Run the RAG generation evaluation:
+The repository contains evaluation scripts for RAG answer generation and retrieval diagnostics.
+
+Run the Day 53 evaluation against a running API:
 
 ```bash
-python eval_rag.py
+python eval/day53_rag_test.py
 ```
 
-The evaluation checks:
+The evaluation checks representative questions, including:
 
-- Whether answerable questions receive answers.
-- Whether unanswerable questions are correctly rejected.
-- Whether the model returns `I don't know.` when information is unavailable.
-- Response latency.
+- Answerable questions.
+- Questions whose answers are unavailable in the documents.
+- Questions involving conflicting document information.
+- Generated answers and source references.
+- API request success and response behavior.
 
-Evaluation results are saved in:
+The Day 53 evaluation output is generated locally and is excluded from Git.
 
-```text
-eval/results_generation.json
-```
+### Latest Observed Evaluation
 
-### Latest Evaluation Results
+In the latest 15-question evaluation run:
 
 | Metric | Result |
 |---|---:|
-| Total questions | 10 |
-| Answerable questions answered | 7/7 |
-| Correct abstentions | 3/3 |
-| Answerability decision accuracy | 100% |
-| Average latency | 1.01 seconds |
+| Total questions | 15 |
+| Successful API responses | 14/15 |
+| Failed API responses | 1/15 |
 
-**Note:** Answerability decision accuracy measures whether the system correctly answers or abstains. It does not independently measure the factual correctness of every generated answer.
+The failed request was associated with a temporary Google Gemini upstream `503 UNAVAILABLE` response caused by model capacity. The same question succeeded when retried manually.
+
+This result should be interpreted as an observed API availability issue, not as evidence of a retrieval or answer-quality failure.
+
+Earlier evaluation results are retained separately in `eval/results_generation.json` and should not be interpreted as the latest Day 53 evaluation.
 
 ## Testing
 
-Run the test suite:
+Run the complete test suite:
 
 ```bash
 python -m pytest -v
@@ -298,23 +387,39 @@ ruff check .
 ruff format --check .
 ```
 
-Current test coverage includes:
+The current test suite contains 31 passing tests.
+
+Test coverage includes:
 
 - Text chunking
 - Section-aware chunking
 - RAG context construction
 - Prompt loading
 - RAG answer generation
-- Input validation
+- Structured LLM response validation
+- Source metadata validation
 - Vector similarity calculations
 - FastAPI endpoint behavior
 - API error handling
 
-Latest test result: **25 tests passed.**
+## Logging and Error Handling
+
+The API uses Python's standard logging module.
+
+Unexpected errors during PDF extraction, document ingestion, and RAG answer generation are logged with exception details.
+
+The API returns controlled error responses to clients while preserving stack traces in application logs for debugging.
+
+For Docker deployments, logs can be inspected with:
+
+```bash
+docker compose logs -f api
+```
 
 ## Current Features
 
 - PDF text extraction
+- PDF upload validation
 - Section-aware text chunking with overlap
 - Multilingual embedding generation
 - PostgreSQL vector storage
@@ -322,22 +427,30 @@ Latest test result: **25 tests passed.**
 - HNSW indexing
 - Semantic retrieval
 - Google Gemini integration
-- Context-grounded RAG answer generation
-- Source metadata in generated answers
+- Context-grounded answer generation
+- Structured JSON output from the LLM
+- Pydantic response validation
+- Retrieved-source metadata validation
 - Unanswerable question handling
-- RAG generation evaluation
+- RAG evaluation scripts
 - FastAPI REST API
 - PDF document ingestion endpoint
 - Question-answering endpoint
 - Document and chunk relationship management
+- Application logging and error handling
+- Dockerized API deployment
+- Docker Compose service orchestration
 - Unit and API testing with Pytest
 - Code quality checks with Ruff
 
 ## Future Improvements
 
+- Semantic citation verification
 - Metadata filtering
-- Improved retrieval evaluation
+- More comprehensive retrieval evaluation
 - Hybrid search (keyword + vector search)
 - Reranking
 - Conversation history and multi-turn RAG
-- Dockerized application deployment
+- Improved retry and backoff strategies for upstream LLM failures
+- Production deployment and monitoring
+EOF

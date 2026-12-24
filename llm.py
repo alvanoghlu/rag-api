@@ -23,6 +23,7 @@ def ask_gemini(system_prompt: str, user_prompt: str) -> str:
         config=types.GenerateContentConfig(
             system_instruction=system_prompt,
             max_output_tokens=1024,
+            response_mime_type="application/json",
             thinking_config=types.ThinkingConfig(thinking_level="LOW"),
         ),
     )

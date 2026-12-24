@@ -1,6 +1,13 @@
+import json
+
 import pytest
 
-from rag import answer, build_context, load_system_prompt
+from rag import (
+    answer,
+    build_context,
+    load_system_prompt,
+    validate_sources,
+)
 
 
 def test_build_context():
@@ -27,9 +34,51 @@ def test_load_system_prompt():
 
     assert "ONLY" in prompt
     assert "I don't know." in prompt
+    assert "JSON" in prompt
 
 
-def test_answer_returns_generated_answer_and_sources(monkeypatch):
+def test_validate_sources_accepts_only_retrieved_sources():
+    from schemas import GeneratedSource
+
+    results = [
+        ("FAQ content", "faq.pdf", 1, 0.2),
+        ("Handbook content", "employee_handbook.pdf", 2, 0.3),
+    ]
+
+    generated_sources = [
+        GeneratedSource(source="faq.pdf", page=1),
+        GeneratedSource(source="fake.pdf", page=99),
+        GeneratedSource(source="employee_handbook.pdf", page=2),
+    ]
+
+    validated = validate_sources(generated_sources, results)
+
+    assert validated == [
+        {"source": "faq.pdf", "page": 1},
+        {"source": "employee_handbook.pdf", "page": 2},
+    ]
+
+
+def test_validate_sources_removes_duplicates():
+    from schemas import GeneratedSource
+
+    results = [
+        ("FAQ content", "faq.pdf", 1, 0.2),
+    ]
+
+    generated_sources = [
+        GeneratedSource(source="faq.pdf", page=1),
+        GeneratedSource(source="faq.pdf", page=1),
+    ]
+
+    validated = validate_sources(generated_sources, results)
+
+    assert validated == [
+        {"source": "faq.pdf", "page": 1},
+    ]
+
+
+def test_answer_returns_generated_answer_and_validated_sources(monkeypatch):
     fake_results = [
         ("Remote work up to 2 days.", "faq.pdf", 1, 0.2),
         ("Remote work requires approval.", "company_policy.pdf", 1, 0.3),
@@ -42,7 +91,16 @@ def test_answer_returns_generated_answer_and_sources(monkeypatch):
     def fake_ask_gemini(system_prompt, user_prompt):
         assert "ONLY" in system_prompt
         assert "Remote work up to 2 days." in user_prompt
-        return "Employees can work remotely up to two days per week."
+
+        return json.dumps(
+            {
+                "answer": "Employees can work remotely up to two days per week.",
+                "sources": [
+                    {"source": "faq.pdf", "page": 1},
+                    {"source": "fake.pdf", "page": 99},
+                ],
+            }
+        )
 
     monkeypatch.setattr("rag.search", fake_search)
     monkeypatch.setattr("rag.ask_gemini", fake_ask_gemini)
@@ -53,8 +111,19 @@ def test_answer_returns_generated_answer_and_sources(monkeypatch):
 
     assert result["sources"] == [
         {"source": "faq.pdf", "page": 1},
-        {"source": "company_policy.pdf", "page": 1},
     ]
+
+
+def test_answer_rejects_invalid_json_from_llm(monkeypatch):
+    fake_results = [
+        ("Remote work requires approval.", "company_policy.pdf", 1, 0.3),
+    ]
+
+    monkeypatch.setattr("rag.search", lambda question, limit: fake_results)
+    monkeypatch.setattr("rag.ask_gemini", lambda system_prompt, user_prompt: "not json")
+
+    with pytest.raises(ValueError):
+        answer("Remote work rules?")
 
 
 def test_answer_rejects_empty_question():

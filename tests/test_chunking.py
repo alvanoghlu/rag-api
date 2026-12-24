@@ -103,3 +103,57 @@ def test_support_request_section_stays_together():
     assert "Choose Help Desk" in support_chunks[0]
     assert "Select Submit to create the request" in support_chunks[0]
     assert "4. Updating Your Profile" not in support_chunks[0]
+
+
+def test_faq_questions_and_answers_are_separated():
+    text = (
+        "Northstar Employee FAQ\n"
+        "Training sample document.\n"
+        "How do I request annual leave?\n"
+        "Submit a leave request to your manager.\n"
+        "When is payday?\n"
+        "Salaries are normally paid on the last working day.\n"
+        "Who should I contact about payroll errors?\n"
+        "Send a message to People Operations."
+    )
+
+    chunks = chunk_text(text)
+
+    assert len(chunks) == 3
+
+    assert chunks[0].startswith("How do I request annual leave?")
+    assert "Submit a leave request" in chunks[0]
+
+    assert chunks[1].startswith("When is payday?")
+    assert "last working day" in chunks[1]
+
+    assert chunks[2].startswith("Who should I contact about payroll errors?")
+    assert "People Operations" in chunks[2]
+
+
+def test_faq_preamble_is_excluded():
+    text = (
+        "Northstar Employee FAQ\n"
+        "Training sample document.\n"
+        "When is payday?\n"
+        "Salaries are paid monthly.\n"
+        "Can I work remotely?\n"
+        "Remote work requires manager approval."
+    )
+
+    chunks = chunk_text(text)
+
+    assert len(chunks) == 2
+
+    for chunk in chunks:
+        assert "Training sample document" not in chunk
+        assert "Northstar Employee FAQ" not in chunk
+
+
+def test_single_question_does_not_trigger_faq_detection():
+    text = "How can I reset my password?\nSelect Forgot password on the sign-in page."
+
+    chunks = chunk_text(text)
+
+    assert len(chunks) == 1
+    assert "Forgot password" in chunks[0]
