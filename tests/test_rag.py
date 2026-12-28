@@ -87,7 +87,7 @@ def test_answer_returns_generated_answer_and_validated_sources(monkeypatch):
         ("Another FAQ detail.", "faq.pdf", 1, 0.4),
     ]
 
-    def fake_search(question, limit):
+    def fake_search(question, limit, document_id=None):
         return fake_results[:limit]
 
     def fake_ask_gemini(system_prompt, user_prompt):
@@ -116,12 +116,53 @@ def test_answer_returns_generated_answer_and_validated_sources(monkeypatch):
     ]
 
 
+def test_answer_passes_document_id_to_search(monkeypatch):
+    captured = {}
+
+    def fake_search(question, limit, document_id=None):
+        captured["question"] = question
+        captured["limit"] = limit
+        captured["document_id"] = document_id
+
+        return [
+            ("Annual leave is 20 days.", "company_policy.pdf", 1, 0.2),
+        ]
+
+    def fake_ask_gemini(system_prompt, user_prompt):
+        return json.dumps(
+            {
+                "answer": "Annual leave is 20 days.",
+                "sources": [
+                    {"source": "company_policy.pdf", "page": 1},
+                ],
+            }
+        )
+
+    monkeypatch.setattr("rag.search", fake_search)
+    monkeypatch.setattr("rag.ask_gemini", fake_ask_gemini)
+
+    answer(
+        "What is annual leave?",
+        k=5,
+        document_id=1,
+    )
+
+    assert captured == {
+        "question": "What is annual leave?",
+        "limit": 5,
+        "document_id": 1,
+    }
+
+
 def test_answer_rejects_invalid_json_from_llm(monkeypatch):
     fake_results = [
         ("Remote work requires approval.", "company_policy.pdf", 1, 0.3),
     ]
 
-    monkeypatch.setattr("rag.search", lambda question, limit: fake_results)
+    monkeypatch.setattr(
+        "rag.search",
+        lambda question, limit, document_id=None: fake_results,
+    )
     monkeypatch.setattr(
         "rag.ask_gemini",
         lambda system_prompt, user_prompt: "not json",
@@ -141,6 +182,11 @@ def test_answer_rejects_invalid_k():
         answer("Test question", k=0)
 
 
+def test_answer_rejects_invalid_document_id():
+    with pytest.raises(ValueError, match="document_id must be a positive integer"):
+        answer("Test question", document_id=0)
+
+
 def test_answer_abstains_when_distance_exceeds_threshold(monkeypatch):
     fake_results = [
         ("Unrelated content.", "employee_handbook.pdf", 2, MAX_DISTANCE + 0.01),
@@ -149,7 +195,10 @@ def test_answer_abstains_when_distance_exceeds_threshold(monkeypatch):
     def fail_if_called(*args, **kwargs):
         pytest.fail("Gemini must not be called for irrelevant results.")
 
-    monkeypatch.setattr("rag.search", lambda question, limit: fake_results)
+    monkeypatch.setattr(
+        "rag.search",
+        lambda question, limit, document_id=None: fake_results,
+    )
     monkeypatch.setattr("rag.ask_gemini", fail_if_called)
 
     result = answer("What is the company's annual revenue?")
@@ -175,7 +224,10 @@ def test_answer_calls_llm_when_distance_equals_threshold(monkeypatch):
             }
         )
 
-    monkeypatch.setattr("rag.search", lambda question, limit: fake_results)
+    monkeypatch.setattr(
+        "rag.search",
+        lambda question, limit, document_id=None: fake_results,
+    )
     monkeypatch.setattr("rag.ask_gemini", fake_ask_gemini)
 
     result = answer("Test question")
@@ -190,7 +242,10 @@ def test_answer_abstains_when_search_returns_no_results(monkeypatch):
     def fail_if_called(*args, **kwargs):
         pytest.fail("Gemini must not be called when retrieval returns no results.")
 
-    monkeypatch.setattr("rag.search", lambda question, limit: [])
+    monkeypatch.setattr(
+        "rag.search",
+        lambda question, limit, document_id=None: [],
+    )
     monkeypatch.setattr("rag.ask_gemini", fail_if_called)
 
     result = answer("What is the company's annual revenue?")

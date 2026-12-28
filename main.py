@@ -21,10 +21,13 @@ app = FastAPI(
 MAX_FILE_SIZE = 10 * 1024 * 1024
 
 
-def run_rag_answer(question: str) -> dict:
+def run_rag_answer(
+    question: str,
+    document_id: int | None = None,
+) -> dict:
     from rag import answer
 
-    return answer(question)
+    return answer(question, document_id=document_id)
 
 
 @app.get("/")
@@ -193,7 +196,10 @@ def ingest(file: UploadFile = File(...)):  # noqa: B008
 @app.post("/ask", response_model=AskResponse)
 def ask(request: AskRequest):
     try:
-        result = run_rag_answer(request.question)
+        result = run_rag_answer(
+            request.question,
+            document_id=request.document_id,
+        )
         return result
 
     except Exception as exc:

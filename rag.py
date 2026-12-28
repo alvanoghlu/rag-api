@@ -68,16 +68,27 @@ def validate_sources(
     return validated_sources
 
 
-def answer(question: str, k: int = 10) -> dict:
+def answer(
+    question: str,
+    k: int = 10,
+    document_id: int | None = None,
+) -> dict:
     if not question.strip():
         raise ValueError("Question cannot be empty.")
 
     if k < 1:
         raise ValueError("k must be at least 1.")
 
+    if document_id is not None and document_id < 1:
+        raise ValueError("document_id must be a positive integer.")
+
     question = question.strip()
 
-    results = search(question, limit=k)
+    results = search(
+        question,
+        limit=k,
+        document_id=document_id,
+    )
 
     if not results:
         return {

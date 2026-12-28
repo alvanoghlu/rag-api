@@ -6,6 +6,11 @@ class AskRequest(BaseModel):
         min_length=3,
         description="The question to ask the RAG system.",
     )
+    document_id: int | None = Field(
+        default=None,
+        gt=0,
+        description="Optional document ID to restrict retrieval.",
+    )
 
 
 class Source(BaseModel):
