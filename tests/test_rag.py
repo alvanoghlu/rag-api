@@ -3,6 +3,8 @@ import json
 import pytest
 
 from rag import (
+    ABSTENTION_ANSWER,
+    MAX_DISTANCE,
     answer,
     build_context,
     load_system_prompt,
@@ -120,7 +122,10 @@ def test_answer_rejects_invalid_json_from_llm(monkeypatch):
     ]
 
     monkeypatch.setattr("rag.search", lambda question, limit: fake_results)
-    monkeypatch.setattr("rag.ask_gemini", lambda system_prompt, user_prompt: "not json")
+    monkeypatch.setattr(
+        "rag.ask_gemini",
+        lambda system_prompt, user_prompt: "not json",
+    )
 
     with pytest.raises(ValueError):
         answer("Remote work rules?")
@@ -134,3 +139,63 @@ def test_answer_rejects_empty_question():
 def test_answer_rejects_invalid_k():
     with pytest.raises(ValueError, match="k must be at least 1"):
         answer("Test question", k=0)
+
+
+def test_answer_abstains_when_distance_exceeds_threshold(monkeypatch):
+    fake_results = [
+        ("Unrelated content.", "employee_handbook.pdf", 2, MAX_DISTANCE + 0.01),
+    ]
+
+    def fail_if_called(*args, **kwargs):
+        pytest.fail("Gemini must not be called for irrelevant results.")
+
+    monkeypatch.setattr("rag.search", lambda question, limit: fake_results)
+    monkeypatch.setattr("rag.ask_gemini", fail_if_called)
+
+    result = answer("What is the company's annual revenue?")
+
+    assert result == {
+        "answer": ABSTENTION_ANSWER,
+        "sources": [],
+    }
+
+
+def test_answer_calls_llm_when_distance_equals_threshold(monkeypatch):
+    fake_results = [
+        ("Relevant content.", "company_policy.pdf", 1, MAX_DISTANCE),
+    ]
+
+    def fake_ask_gemini(system_prompt, user_prompt):
+        return json.dumps(
+            {
+                "answer": "Test answer.",
+                "sources": [
+                    {"source": "company_policy.pdf", "page": 1},
+                ],
+            }
+        )
+
+    monkeypatch.setattr("rag.search", lambda question, limit: fake_results)
+    monkeypatch.setattr("rag.ask_gemini", fake_ask_gemini)
+
+    result = answer("Test question")
+
+    assert result["answer"] == "Test answer."
+    assert result["sources"] == [
+        {"source": "company_policy.pdf", "page": 1},
+    ]
+
+
+def test_answer_abstains_when_search_returns_no_results(monkeypatch):
+    def fail_if_called(*args, **kwargs):
+        pytest.fail("Gemini must not be called when retrieval returns no results.")
+
+    monkeypatch.setattr("rag.search", lambda question, limit: [])
+    monkeypatch.setattr("rag.ask_gemini", fail_if_called)
+
+    result = answer("What is the company's annual revenue?")
+
+    assert result == {
+        "answer": ABSTENTION_ANSWER,
+        "sources": [],
+    }

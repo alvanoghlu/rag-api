@@ -7,6 +7,9 @@ from search import search
 
 PROMPT_PATH = Path(__file__).parent / "prompts" / "rag_v3.txt"
 
+MAX_DISTANCE = 0.48
+ABSTENTION_ANSWER = "I don't know."
+
 
 def load_system_prompt() -> str:
     return PROMPT_PATH.read_text(encoding="utf-8")
@@ -75,6 +78,20 @@ def answer(question: str, k: int = 10) -> dict:
     question = question.strip()
 
     results = search(question, limit=k)
+
+    if not results:
+        return {
+            "answer": ABSTENTION_ANSWER,
+            "sources": [],
+        }
+
+    best_distance = results[0][3]
+
+    if best_distance > MAX_DISTANCE:
+        return {
+            "answer": ABSTENTION_ANSWER,
+            "sources": [],
+        }
 
     system_prompt = load_system_prompt()
     context = build_context(results)

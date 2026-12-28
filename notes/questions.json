@@ -1,0 +1,109 @@
+
+[
+  {
+    "id": 1,
+    "question": "What are the standard working hours according to the Northstar Company Policy?",
+    "expected_chunks": [
+      {"source": "company_policy.pdf", "page": 1, "match_text": "The standard working day is eight hours"}
+    ]
+  },
+  {
+    "id": 2,
+    "question": "How many paid annual leave days do full-time employees receive under the Northstar Company Policy?",
+    "expected_chunks": [
+      {"source": "company_policy.pdf", "page": 1, "match_text": "twenty working days of paid annual leave"}
+    ]
+  },
+  {
+    "id": 3,
+    "question": "What should employees do if a company device is lost?",
+    "expected_chunks": [
+      {"source": "company_policy.pdf", "page": 1, "match_text": "lost devices"},
+      {"source": "security_policy.pdf", "page": 2, "match_text": "lost devices"}
+    ]
+  },
+  {
+    "id": 4,
+    "question": "How can an employee find a document in the Northstar internal portal?",
+    "expected_chunks": [
+      {"source": "user_guide.pdf", "page": 1, "match_text": "Select the Documents tab"}
+    ]
+  },
+  {
+    "id": 5,
+    "question": "How does an employee submit a support request through the portal?",
+    "expected_chunks": [
+      {"source": "user_guide.pdf", "page": 1, "match_text": "Choose Help Desk and select New Request"}
+    ]
+  },
+  {
+    "id": 6,
+    "question": "Which profile fields can only be changed by People Operations?",
+    "expected_chunks": [
+      {"source": "user_guide.pdf", "page": 1, "match_text": "company email address and employee identifier"}
+    ]
+  },
+  {
+    "id": 7,
+    "question": "What steps should an employee follow to reset a company password?",
+    "expected_chunks": [
+      {"source": "faq.pdf", "page": 1, "match_text": "select 'Forgot password'"}
+    ]
+  },
+  {
+    "id": 8,
+    "question": "Who should employees contact about payroll errors?",
+    "expected_chunks": [
+      {"source": "faq.pdf", "page": 1, "match_text": "People Operations team"}
+    ]
+  },
+  {
+    "id": 9,
+    "question": "When is salary normally paid if the scheduled payday falls on a public holiday?",
+    "expected_chunks": [
+      {"source": "faq.pdf", "page": 1, "match_text": "preceding working day"}
+    ]
+  },
+  {
+    "id": 10,
+    "question": "How often must system owners review privileged access?",
+    "expected_chunks": [
+      {"source": "security_policy.pdf", "page": 1, "match_text": "at least quarterly"}
+    ]
+  },
+  {
+    "id": 11,
+    "question": "What should an employee do after receiving an unexpected multi-factor authentication prompt?",
+    "expected_chunks": [
+      {"source": "security_policy.pdf", "page": 2, "match_text": "did not initiate"}
+    ]
+  },
+  {
+    "id": 12,
+    "question": "How should employees report suspicious phishing messages?",
+    "expected_chunks": [
+      {"source": "security_policy.pdf", "page": 2, "match_text": "phishing-report function"}
+    ]
+  },
+  {
+    "id": 13,
+    "question": "What should an employee do when they cannot work because of illness?",
+    "expected_chunks": [
+      {"source": "employee_handbook.pdf", "page": 2, "match_text": "notify their manager as soon as practical"}
+    ]
+  },
+  {
+    "id": 14,
+    "question": "How many business days does an employee have to report a suspected payslip error?",
+    "expected_chunks": [
+      {"source": "employee_handbook.pdf", "page": 2, "match_text": "five business days"}
+    ]
+  },
+  {
+    "id": 15,
+    "question": "What approval is required before an employee works remotely from another country?",
+    "expected_chunks": [
+      {"source": "employee_handbook.pdf", "page": 1, "match_text": "prior written approval"}
+    ]
+  }
+]
