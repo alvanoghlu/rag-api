@@ -96,3 +96,10 @@ and ambiguous words can cause misclassification.
 - Conflicting source documents must be handled explicitly.
 - Answers must remain grounded in retrieved context.
 EOF
+## English Exercise: Cross-Language Retrieval Comparison
+
+The English query achieved the strongest retrieval quality in this experiment.
+Its top four results contained relevant remote-work information from English documents.
+The Azerbaijani query also retrieved a relevant result at rank one, but the retrieved policy conflicts with the English company policy.
+The Turkish query retrieved an Azerbaijani document at rank one, indicating a cross-language retrieval limitation.
+These results show that retrieval quality depends on document coverage, language representation, and consistency across the indexed corpus.

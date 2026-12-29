@@ -454,3 +454,13 @@ docker compose logs -f api
 - Improved retry and backoff strategies for upstream LLM failures
 - Production deployment and monitoring
 EOF
+
+## Security
+
+Retrieved text must be treated as untrusted data.
+
+The application enforces document-level access control before retrieval.
+Vector and keyword searches join chunks with documents and filter results
+by document ownership or public access permissions.
+The LLM receives only the authorized retrieved context, while prompt
+instructions explicitly prohibit following commands embedded in documents.
