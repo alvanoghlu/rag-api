@@ -1,0 +1,107 @@
+[
+  {
+    "question": "Şirkətdə əməkdaşlar həftədə maksimum neçə gün məsafədən işləyə bilərlər?",
+    "question_language": "AZ",
+    "document_language": "AZ",
+    "expected_source": "multilingual_az_policy.pdf",
+    "match_text": "maksimum 3 gün məsafədən işləyə bilərlər"
+  },
+  {
+    "question": "İllik məzuniyyət neçə iş günüdür?",
+    "question_language": "AZ",
+    "document_language": "TR",
+    "expected_source": "multilingual_tr_policy.pdf",
+    "match_text": "24 iş günü ücretli yıllık izin"
+  },
+  {
+    "question": "İşçilər üçün aylıq internet müavinəti nə qədərdir?",
+    "question_language": "AZ",
+    "document_language": "AZ",
+    "expected_source": "multilingual_az_faq.pdf",
+    "match_text": "75 AZN təşkil edir"
+  },
+  {
+    "question": "Şirkət hesabı üçün parol ən azı neçə simvoldan ibarət olmalıdır?",
+    "question_language": "AZ",
+    "document_language": "EN",
+    "expected_source": "multilingual_en_policy.pdf",
+    "match_text": "at least 14 characters"
+  },
+  {
+    "question": "Otel xərcləri üçün gecəlik maksimum limit nə qədərdir?",
+    "question_language": "AZ",
+    "document_language": "TR",
+    "expected_source": "multilingual_tr_faq.pdf",
+    "match_text": "1800 TRY'dir"
+  },
+  {
+    "question": "Çalışanlar yıllık kaç iş günü ücretli izin kullanabilir?",
+    "question_language": "TR",
+    "document_language": "TR",
+    "expected_source": "multilingual_tr_policy.pdf",
+    "match_text": "24 iş günü ücretli yıllık izin"
+  },
+  {
+    "question": "Acil durumda iletişim bilgileri kaç saat içinde güncellenmelidir?",
+    "question_language": "TR",
+    "document_language": "EN",
+    "expected_source": "multilingual_en_faq.pdf",
+    "match_text": "within 48 hours"
+  },
+  {
+    "question": "Aylık internet desteği ne kadar?",
+    "question_language": "TR",
+    "document_language": "AZ",
+    "expected_source": "multilingual_az_faq.pdf",
+    "match_text": "75 AZN təşkil edir"
+  },
+  {
+    "question": "Ekipman yenileme süresi kaç aydır?",
+    "question_language": "TR",
+    "document_language": "EN",
+    "expected_source": "multilingual_en_faq.pdf",
+    "match_text": "every 36 months"
+  },
+  {
+    "question": "Esnek çalışma saatlerinde ortak çalışma saatleri hangileridir?",
+    "question_language": "TR",
+    "document_language": "TR",
+    "expected_source": "multilingual_tr_policy.pdf",
+    "match_text": "10:00 ile 15:00 arasındadır"
+  },
+  {
+    "question": "What is the maximum number of remote workdays per week?",
+    "question_language": "EN",
+    "document_language": "AZ",
+    "expected_source": "multilingual_az_policy.pdf",
+    "match_text": "maksimum 3 gün məsafədən işləyə bilərlər"
+  },
+  {
+    "question": "What is the annual training allowance?",
+    "question_language": "EN",
+    "document_language": "TR",
+    "expected_source": "multilingual_tr_faq.pdf",
+    "match_text": "12000 TRY olarak belirlenmiştir"
+  },
+  {
+    "question": "What is the minimum password length?",
+    "question_language": "EN",
+    "document_language": "EN",
+    "expected_source": "multilingual_en_policy.pdf",
+    "match_text": "at least 14 characters"
+  },
+  {
+    "question": "By what date must employees submit the internet allowance receipt?",
+    "question_language": "EN",
+    "document_language": "AZ",
+    "expected_source": "multilingual_az_faq.pdf",
+    "match_text": "hər ayın 5-dək təqdim edilməlidir"
+  },
+  {
+    "question": "What is the maximum hotel cost per night?",
+    "question_language": "EN",
+    "document_language": "TR",
+    "expected_source": "multilingual_tr_faq.pdf",
+    "match_text": "1800 TRY'dir"
+  }
+]
