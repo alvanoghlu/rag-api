@@ -46,9 +46,6 @@ Results are based on the current test sample. Pairs with few questions should no
 | 14 | EN | AZ | 1 | Yes | By what date must employees submit the internet allowance receipt? |
 | 15 | EN | TR | 1 | Yes | What is the maximum hotel cost per night? |
 
-
-cat >> notes/multilingual.md <<'EOF'
-
 ## Task 2: Multilingual Answer Language
 
 ### Implementation
@@ -95,7 +92,7 @@ and ambiguous words can cause misclassification.
 - Cross-language retrieval can return inconsistent facts.
 - Conflicting source documents must be handled explicitly.
 - Answers must remain grounded in retrieved context.
-EOF
+
 ## English Exercise: Cross-Language Retrieval Comparison
 
 The English query achieved the strongest retrieval quality in this experiment.

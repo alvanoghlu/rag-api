@@ -22,7 +22,7 @@ def load_questions() -> list[dict]:
 
 
 def is_relevant(result: tuple, expected_chunks: list[dict]) -> bool:
-    content, source, page, _distance = result
+    content, source, page = result[:3]
     normalized_content = normalize_text(content)
 
     for expected in expected_chunks:

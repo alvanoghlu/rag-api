@@ -8,7 +8,7 @@ from language import (
 )
 from llm import ask_gemini
 from schemas import GeneratedRAGAnswer
-from search import search
+from search import hybrid_search as search
 
 PROMPT_PATH = Path(__file__).parent / "prompts" / "rag_v3.txt"
 
@@ -20,10 +20,25 @@ def load_system_prompt() -> str:
     return PROMPT_PATH.read_text(encoding="utf-8")
 
 
+def get_result_distance(result: tuple) -> float | None:
+    return result[3]
+
+
+def filter_by_distance(results: list[tuple]) -> list[tuple]:
+    return [
+        result
+        for result in results
+        if get_result_distance(result) is not None
+        and get_result_distance(result) <= MAX_DISTANCE
+    ]
+
+
 def build_context(results: list[tuple]) -> str:
     chunks = []
 
-    for content, source, page, distance in results:
+    for result in results:
+        content, source, page = result[:3]
+
         safe_source = escape(str(source or "unknown"), quote=True)
         safe_page = escape(str(page or "unknown"), quote=True)
         safe_content = escape(str(content))
@@ -44,9 +59,9 @@ def validate_sources(
     results: list[tuple],
 ) -> list[dict]:
     allowed_sources = {
-        (source, page)
-        for content, source, page, distance in results
-        if source is not None and page is not None
+        (result[1], result[2])
+        for result in results
+        if result[1] is not None and result[2] is not None
     }
 
     validated_sources = []
@@ -110,22 +125,22 @@ def answer(
     question = question.strip()
     question_language = detect_language(question)
 
-    results = search(
+    retrieved_results = search(
         question,
         limit=k,
         document_id=document_id,
         user_id=user_id,
     )
 
-    if not results:
+    if not retrieved_results:
         return {
             "answer": get_abstention_answer(question_language),
             "sources": [],
         }
 
-    best_distance = results[0][3]
+    results = filter_by_distance(retrieved_results)
 
-    if best_distance > MAX_DISTANCE:
+    if not results:
         return {
             "answer": get_abstention_answer(question_language),
             "sources": [],

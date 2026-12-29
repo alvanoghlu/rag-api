@@ -129,7 +129,7 @@ def test_keyword_search_filters_by_owner_and_public_access(monkeypatch):
     assert "JOIN documents AS d" in query
     assert "d.owner_id = %s" in query
     assert "d.access_level = 'public'" in query
-    assert params[3] == 7
+    assert params[4] == 7
 
 
 def test_keyword_search_filters_by_document_id(monkeypatch):
@@ -145,8 +145,8 @@ def test_keyword_search_filters_by_document_id(monkeypatch):
     params = connection.fake_cursor.params
 
     assert "c.document_id = %s" in query
-    assert params[3] == 7
-    assert params[4] == 15
+    assert params[4] == 7
+    assert params[5] == 15
 
 
 def test_keyword_search_rejects_unsupported_config():

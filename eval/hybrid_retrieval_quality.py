@@ -43,10 +43,10 @@ def evaluate_retrieval_system(
         print(f"\n[{index}/{len(questions)}] {question}")
 
         if results:
-            content, source, page, score = results[0]
+            content, source, page, distance = results[0]
 
             print(f"Top result: {source}, page {page}")
-            print(f"Score: {score:.6f}")
+            print(f"Vector distance: {distance:.6f}")
             print(f"Content: {content[:180]}")
         else:
             print("Top result: No results")
