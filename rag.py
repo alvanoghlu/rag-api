@@ -1,6 +1,11 @@
 from html import escape
 from pathlib import Path
 
+from language import (
+    detect_language,
+    get_abstention_answer,
+    get_language_name,
+)
 from llm import ask_gemini
 from schemas import GeneratedRAGAnswer
 from search import search
@@ -68,6 +73,21 @@ def validate_sources(
     return validated_sources
 
 
+def build_user_prompt(
+    question: str,
+    context: str,
+    question_language: str,
+) -> str:
+    language_name = get_language_name(question_language)
+
+    return (
+        f"Question language: {language_name} ({question_language}).\n\n"
+        f"Question:\n{question}\n\n"
+        "Use the following context to answer:\n"
+        f"{context}"
+    )
+
+
 def answer(
     question: str,
     k: int = 10,
@@ -83,6 +103,7 @@ def answer(
         raise ValueError("document_id must be a positive integer.")
 
     question = question.strip()
+    question_language = detect_language(question)
 
     results = search(
         question,
@@ -92,7 +113,7 @@ def answer(
 
     if not results:
         return {
-            "answer": ABSTENTION_ANSWER,
+            "answer": get_abstention_answer(question_language),
             "sources": [],
         }
 
@@ -100,15 +121,17 @@ def answer(
 
     if best_distance > MAX_DISTANCE:
         return {
-            "answer": ABSTENTION_ANSWER,
+            "answer": get_abstention_answer(question_language),
             "sources": [],
         }
 
     system_prompt = load_system_prompt()
     context = build_context(results)
 
-    user_prompt = (
-        f"Question:\n{question}\n\nUse the following context to answer:\n{context}"
+    user_prompt = build_user_prompt(
+        question=question,
+        context=context,
+        question_language=question_language,
     )
 
     generated_response = ask_gemini(system_prompt, user_prompt)

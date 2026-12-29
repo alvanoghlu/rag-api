@@ -254,3 +254,62 @@ def test_answer_abstains_when_search_returns_no_results(monkeypatch):
         "answer": ABSTENTION_ANSWER,
         "sources": [],
     }
+
+
+def test_build_user_prompt_includes_question_language():
+    from rag import build_user_prompt
+
+    prompt = build_user_prompt(
+        question="İllik məzuniyyət neçə iş günüdür?",
+        context="<context>Annual leave is 24 days.</context>",
+        question_language="AZ",
+    )
+
+    assert "Question language: Azerbaijani (AZ)." in prompt
+    assert "İllik məzuniyyət neçə iş günüdür?" in prompt
+    assert "Annual leave is 24 days." in prompt
+
+
+def test_answer_uses_question_language_in_prompt(monkeypatch):
+    captured = {}
+
+    fake_results = [
+        ("Annual leave is 24 working days.", "policy.pdf", 1, 0.2),
+    ]
+
+    def fake_ask_gemini(system_prompt, user_prompt):
+        captured["system_prompt"] = system_prompt
+        captured["user_prompt"] = user_prompt
+
+        return json.dumps(
+            {
+                "answer": "İllik məzuniyyət 24 iş günüdür.",
+                "sources": [
+                    {"source": "policy.pdf", "page": 1},
+                ],
+            }
+        )
+
+    monkeypatch.setattr(
+        "rag.search", lambda question, limit, document_id=None: fake_results
+    )
+    monkeypatch.setattr("rag.ask_gemini", fake_ask_gemini)
+
+    result = answer("İllik məzuniyyət neçə iş günüdür?")
+
+    assert "Question language: Azerbaijani (AZ)." in captured["user_prompt"]
+    assert result["answer"] == "İllik məzuniyyət 24 iş günüdür."
+
+
+def test_answer_uses_localized_abstention(monkeypatch):
+    monkeypatch.setattr(
+        "rag.search",
+        lambda question, limit, document_id=None: [],
+    )
+
+    result = answer("İllik məzuniyyət neçə iş günüdür?")
+
+    assert result == {
+        "answer": "Bilmirəm.",
+        "sources": [],
+    }

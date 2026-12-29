@@ -45,3 +45,54 @@ Results are based on the current test sample. Pairs with few questions should no
 | 13 | EN | EN | 1 | Yes | What is the minimum password length? |
 | 14 | EN | AZ | 1 | Yes | By what date must employees submit the internet allowance receipt? |
 | 15 | EN | TR | 1 | Yes | What is the maximum hotel cost per night? |
+
+
+cat >> notes/multilingual.md <<'EOF'
+
+## Task 2: Multilingual Answer Language
+
+### Implementation
+
+- Added language detection for Azerbaijani, Turkish, and English.
+- Added localized abstention responses.
+- Added an explicit question-language field to the LLM user prompt.
+- Updated the system prompt with strict answer-language rules.
+- Preserved direct quotations in their original source language.
+- Added retry handling for temporary Gemini API errors.
+- Added a 3-second delay between evaluation questions.
+
+### Prompt Evaluation
+
+| Metric | Prompt v1 | Prompt v2 |
+|---|---:|---:|
+| Successful requests | 14/15 | 15/15 |
+| Correct answer language | 14/14 | 15/15 |
+| Wrong-language answers | 0 | 0 |
+| Azerbaijani-to-Turkish errors | 0 | 0 |
+| Failed API requests | 1 | 0 |
+
+Prompt v2 achieved 100% language accuracy across all 15
+successful evaluation questions.
+
+### Language Distribution
+
+| Language | Questions | Correct |
+|---|---:|---:|
+| Azerbaijani | 5 | 5 |
+| Turkish | 5 | 5 |
+| English | 5 | 5 |
+
+### Language Checker Reliability
+
+A simple marker-based language detector is useful for basic
+evaluation, but it is not fully reliable. Azerbaijani and
+Turkish share vocabulary and characters, so short answers
+and ambiguous words can cause misclassification.
+
+### Observations
+
+- Language correctness does not guarantee factual correctness.
+- Cross-language retrieval can return inconsistent facts.
+- Conflicting source documents must be handled explicitly.
+- Answers must remain grounded in retrieved context.
+EOF

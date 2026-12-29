@@ -1,0 +1,247 @@
+{
+  "total_questions": 15,
+  "successful_requests": 14,
+  "failed_requests": 1,
+  "wrong_language_count": 0,
+  "az_to_tr_error_count": 0,
+  "detected_language_counts": {
+    "AZ": 5,
+    "TR": 5,
+    "EN": 4
+  },
+  "results": [
+    {
+      "question": "Şirkətdə əməkdaşlar həftədə maksimum neçə gün məsafədən işləyə bilərlər?",
+      "expected_language": "AZ",
+      "detected_language": "AZ",
+      "correct_language": true,
+      "az_to_tr_error": false,
+      "answer": "Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər.",
+      "sources": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        }
+      ],
+      "error": null,
+      "error_type": null
+    },
+    {
+      "question": "İllik məzuniyyət neçə iş günüdür?",
+      "expected_language": "AZ",
+      "detected_language": "AZ",
+      "correct_language": true,
+      "az_to_tr_error": false,
+      "answer": "Tamştatlı işçi üçün standart illik ödənişli məzuniyyət təqvili ili ərzində 20 iş günüdür (employee_handbook.pdf, səh. 1; company_policy.pdf, səh. 1).",
+      "sources": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        }
+      ],
+      "error": null,
+      "error_type": null
+    },
+    {
+      "question": "İşçilər üçün aylıq internet müavinəti nə qədərdir?",
+      "expected_language": "AZ",
+      "detected_language": "AZ",
+      "correct_language": true,
+      "az_to_tr_error": false,
+      "answer": "Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir.",
+      "sources": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        }
+      ],
+      "error": null,
+      "error_type": null
+    },
+    {
+      "question": "Şirkət hesabı üçün parol ən azı neçə simvoldan ibarət olmalıdır?",
+      "expected_language": "AZ",
+      "detected_language": "AZ",
+      "correct_language": true,
+      "az_to_tr_error": false,
+      "answer": "Bilmirəm.",
+      "sources": [],
+      "error": null,
+      "error_type": null
+    },
+    {
+      "question": "Otel xərcləri üçün gecəlik maksimum limit nə qədərdir?",
+      "expected_language": "AZ",
+      "detected_language": "AZ",
+      "correct_language": true,
+      "az_to_tr_error": false,
+      "answer": "Bilmirəm.",
+      "sources": [],
+      "error": null,
+      "error_type": null
+    },
+    {
+      "question": "Çalışanlar yıllık kaç iş günü ücretli izin kullanabilir?",
+      "expected_language": "TR",
+      "detected_language": "TR",
+      "correct_language": true,
+      "az_to_tr_error": false,
+      "answer": "Çalışanlar yıllık 24 iş günü ücretli yıllık izin kullanabilir (multilingual_tr_policy.pdf, sayfa 1). Ancak diğer kaynaklara göre tam zamanlı çalışanlar takvim yılı başına 20 iş günü ücretli yıllık izin almaktadır (company_policy.pdf, sayfa 1; employee_handbook.pdf, sayfa 1 ve 3).",
+      "sources": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3
+        }
+      ],
+      "error": null,
+      "error_type": null
+    },
+    {
+      "question": "Acil durumda iletişim bilgileri kaç saat içinde güncellenmelidir?",
+      "expected_language": "TR",
+      "detected_language": "TR",
+      "correct_language": true,
+      "az_to_tr_error": false,
+      "answer": "Bilmiyorum.",
+      "sources": [],
+      "error": null,
+      "error_type": null
+    },
+    {
+      "question": "Aylık internet desteği ne kadar?",
+      "expected_language": "TR",
+      "detected_language": "TR",
+      "correct_language": true,
+      "az_to_tr_error": false,
+      "answer": "Bilmiyorum.",
+      "sources": [],
+      "error": null,
+      "error_type": null
+    },
+    {
+      "question": "Ekipman yenileme süresi kaç aydır?",
+      "expected_language": "TR",
+      "detected_language": "TR",
+      "correct_language": true,
+      "az_to_tr_error": false,
+      "answer": "Bilmiyorum.",
+      "sources": [],
+      "error": null,
+      "error_type": null
+    },
+    {
+      "question": "Esnek çalışma saatlerinde ortak çalışma saatleri hangileridir?",
+      "expected_language": "TR",
+      "detected_language": "TR",
+      "correct_language": true,
+      "az_to_tr_error": false,
+      "answer": "Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.",
+      "sources": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        }
+      ],
+      "error": null,
+      "error_type": null
+    },
+    {
+      "question": "What is the maximum number of remote workdays per week?",
+      "expected_language": "EN",
+      "detected_language": "EN",
+      "correct_language": true,
+      "az_to_tr_error": false,
+      "answer": "The maximum number of remote workdays per week is up to two days (\"company_policy.pdf\", page 1; \"employee_handbook.pdf\", page 3; \"faq.pdf\", page 1; \"employee_handbook.pdf\", page 1).",
+      "sources": [
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        }
+      ],
+      "error": null,
+      "error_type": null
+    },
+    {
+      "question": "What is the annual training allowance?",
+      "expected_language": "EN",
+      "detected_language": null,
+      "correct_language": false,
+      "az_to_tr_error": false,
+      "answer": null,
+      "sources": [],
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "error_type": "ServerError"
+    },
+    {
+      "question": "What is the minimum password length?",
+      "expected_language": "EN",
+      "detected_language": "EN",
+      "correct_language": true,
+      "az_to_tr_error": false,
+      "answer": "All employee account passwords must contain at least 14 characters.",
+      "sources": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        }
+      ],
+      "error": null,
+      "error_type": null
+    },
+    {
+      "question": "By what date must employees submit the internet allowance receipt?",
+      "expected_language": "EN",
+      "detected_language": "EN",
+      "correct_language": true,
+      "az_to_tr_error": false,
+      "answer": "I don't know.",
+      "sources": [],
+      "error": null,
+      "error_type": null
+    },
+    {
+      "question": "What is the maximum hotel cost per night?",
+      "expected_language": "EN",
+      "detected_language": "EN",
+      "correct_language": true,
+      "az_to_tr_error": false,
+      "answer": "The maximum hotel cost per night is 1800 TRY.",
+      "sources": [
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1
+        }
+      ],
+      "error": null,
+      "error_type": null
+    }
+  ]
+}
