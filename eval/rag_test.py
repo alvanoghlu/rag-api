@@ -5,7 +5,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 API_URL = "http://localhost:8000/ask"
-OUTPUT_FILE = Path("eval/day53_rag_test.json")
+OUTPUT_FILE = Path("eval/rag_test.json")
 
 TEST_CASES = [
     {
