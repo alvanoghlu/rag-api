@@ -87,7 +87,7 @@ TEST_CASES = [
 
 
 def ask_question(question: str) -> dict:
-    payload = json.dumps({"question": question}).encode("utf-8")
+    payload = json.dumps({"question": question, "user_id": 1}).encode("utf-8")
 
     request = Request(
         API_URL,

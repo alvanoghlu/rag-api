@@ -93,7 +93,7 @@ def main() -> None:
         question = test_case["question"]
         expected_chunks = test_case["expected_chunks"]
 
-        results = search(question, limit=max(K_VALUES))
+        results = search(question, limit=max(K_VALUES), user_id=1)
 
         print(f"\n[{index}/{len(questions)}] {question}")
 

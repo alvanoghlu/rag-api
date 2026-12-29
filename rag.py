@@ -92,9 +92,14 @@ def answer(
     question: str,
     k: int = 10,
     document_id: int | None = None,
+    *,
+    user_id: int,
 ) -> dict:
-    if not question.strip():
+    if not isinstance(question, str) or not question.strip():
         raise ValueError("Question cannot be empty.")
+
+    if isinstance(user_id, bool) or not isinstance(user_id, int) or user_id < 1:
+        raise ValueError("user_id must be a positive integer.")
 
     if k < 1:
         raise ValueError("k must be at least 1.")
@@ -109,6 +114,7 @@ def answer(
         question,
         limit=k,
         document_id=document_id,
+        user_id=user_id,
     )
 
     if not results:
@@ -152,7 +158,7 @@ def answer(
 if __name__ == "__main__":
     question = "What are the rules for remote work?"
 
-    result = answer(question)
+    result = answer(question, user_id=1)
 
     print("\nAnswer:")
     print(result["answer"])

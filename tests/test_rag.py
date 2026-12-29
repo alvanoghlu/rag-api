@@ -64,18 +64,14 @@ def test_validate_sources_accepts_only_retrieved_sources():
 def test_validate_sources_removes_duplicates():
     from schemas import GeneratedSource
 
-    results = [
-        ("FAQ content", "faq.pdf", 1, 0.2),
-    ]
+    results = [("FAQ content", "faq.pdf", 1, 0.2)]
 
     generated_sources = [
         GeneratedSource(source="faq.pdf", page=1),
         GeneratedSource(source="faq.pdf", page=1),
     ]
 
-    validated = validate_sources(generated_sources, results)
-
-    assert validated == [
+    assert validate_sources(generated_sources, results) == [
         {"source": "faq.pdf", "page": 1},
     ]
 
@@ -87,7 +83,8 @@ def test_answer_returns_generated_answer_and_validated_sources(monkeypatch):
         ("Another FAQ detail.", "faq.pdf", 1, 0.4),
     ]
 
-    def fake_search(question, limit, document_id=None):
+    def fake_search(question, limit, document_id=None, *, user_id):
+        assert user_id == 2
         return fake_results[:limit]
 
     def fake_ask_gemini(system_prompt, user_prompt):
@@ -107,34 +104,28 @@ def test_answer_returns_generated_answer_and_validated_sources(monkeypatch):
     monkeypatch.setattr("rag.search", fake_search)
     monkeypatch.setattr("rag.ask_gemini", fake_ask_gemini)
 
-    result = answer("Remote work rules?", k=3)
+    result = answer("Remote work rules?", k=3, user_id=2)
 
     assert result["answer"] == ("Employees can work remotely up to two days per week.")
-
-    assert result["sources"] == [
-        {"source": "faq.pdf", "page": 1},
-    ]
+    assert result["sources"] == [{"source": "faq.pdf", "page": 1}]
 
 
-def test_answer_passes_document_id_to_search(monkeypatch):
+def test_answer_passes_user_and_document_ids_to_search(monkeypatch):
     captured = {}
 
-    def fake_search(question, limit, document_id=None):
+    def fake_search(question, limit, document_id=None, *, user_id):
         captured["question"] = question
         captured["limit"] = limit
         captured["document_id"] = document_id
+        captured["user_id"] = user_id
 
-        return [
-            ("Annual leave is 20 days.", "company_policy.pdf", 1, 0.2),
-        ]
+        return [("Annual leave is 20 days.", "company_policy.pdf", 1, 0.2)]
 
     def fake_ask_gemini(system_prompt, user_prompt):
         return json.dumps(
             {
                 "answer": "Annual leave is 20 days.",
-                "sources": [
-                    {"source": "company_policy.pdf", "page": 1},
-                ],
+                "sources": [{"source": "company_policy.pdf", "page": 1}],
             }
         )
 
@@ -144,13 +135,15 @@ def test_answer_passes_document_id_to_search(monkeypatch):
     answer(
         "What is annual leave?",
         k=5,
-        document_id=1,
+        document_id=12,
+        user_id=9,
     )
 
     assert captured == {
         "question": "What is annual leave?",
         "limit": 5,
-        "document_id": 1,
+        "document_id": 12,
+        "user_id": 9,
     }
 
 
@@ -161,7 +154,7 @@ def test_answer_rejects_invalid_json_from_llm(monkeypatch):
 
     monkeypatch.setattr(
         "rag.search",
-        lambda question, limit, document_id=None: fake_results,
+        lambda *args, **kwargs: fake_results,
     )
     monkeypatch.setattr(
         "rag.ask_gemini",
@@ -169,22 +162,27 @@ def test_answer_rejects_invalid_json_from_llm(monkeypatch):
     )
 
     with pytest.raises(ValueError):
-        answer("Remote work rules?")
+        answer("Remote work rules?", user_id=1)
 
 
 def test_answer_rejects_empty_question():
     with pytest.raises(ValueError, match="Question cannot be empty"):
-        answer("   ")
+        answer("   ", user_id=1)
+
+
+def test_answer_rejects_invalid_user_id():
+    with pytest.raises(ValueError, match="user_id must be a positive integer"):
+        answer("Test question", user_id=0)
 
 
 def test_answer_rejects_invalid_k():
     with pytest.raises(ValueError, match="k must be at least 1"):
-        answer("Test question", k=0)
+        answer("Test question", k=0, user_id=1)
 
 
 def test_answer_rejects_invalid_document_id():
     with pytest.raises(ValueError, match="document_id must be a positive integer"):
-        answer("Test question", document_id=0)
+        answer("Test question", document_id=0, user_id=1)
 
 
 def test_answer_abstains_when_distance_exceeds_threshold(monkeypatch):
@@ -197,11 +195,11 @@ def test_answer_abstains_when_distance_exceeds_threshold(monkeypatch):
 
     monkeypatch.setattr(
         "rag.search",
-        lambda question, limit, document_id=None: fake_results,
+        lambda *args, **kwargs: fake_results,
     )
     monkeypatch.setattr("rag.ask_gemini", fail_if_called)
 
-    result = answer("What is the company's annual revenue?")
+    result = answer("What is the company's annual revenue?", user_id=1)
 
     assert result == {
         "answer": ABSTENTION_ANSWER,
@@ -218,24 +216,20 @@ def test_answer_calls_llm_when_distance_equals_threshold(monkeypatch):
         return json.dumps(
             {
                 "answer": "Test answer.",
-                "sources": [
-                    {"source": "company_policy.pdf", "page": 1},
-                ],
+                "sources": [{"source": "company_policy.pdf", "page": 1}],
             }
         )
 
     monkeypatch.setattr(
         "rag.search",
-        lambda question, limit, document_id=None: fake_results,
+        lambda *args, **kwargs: fake_results,
     )
     monkeypatch.setattr("rag.ask_gemini", fake_ask_gemini)
 
-    result = answer("Test question")
+    result = answer("Test question", user_id=1)
 
     assert result["answer"] == "Test answer."
-    assert result["sources"] == [
-        {"source": "company_policy.pdf", "page": 1},
-    ]
+    assert result["sources"] == [{"source": "company_policy.pdf", "page": 1}]
 
 
 def test_answer_abstains_when_search_returns_no_results(monkeypatch):
@@ -244,11 +238,11 @@ def test_answer_abstains_when_search_returns_no_results(monkeypatch):
 
     monkeypatch.setattr(
         "rag.search",
-        lambda question, limit, document_id=None: [],
+        lambda *args, **kwargs: [],
     )
     monkeypatch.setattr("rag.ask_gemini", fail_if_called)
 
-    result = answer("What is the company's annual revenue?")
+    result = answer("What is the company's annual revenue?", user_id=1)
 
     assert result == {
         "answer": ABSTENTION_ANSWER,
@@ -284,18 +278,17 @@ def test_answer_uses_question_language_in_prompt(monkeypatch):
         return json.dumps(
             {
                 "answer": "İllik məzuniyyət 24 iş günüdür.",
-                "sources": [
-                    {"source": "policy.pdf", "page": 1},
-                ],
+                "sources": [{"source": "policy.pdf", "page": 1}],
             }
         )
 
     monkeypatch.setattr(
-        "rag.search", lambda question, limit, document_id=None: fake_results
+        "rag.search",
+        lambda *args, **kwargs: fake_results,
     )
     monkeypatch.setattr("rag.ask_gemini", fake_ask_gemini)
 
-    result = answer("İllik məzuniyyət neçə iş günüdür?")
+    result = answer("İllik məzuniyyət neçə iş günüdür?", user_id=1)
 
     assert "Question language: Azerbaijani (AZ)." in captured["user_prompt"]
     assert result["answer"] == "İllik məzuniyyət 24 iş günüdür."
@@ -304,10 +297,10 @@ def test_answer_uses_question_language_in_prompt(monkeypatch):
 def test_answer_uses_localized_abstention(monkeypatch):
     monkeypatch.setattr(
         "rag.search",
-        lambda question, limit, document_id=None: [],
+        lambda *args, **kwargs: [],
     )
 
-    result = answer("İllik məzuniyyət neçə iş günüdür?")
+    result = answer("İllik məzuniyyət neçə iş günüdür?", user_id=1)
 
     assert result == {
         "answer": "Bilmirəm.",

@@ -68,7 +68,7 @@ def run_evaluation():
         start_time = time.perf_counter()
 
         try:
-            rag_result = answer(question, k=5)
+            rag_result = answer(question, k=5, user_id=1)
             latency = time.perf_counter() - start_time
 
             generated_answer = rag_result["answer"]

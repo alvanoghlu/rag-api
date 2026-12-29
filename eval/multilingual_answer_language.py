@@ -30,7 +30,7 @@ def load_questions() -> list[dict]:
 def answer_with_retry(question: str) -> dict:
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            return answer(question)
+            return answer(question, user_id=1)
 
         except APIError as exc:
             status_code = getattr(exc, "code", None)

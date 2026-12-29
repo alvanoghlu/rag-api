@@ -21,6 +21,7 @@ def main() -> None:
             with pdf_path.open("rb") as pdf_file:
                 response = client.post(
                     API_URL,
+                    data={"user_id": "1", "access_level": "private"},
                     files={
                         "file": (
                             pdf_path.name,

@@ -125,6 +125,7 @@ def main() -> None:
         retrieval_function=lambda question: search(
             question,
             limit=CANDIDATE_LIMIT,
+            user_id=1,
         ),
         system_name="Vector Search",
     )
@@ -135,6 +136,7 @@ def main() -> None:
             question,
             limit=CANDIDATE_LIMIT,
             candidate_limit=CANDIDATE_LIMIT,
+            user_id=1,
         ),
         system_name="Hybrid Search",
     )

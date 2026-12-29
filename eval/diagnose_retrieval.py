@@ -17,7 +17,7 @@ for question in questions:
     print(f"QUESTION: {question}")
     print("=" * 90)
 
-    results = search(question, limit=10)
+    results = search(question, limit=10, user_id=1)
 
     for index, (content, source, page, distance) in enumerate(results, start=1):
         print(f"\n[{index}] Source: {source} | Page: {page} | Distance: {distance:.4f}")

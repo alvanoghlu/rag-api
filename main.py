@@ -1,8 +1,9 @@
 import logging
 from io import BytesIO
+from typing import Literal
 
 import psycopg
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from pgvector.psycopg import register_vector
 from pypdf import PdfReader
 
@@ -24,10 +25,16 @@ MAX_FILE_SIZE = 10 * 1024 * 1024
 def run_rag_answer(
     question: str,
     document_id: int | None = None,
+    *,
+    user_id: int,
 ) -> dict:
     from rag import answer
 
-    return answer(question, document_id=document_id)
+    return answer(
+        question,
+        document_id=document_id,
+        user_id=user_id,
+    )
 
 
 @app.get("/")
@@ -36,7 +43,11 @@ def health_check():
 
 
 @app.post("/ingest", status_code=201)
-def ingest(file: UploadFile = File(...)):  # noqa: B008
+def ingest(
+    file: UploadFile = File(...),  # noqa: B008
+    user_id: int = Form(..., gt=0),
+    access_level: Literal["private", "public"] = Form("private"),
+):
     filename = file.filename or ""
 
     if file.content_type != "application/pdf" or not filename.lower().endswith(".pdf"):
@@ -136,13 +147,19 @@ def ingest(file: UploadFile = File(...)):  # noqa: B008
             with conn.cursor() as cursor:
                 cursor.execute(
                     """
-                    INSERT INTO documents (filename)
-                    VALUES (%s)
-                    ON CONFLICT (filename)
-                    DO UPDATE SET created_at = NOW()
+                    INSERT INTO documents (
+                        filename,
+                        owner_id,
+                        access_level
+                    )
+                    VALUES (%s, %s, %s)
+                    ON CONFLICT (owner_id, filename)
+                    DO UPDATE SET
+                        access_level = EXCLUDED.access_level,
+                        created_at = NOW()
                     RETURNING id
                     """,
-                    (filename,),
+                    (filename, user_id, access_level),
                 )
 
                 document_id = cursor.fetchone()[0]
@@ -199,6 +216,7 @@ def ask(request: AskRequest):
         result = run_rag_answer(
             request.question,
             document_id=request.document_id,
+            user_id=request.user_id,
         )
         return result
 

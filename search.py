@@ -5,27 +5,51 @@ from database import DATABASE_URL
 from embed import embed
 
 
+def _validate_user_id(user_id: int) -> None:
+    if isinstance(user_id, bool) or not isinstance(user_id, int) or user_id < 1:
+        raise ValueError("user_id must be a positive integer.")
+
+
 def search(
     query: str,
     limit: int = 5,
     document_id: int | None = None,
+    *,
+    user_id: int,
 ):
+    _validate_user_id(user_id)
+
+    if limit < 1:
+        raise ValueError("limit must be at least 1.")
+
+    if document_id is not None and document_id < 1:
+        raise ValueError("document_id must be a positive integer.")
+
     query_embedding = embed([query])[0]
 
     sql = """
-        SELECT content, source, page,
-               embedding <=> %s AS distance
-        FROM chunks
+        SELECT
+            c.content,
+            c.source,
+            c.page,
+            c.embedding <=> %s AS distance
+        FROM chunks AS c
+        JOIN documents AS d
+            ON d.id = c.document_id
+        WHERE (
+            d.owner_id = %s
+            OR d.access_level = 'public'
+        )
     """
 
-    params = [query_embedding]
+    params = [query_embedding, user_id]
 
     if document_id is not None:
-        sql += " WHERE document_id = %s"
+        sql += " AND c.document_id = %s"
         params.append(document_id)
 
     sql += """
-        ORDER BY embedding <=> %s
+        ORDER BY c.embedding <=> %s
         LIMIT %s
     """
 
@@ -46,7 +70,17 @@ def keyword_search(
     k: int = 5,
     document_id: int | None = None,
     config: str = "simple",
+    *,
+    user_id: int,
 ):
+    _validate_user_id(user_id)
+
+    if k < 1:
+        raise ValueError("k must be at least 1.")
+
+    if document_id is not None and document_id < 1:
+        raise ValueError("document_id must be a positive integer.")
+
     if config not in {"simple", "english"}:
         raise ValueError("Unsupported text search configuration.")
 
@@ -64,18 +98,25 @@ def keyword_search(
             ) AS tsquery
         )
         SELECT
-            chunks.content,
-            chunks.source,
-            chunks.page,
-            ts_rank(chunks.{tsv_column}, search_query.tsquery) AS rank
-        FROM chunks, search_query
-        WHERE chunks.{tsv_column} @@ search_query.tsquery
+            c.content,
+            c.source,
+            c.page,
+            ts_rank(c.{tsv_column}, search_query.tsquery) AS rank
+        FROM chunks AS c
+        JOIN documents AS d
+            ON d.id = c.document_id
+        CROSS JOIN search_query
+        WHERE c.{tsv_column} @@ search_query.tsquery
+          AND (
+              d.owner_id = %s
+              OR d.access_level = 'public'
+          )
     """
 
-    params = [config, config, query]
+    params = [config, config, query, user_id]
 
     if document_id is not None:
-        sql += " AND chunks.document_id = %s"
+        sql += " AND c.document_id = %s"
         params.append(document_id)
 
     sql += """
@@ -103,16 +144,11 @@ def reciprocal_rank_fusion(
     for results in (vector_results, keyword_results):
         for rank, result in enumerate(results, start=1):
             content, source, page, _score = result
-
             document_key = (content, source, page)
 
             scores[document_key] = scores.get(document_key, 0.0) + 1.0 / (k + rank)
 
-            documents[document_key] = (
-                content,
-                source,
-                page,
-            )
+            documents[document_key] = (content, source, page)
 
     ranked_documents = sorted(
         scores.items(),
@@ -130,11 +166,16 @@ def hybrid_search(
     limit: int = 5,
     document_id: int | None = None,
     candidate_limit: int = 20,
+    *,
+    user_id: int,
 ):
+    _validate_user_id(user_id)
+
     vector_results = search(
         query,
         limit=candidate_limit,
         document_id=document_id,
+        user_id=user_id,
     )
 
     keyword_results = keyword_search(
@@ -142,6 +183,7 @@ def hybrid_search(
         k=candidate_limit,
         document_id=document_id,
         config="english",
+        user_id=user_id,
     )
 
     fused_results = reciprocal_rank_fusion(
@@ -159,6 +201,7 @@ if __name__ == "__main__":
         question,
         limit=5,
         document_id=1,
+        user_id=1,
     )
 
     for index, result in enumerate(results, start=1):

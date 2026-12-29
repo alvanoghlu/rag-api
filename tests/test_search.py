@@ -1,4 +1,4 @@
-from search import search
+from search import keyword_search, reciprocal_rank_fusion, search
 
 
 class FakeCursor:
@@ -55,55 +55,105 @@ def setup_search_mocks(monkeypatch):
     return connection
 
 
-def test_search_filters_by_document_id(monkeypatch):
+def test_search_filters_by_owner_and_public_access(monkeypatch):
     connection = setup_search_mocks(monkeypatch)
 
     results = search(
         "What is annual leave?",
         limit=5,
-        document_id=1,
+        user_id=2,
     )
 
     query = connection.fake_cursor.query
     params = connection.fake_cursor.params
 
-    assert "WHERE document_id = %s" in query
-    assert params[1] == 1
+    assert "JOIN documents AS d" in query
+    assert "d.owner_id = %s" in query
+    assert "d.access_level = 'public'" in query
+    assert params[1] == 2
     assert results[0][1] == "company_policy.pdf"
 
 
-def test_search_without_document_id_uses_all_documents(monkeypatch):
+def test_search_filters_by_document_id_and_user(monkeypatch):
     connection = setup_search_mocks(monkeypatch)
 
     search(
         "What is annual leave?",
         limit=5,
+        document_id=12,
+        user_id=3,
     )
 
     query = connection.fake_cursor.query
     params = connection.fake_cursor.params
 
-    assert "WHERE document_id = %s" not in query
-    assert len(params) == 3
+    assert "c.document_id = %s" in query
+    assert params[1] == 3
+    assert params[2] == 12
 
 
-def test_search_document_id_is_parameterized(monkeypatch):
+def test_search_user_id_is_parameterized(monkeypatch):
     connection = setup_search_mocks(monkeypatch)
 
     search(
         "What is annual leave?",
-        document_id=123,
+        user_id=123,
     )
 
     query = connection.fake_cursor.query
     params = connection.fake_cursor.params
 
     assert "123" not in query
-    assert "WHERE document_id = %s" in query
     assert 123 in params
 
 
-from search import reciprocal_rank_fusion
+def test_search_rejects_invalid_user_id():
+    import pytest
+
+    with pytest.raises(ValueError, match="user_id must be a positive integer"):
+        search("What is annual leave?", user_id=0)
+
+
+def test_keyword_search_filters_by_owner_and_public_access(monkeypatch):
+    connection = setup_search_mocks(monkeypatch)
+
+    keyword_search(
+        "annual leave",
+        k=5,
+        user_id=7,
+    )
+
+    query = connection.fake_cursor.query
+    params = connection.fake_cursor.params
+
+    assert "JOIN documents AS d" in query
+    assert "d.owner_id = %s" in query
+    assert "d.access_level = 'public'" in query
+    assert params[3] == 7
+
+
+def test_keyword_search_filters_by_document_id(monkeypatch):
+    connection = setup_search_mocks(monkeypatch)
+
+    keyword_search(
+        "annual leave",
+        document_id=15,
+        user_id=7,
+    )
+
+    query = connection.fake_cursor.query
+    params = connection.fake_cursor.params
+
+    assert "c.document_id = %s" in query
+    assert params[3] == 7
+    assert params[4] == 15
+
+
+def test_keyword_search_rejects_unsupported_config():
+    import pytest
+
+    with pytest.raises(ValueError, match="Unsupported text search configuration"):
+        keyword_search("annual leave", user_id=1, config="invalid")
 
 
 def test_rrf_combines_both_result_lists():
@@ -117,33 +167,23 @@ def test_rrf_combines_both_result_lists():
         ("A", "doc.pdf", 1, 0.8),
     ]
 
-    results = reciprocal_rank_fusion(
-        vector_results,
-        keyword_results,
-    )
+    results = reciprocal_rank_fusion(vector_results, keyword_results)
 
     assert results[0][0] == "A"
     assert results[1][0] == "B"
 
 
 def test_rrf_keeps_documents_from_single_result_list():
-    vector_results = [
-        ("A", "doc.pdf", 1, 0.1),
-    ]
+    vector_results = [("A", "doc.pdf", 1, 0.1)]
 
-    results = reciprocal_rank_fusion(
-        vector_results,
-        [],
-    )
+    results = reciprocal_rank_fusion(vector_results, [])
 
     assert len(results) == 1
     assert results[0][0] == "A"
 
 
 def test_rrf_handles_empty_result_lists():
-    results = reciprocal_rank_fusion([], [])
-
-    assert results == []
+    assert reciprocal_rank_fusion([], []) == []
 
 
 def test_rrf_rewards_documents_found_in_both_lists():
@@ -157,9 +197,6 @@ def test_rrf_rewards_documents_found_in_both_lists():
         ("C", "doc.pdf", 3, 0.8),
     ]
 
-    results = reciprocal_rank_fusion(
-        vector_results,
-        keyword_results,
-    )
+    results = reciprocal_rank_fusion(vector_results, keyword_results)
 
     assert results[0][0] == "B"

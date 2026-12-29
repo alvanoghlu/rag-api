@@ -22,7 +22,7 @@ def load_questions() -> list[dict]:
 
 
 def evaluate_question(question: dict) -> dict:
-    results = search(question["question"], limit=1000)
+    results = search(question["question"], limit=1000, user_id=1)
 
     multilingual_results = [
         result for result in results if str(result[1]).startswith("multilingual_")
