@@ -12,5 +12,5 @@ data/pdfs/
 
 # Local database backups and generated evaluation output
 backups/
-eval/day53_rag_test.json
+eval/rag_test_results.json
 data/multilingual/*.pdf

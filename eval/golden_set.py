@@ -79,6 +79,37 @@ def recall_at_k(
     return hits / len(answerable_indices)
 
 
+def mrr(
+    results: list[list[str]],
+    expected: list[str | None],
+) -> float:
+    if len(results) != len(expected):
+        raise ValueError(
+            "results and expected must contain the same number of questions."
+        )
+
+    answerable_indices = [
+        index for index, source in enumerate(expected) if source is not None
+    ]
+
+    if not answerable_indices:
+        raise ValueError("MRR requires at least one answerable question.")
+
+    reciprocal_ranks = []
+
+    for index in answerable_indices:
+        expected_source = expected[index]
+        ranked_sources = results[index]
+
+        if expected_source in ranked_sources:
+            rank = ranked_sources.index(expected_source) + 1
+            reciprocal_ranks.append(1 / rank)
+        else:
+            reciprocal_ranks.append(0.0)
+
+    return sum(reciprocal_ranks) / len(reciprocal_ranks)
+
+
 def evaluate_retrieval_system(retrieval_function, items, k=5):
     results = []
     expected = []
@@ -88,7 +119,6 @@ def evaluate_retrieval_system(retrieval_function, items, k=5):
             continue
 
         retrieved = retrieval_function(item.question)
-
         sources = [result[1] for result in retrieved]
 
         results.append(sources)
@@ -103,63 +133,9 @@ def evaluate_retrieval_system(retrieval_function, items, k=5):
     }
 
 
-def main():
-    from search import hybrid_search, search
-
+if __name__ == "__main__":
     items = load_golden_set()
 
-    answerable = sum(item.expected_source is not None for item in items)
-    unanswerable = len(items) - answerable
-
-    print("=" * 65)
-    print("GOLDEN SET VALIDATION")
-    print("=" * 65)
-    print(f"Total questions: {len(items)}")
-    print(f"Answerable: {answerable}")
-    print(f"Unanswerable: {unanswerable}")
-
-    print("\nLanguage distribution:")
-    for language in ("AZ", "TR", "EN"):
-        count = sum(item.language == language for item in items)
-        print(f"{language}: {count}")
-
-    print("\n" + "=" * 65)
-    print("RETRIEVAL EVALUATION")
-    print("=" * 65)
-
-    vector_result = evaluate_retrieval_system(
-        retrieval_function=lambda question: search(
-            question,
-            limit=5,
-            user_id=1,
-        ),
-        items=items,
-        k=5,
-    )
-
-    hybrid_result = evaluate_retrieval_system(
-        retrieval_function=lambda question: hybrid_search(
-            question,
-            limit=5,
-            candidate_limit=20,
-            user_id=1,
-        ),
-        items=items,
-        k=5,
-    )
-
-    print(
-        f"Vector Search Recall@5: "
-        f"{vector_result['recall_at_k']:.2%} "
-        f"({vector_result['hits']}/{vector_result['total']})"
-    )
-
-    print(
-        f"Hybrid Search Recall@5: "
-        f"{hybrid_result['recall_at_k']:.2%} "
-        f"({hybrid_result['hits']}/{hybrid_result['total']})"
-    )
-
-
-if __name__ == "__main__":
-    main()
+    print(f"Golden Set loaded: {len(items)} questions")
+    print(f"Answerable: {sum(item.expected_source is not None for item in items)}")
+    print(f"Unanswerable: {sum(item.expected_source is None for item in items)}")

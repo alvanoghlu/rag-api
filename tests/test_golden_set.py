@@ -3,6 +3,7 @@ import pytest
 from eval.golden_set import (
     GoldenItem,
     load_golden_set,
+    mrr,
     recall_at_k,
 )
 
@@ -87,3 +88,45 @@ def test_recall_at_k_rejects_invalid_k():
 def test_recall_at_k_rejects_different_list_lengths():
     with pytest.raises(ValueError, match="same number"):
         recall_at_k([["a.pdf"]], ["a.pdf", "b.pdf"], k=5)
+
+
+def test_mrr_first_position():
+    results = [["a.pdf", "b.pdf"]]
+    expected = ["a.pdf"]
+
+    assert mrr(results, expected) == 1.0
+
+
+def test_mrr_second_position():
+    results = [["b.pdf", "a.pdf"]]
+    expected = ["a.pdf"]
+
+    assert mrr(results, expected) == 0.5
+
+
+def test_mrr_not_found():
+    results = [["b.pdf", "c.pdf"]]
+    expected = ["a.pdf"]
+
+    assert mrr(results, expected) == 0.0
+
+
+def test_mrr_excludes_unanswerable_questions():
+    results = [
+        ["a.pdf", "b.pdf"],
+        ["x.pdf", "y.pdf"],
+        ["a.pdf", "c.pdf"],
+    ]
+    expected = ["a.pdf", None, "c.pdf"]
+
+    assert mrr(results, expected) == 0.75
+
+
+def test_mrr_rejects_different_list_lengths():
+    with pytest.raises(ValueError, match="same number"):
+        mrr([["a.pdf"]], ["a.pdf", "b.pdf"])
+
+
+def test_mrr_rejects_empty_answerable_set():
+    with pytest.raises(ValueError, match="at least one answerable"):
+        mrr([["a.pdf"]], [None])

@@ -16,10 +16,10 @@ Evaluation results are development measurements. They do not establish productio
 
 ## 1. RAG Answer Evaluation
 
-Run the Day 53 evaluation against a running API:
+Run the RAG answer evaluation against a running API:
 
 ```bash
-python eval/day53_rag_test.py
+python eval/rag_test.py
 ```
 
 The evaluation includes:

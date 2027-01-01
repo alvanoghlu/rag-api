@@ -1,85 +1,49 @@
-
 # RAG API
 
-A multilingual Retrieval-Augmented Generation (RAG) API built with Python, FastAPI, PostgreSQL, pgvector, Sentence Transformers, and Google Gemini.
+A multilingual Retrieval-Augmented Generation (RAG) API built with FastAPI, PostgreSQL, pgvector, and Google Gemini.
 
-The application ingests PDF documents, creates multilingual embeddings, retrieves relevant content using hybrid search, and generates context-grounded answers.
+The system processes PDF documents, generates embeddings, retrieves relevant information, and generates context-based answers.
 
 ## Features
 
 - PDF document ingestion and text extraction
-- Section-aware text chunking
-- Multilingual embeddings (Azerbaijani, Turkish, English)
-- PostgreSQL with pgvector
-- Vector similarity search
-- PostgreSQL full-text keyword search
-- Hybrid retrieval with Reciprocal Rank Fusion (RRF)
-- Cosine-distance threshold filtering
-- Document-level permission filtering
-- Google Gemini integration
-- Structured response and source validation
-- Prompt-injection mitigation
-- Automated tests and retrieval evaluations
-- Docker support
+- Text chunking and embedding generation
+- Multilingual vector search
+- PostgreSQL keyword search
+- Hybrid retrieval using Reciprocal Rank Fusion (RRF)
+- Gemini-powered answer generation
+- Source-aware responses
+- User-based document filtering
+- Automated evaluation and testing
 
 ## Tech Stack
 
-- Python 3.12
-- FastAPI
-- PostgreSQL
-- pgvector
-- Sentence Transformers
-- Google Gemini
-- Pydantic
-- Pytest
-- Ruff
-- Docker
-
-## Embedding Model
-
-`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`
-
-- Embedding dimension: 384
-- Multilingual semantic embeddings
-- Shared embedding model for document ingestion and question retrieval
+- **Language:** Python 3.12
+- **API:** FastAPI
+- **Database:** PostgreSQL + pgvector
+- **Embeddings:** paraphrase-multilingual-MiniLM-L12-v2
+- **LLM:** Google Gemini
+- **Testing:** pytest
+- **Code Quality:** Ruff
+- **Infrastructure:** Docker
 
 ## Project Structure
 
 ```text
 rag-api/
-├── docs/          # Technical documentation
-├── eval/          # Evaluation scripts
-├── notes/         # Evaluation notes and results
-├── prompts/       # RAG prompts
-├── scripts/       # Dataset and ingestion scripts
-├── sql/           # Database schema and migrations
-├── tests/         # Automated tests
-├── main.py        # FastAPI application
-├── rag.py         # RAG pipeline
-├── search.py      # Vector and hybrid retrieval
-├── embed.py       # Embedding generation
-├── chunking.py    # Text chunking
-├── pdf_reader.py  # PDF extraction
-├── database.py    # Database connection
-├── store.py       # Document and chunk storage
-├── language.py    # Language detection
-├── llm.py         # Gemini integration
-├── schemas.py     # Pydantic schemas
-└── similarity.py  # Similarity calculations
+├── main.py
+├── search.py
+├── store.py
+├── config.py
+├── eval/
+├── docs/
+├── tests/
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
 ```
 
-## Documentation
-
-Detailed technical documentation is maintained separately:
-
-| Document | Description |
-|---|---|
-| [Architecture](docs/architecture.md) | System architecture and data flow |
-| [Retrieval](docs/retrieval.md) | Vector, keyword, and hybrid search |
-| [Evaluation](docs/evaluation.md) | Evaluation methodology and results |
-| [Security](docs/security.md) | Access control and security limitations |
-
-## Setup
+## Installation
 
 ### 1. Clone the repository
 
@@ -88,22 +52,17 @@ git clone https://github.com/alvanoghlu/rag-api.git
 cd rag-api
 ```
 
-### 2. Create a virtual environment
+### 2. Create virtual environment
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-```
-
-### 3. Install dependencies
-
-```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 3. Configure environment variables
 
-Create a `.env` file in the project root:
+Create a `.env` file:
 
 ```env
 DATABASE_URL=postgresql://postgres:postgres@localhost:5432/ragdb
@@ -111,81 +70,75 @@ GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-Never commit `.env` or expose API credentials.
-
-### 5. Start the application
-
-Start the services:
+### 4. Start PostgreSQL
 
 ```bash
 docker compose up -d
 ```
 
-Alternatively, run the API locally after starting PostgreSQL:
+### 5. Start the API
 
 ```bash
 uvicorn main:app --reload
 ```
 
-## API
+API: `http://localhost:8000`
 
-Base URL: `http://localhost:8000`
+Swagger documentation: `http://localhost:8000/docs`
 
-Interactive API documentation:
-
-`http://localhost:8000/docs`
+## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/` | Health check |
-| POST | `/ingest` | Upload and process a PDF |
-| POST | `/ask` | Ask a question using RAG |
+| POST | `/ingest` | Upload and process PDF documents |
+| POST | `/ask` | Ask questions about documents |
 
-## Evaluation
+## Retrieval Evaluation
 
-Run the main evaluation scripts:
+The multilingual Golden Set contains 30 questions: 25 answerable and 5 unanswerable.
+
+Latest Top-5 source-level evaluation:
+
+| Method | Recall@5 | MRR |
+|---|---:|---:|
+| Vector Search | 96% | 0.9333 |
+| Keyword Search | 80% | 0.7000 |
+| Hybrid Search | 100% | 0.8800 |
+
+Five Hybrid retrieval cases were manually investigated. Four involved cross-lingual ranking, while one exposed a ranking and source-level metric limitation.
+
+These metrics evaluate document retrieval, not exact answer-chunk retrieval or generated answer correctness.
+
+Run the evaluation:
 
 ```bash
-python eval/hybrid_retrieval_quality.py
-python eval/multilingual_retrieval.py
-python eval/rag_test.py
+python eval/retrieval_evaluation.py
 ```
 
-Current observed results:
-
-- Hybrid retrieval: improved MRR compared with vector-only retrieval.
-- Multilingual retrieval: 15/15 Top-5 hits.
-- Multilingual answer-language evaluation: 15/15 correct-language responses.
-
-See [Evaluation](docs/evaluation.md) for detailed metrics and methodology.
+Detailed results and methodology are available in the evaluation documentation.
 
 ## Testing
 
-Run automated tests:
-
 ```bash
-python -m pytest -q
-```
-
-Latest recorded standard test result: **68 passed, 1 deselected**.
-
-Run code-quality checks:
-
-```bash
+pytest -q
 ruff check .
 ruff format --check .
 ```
 
-## Known Limitations
+## Documentation
 
-- Azerbaijani and Turkish keyword search currently uses PostgreSQL's `simple` configuration.
-- Language detection is heuristic-based.
-- Authentication and trusted user identity management are not implemented.
-- Prompt-injection mitigations cannot guarantee complete protection.
-- Evaluation datasets are relatively small.
+For detailed technical explanations, see:
 
-See [Security](docs/security.md) and [Evaluation](docs/evaluation.md) for details.
+- [Architecture](docs/architecture.md)
+- [Retrieval Methods](docs/retrieval.md)
+- [Evaluation](docs/evaluation.md)
+- [Security](docs/security.md)
 
-## License
+## Future Improvements
 
-MIT
+- Cross-encoder reranking
+- Chunk-level retrieval metrics
+- Improved multilingual retrieval
+- Expanded evaluation dataset
+- Stronger authentication and authorization
