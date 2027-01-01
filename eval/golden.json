@@ -1,0 +1,242 @@
+[
+  {
+    "id": "AZ01",
+    "question": "Şirkət əməkdaşları həftədə maksimum neçə gün məsafədən işləyə bilərlər?",
+    "language": "AZ",
+    "expected_source": "multilingual_az_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Həftədə maksimum 3 gün."
+  },
+  {
+    "id": "AZ02",
+    "question": "Aylıq internet xərci kompensasiyası nə qədərdir?",
+    "language": "AZ",
+    "expected_source": "multilingual_az_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+  },
+  {
+    "id": "AZ03",
+    "question": "İnternet xərci qəbzi hər ayın neçəsinə qədər təqdim edilməlidir?",
+    "language": "AZ",
+    "expected_source": "multilingual_az_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Hər ayın 5-dək təqdim edilməlidir."
+  },
+  {
+    "id": "AZ04",
+    "question": "İnternet xərci təsdiqləndikdən sonra ödəniş neçə iş günü ərzində edilir?",
+    "language": "AZ",
+    "expected_source": "multilingual_az_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Təsdiqdən sonra 7 iş günü ərzində."
+  },
+  {
+    "id": "AZ05",
+    "question": "Şirkətin ümumi həftəlik görüşü hansı gün və saatda başlayır?",
+    "language": "AZ",
+    "expected_source": "multilingual_az_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Hər həftənin çərşənbə günü saat 10:00-da."
+  },
+  {
+    "id": "AZ06",
+    "question": "Şirkət hesablarının parolu minimum neçə simvoldan ibarət olmalıdır?",
+    "language": "AZ",
+    "expected_source": "multilingual_en_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Minimum 14 simvol."
+  },
+  {
+    "id": "AZ07",
+    "question": "Əməkdaşın təcili əlaqə məlumatları dəyişdikdə neçə saat ərzində yenilənməlidir?",
+    "language": "AZ",
+    "expected_source": "multilingual_en_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Dəyişiklikdən sonra 48 saat ərzində."
+  },
+  {
+    "id": "AZ08",
+    "question": "Şirkət tərəfindən verilən avadanlıq neçə ildən bir dəyişdirilə bilər?",
+    "language": "AZ",
+    "expected_source": "multilingual_en_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Hər 36 aydan bir."
+  },
+  {
+    "id": "AZ09",
+    "question": "Şirkət əməkdaşlarına illik bonus olaraq nə qədər pul ödənilir?",
+    "language": "AZ",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null
+  },
+  {
+    "id": "AZ10",
+    "question": "Şirkətin əməkdaşlara təqdim etdiyi noutbukların istehsalçısı hansı markadır?",
+    "language": "AZ",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null
+  },
+  {
+    "id": "TR01",
+    "question": "Çalışanlar yılda kaç iş günü ücretli yıllık izin kullanabilir?",
+    "language": "TR",
+    "expected_source": "multilingual_tr_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Yılda 24 iş günü ücretli yıllık izin."
+  },
+  {
+    "id": "TR02",
+    "question": "Yıllık izin başvurusu planlanan başlangıç tarihinden kaç gün önce yapılmalıdır?",
+    "language": "TR",
+    "expected_source": "multilingual_tr_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "En az 10 gün önce."
+  },
+  {
+    "id": "TR03",
+    "question": "İş seyahatlerinde otel konaklaması için gecelik azami ödeme limiti nedir?",
+    "language": "TR",
+    "expected_source": "multilingual_tr_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Gecelik azami 1800 TRY."
+  },
+  {
+    "id": "TR04",
+    "question": "Her çalışanın yıllık eğitim ve gelişim bütçesi ne kadardır?",
+    "language": "TR",
+    "expected_source": "multilingual_tr_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Yıllık 12000 TRY."
+  },
+  {
+    "id": "TR05",
+    "question": "Esnek çalışma düzeninde ortak çalışma saatleri hangi saatler arasındadır?",
+    "language": "TR",
+    "expected_source": "multilingual_tr_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "10:00 ile 15:00 arasındadır."
+  },
+  {
+    "id": "TR06",
+    "question": "Çalışanlar mesailerine saat kaç ile kaç arasında başlayabilir?",
+    "language": "TR",
+    "expected_source": "multilingual_tr_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "08:00 ile 10:00 arasında başlayabilirler."
+  },
+  {
+    "id": "TR07",
+    "question": "Acil durum iletişim bilgileri değiştiğinde kaç saat içinde güncellenmelidir?",
+    "language": "TR",
+    "expected_source": "multilingual_en_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Değişiklikten sonraki 48 saat içinde."
+  },
+  {
+    "id": "TR08",
+    "question": "Şirket tarafından sağlanan ekipman kaç ayda bir yenilenebilir?",
+    "language": "TR",
+    "expected_source": "multilingual_en_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Her 36 ayda bir."
+  },
+  {
+    "id": "TR09",
+    "question": "Aylık internet gideri desteği ne kadardır?",
+    "language": "TR",
+    "expected_source": "multilingual_az_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Aylık 75 AZN."
+  },
+  {
+    "id": "TR10",
+    "question": "Şirket çalışanlarına günlük yemek yardımı olarak ne kadar ödeme yapıyor?",
+    "language": "TR",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null
+  },
+  {
+    "id": "EN01",
+    "question": "What is the minimum password length for employee accounts?",
+    "language": "EN",
+    "expected_source": "multilingual_en_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "At least 14 characters."
+  },
+  {
+    "id": "EN02",
+    "question": "Is multi-factor authentication mandatory for employee accounts?",
+    "language": "EN",
+    "expected_source": "multilingual_en_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Yes. Multi-factor authentication is mandatory for every employee account."
+  },
+  {
+    "id": "EN03",
+    "question": "How quickly must suspected account compromise be reported?",
+    "language": "EN",
+    "expected_source": "multilingual_en_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Within 30 minutes."
+  },
+  {
+    "id": "EN04",
+    "question": "How often must system owners review privileged access?",
+    "language": "EN",
+    "expected_source": "security_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "At least quarterly."
+  },
+  {
+    "id": "EN05",
+    "question": "What should employees do when they receive an unexpected MFA prompt they did not initiate?",
+    "language": "EN",
+    "expected_source": "security_policy.pdf",
+    "expected_page": 2,
+    "reference_answer": "They must deny the request. Repeated unexpected prompts must be reported to IT Security."
+  },
+  {
+    "id": "EN06",
+    "question": "How should employees report suspicious phishing messages?",
+    "language": "EN",
+    "expected_source": "security_policy.pdf",
+    "expected_page": 2,
+    "reference_answer": "Use the email client's phishing-report function or forward the message to security@sample-company.example."
+  },
+  {
+    "id": "EN07",
+    "question": "Within how many business days should employees report suspected payslip errors?",
+    "language": "EN",
+    "expected_source": "employee_handbook.pdf",
+    "expected_page": 2,
+    "reference_answer": "Within five business days of receiving the payslip."
+  },
+  {
+    "id": "EN08",
+    "question": "Where can employees search for internal documents in the company portal?",
+    "language": "EN",
+    "expected_source": "user_guide.pdf",
+    "expected_page": 1,
+    "reference_answer": "Open the Documents tab and use the search field to search by title or keyword."
+  },
+  {
+    "id": "EN09",
+    "question": "How many weeks of paid parental leave does the company provide?",
+    "language": "EN",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null
+  },
+  {
+    "id": "EN10",
+    "question": "Does the company reimburse employees for personal parking expenses?",
+    "language": "EN",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null
+  }
+]
