@@ -1,0 +1,2544 @@
+{
+  "run_id": "20270102_145916",
+  "model": "BAAI/bge-reranker-v2-m3",
+  "device": "cuda:0",
+  "top_k": 5,
+  "candidate_limit": 20,
+  "batch_size": 2,
+  "total_questions": 30,
+  "baseline_metrics": {
+    "answerable_questions": 25,
+    "source_page_recall_at_5": 1.0,
+    "source_page_mrr": 0.88,
+    "evidence_recall_at_5": 0.96,
+    "evidence_mrr": 0.838,
+    "source_page_hits": 25.0,
+    "evidence_hits": 24.0
+  },
+  "reranker_metrics": {
+    "answerable_questions": 25,
+    "source_page_recall_at_5": 1.0,
+    "source_page_mrr": 1.0,
+    "evidence_recall_at_5": 1.0,
+    "evidence_mrr": 0.98,
+    "source_page_hits": 25.0,
+    "evidence_hits": 25.0
+  },
+  "average_retrieval_latency_ms": 68.4,
+  "average_reranking_latency_ms": 213.5,
+  "results": {
+    "AZ01": {
+      "question": "Şirkət əməkdaşları həftədə maksimum neçə gün məsafədən işləyə bilərlər?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_policy.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "həftədə maksimum 3 gün məsafədən işləyə bilərlər"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.213949920528394,
+          "reranker_score": null,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.5531840848372832,
+          "reranker_score": null,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.4402353691587142,
+          "reranker_score": null,
+          "content": "2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.4731502094798743,
+          "reranker_score": null,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.47775211362406955,
+          "reranker_score": null,
+          "content": "2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\nÇalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.213949920528394,
+          "reranker_score": 0.9997387528419495,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.5880872712687426,
+          "reranker_score": 0.7972412705421448,
+          "content": "3. Remote Work\nEmployees may request up to two remote-working days per week, subject to manager approval and role\nrequirements.\nEmployees working remotely must protect confidential information and remain reachable during agreed\nworking hours."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.6021645465435472,
+          "reranker_score": 0.7212526202201843,
+          "content": "3. Remote and Hybrid Work\nEligible roles may use a hybrid arrangement with manager approval. The default guideline is up to two remote\nworking days per week, subject to team coverage, performance, customer needs, and business requirements.\nRemote employees must be reachable during agreed core hours, attend scheduled meetings, maintain a suitable\nworking environment, and protect company information from unauthorized viewing or access.\nEmployees must use company-approved devices and collaboration"
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1,
+          "distance": 0.5964199881965646,
+          "reranker_score": 0.6524628400802612,
+          "content": "Can I work remotely?\nRemote work may be available for up to two days per week when approved by your manager. Some roles\nmay require more frequent on-site attendance."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.5531840848372832,
+          "reranker_score": 0.002693914109840989,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "AZ02": {
+      "question": "Aylıq internet xərci kompensasiyası nə qədərdir?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_faq.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "aylıq internet xərci kompensasiyası 75 AZN"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.1461124073826937,
+          "reranker_score": null,
+          "content": "1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.2331921893675114,
+          "reranker_score": null,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.6605379540308676,
+          "reranker_score": null,
+          "content": "receipts.\nBonus payments, commissions, and salary reviews are not guaranteed unless explicitly stated in a written agreement\nor required by applicable law."
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1,
+          "distance": 0.8828424278018355,
+          "reranker_score": null,
+          "content": "1. Signing In\nOpen the Northstar internal portal in your browser. Enter your company email address and password, then\ncomplete multi-factor authentication if prompted.\nIf sign-in fails, check that Caps Lock is off and that your device has an internet connection."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.6637643937558675,
+          "reranker_score": null,
+          "content": "5. Device and Network Security\nCompany-managed laptops and mobile devices must use supported operating systems, automatic screen locking,\ndisk encryption, and endpoint protection software.\nEmployees must install security updates within the time period communicated by IT. Users must not disable antivirus,\nendpoint monitoring, firewall controls, or device management software.\nPublic Wi-Fi should be avoided for confidential work. When remote access is necessary, employees must use"
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.1461124073826937,
+          "reranker_score": 0.9879926443099976,
+          "content": "1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.2331921893675114,
+          "reranker_score": 0.12984344363212585,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.6881653364163954,
+          "reranker_score": 7.426380761899054e-05,
+          "content": "6. Compensation and Payroll\nSalary, payment currency, pay date, and any variable compensation are specified in the employment contract or a\nseparate written agreement. The standard payroll date is the last business day of each month.\nEmployees should review their payslips and report suspected errors to Payroll within five business days of receipt.\nApproved business expenses are reimbursed under the expense policy and require valid supporting receipts.\nBonus payments, commissions, and salary"
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.7414110102092418,
+          "reranker_score": 4.870464181294665e-05,
+          "content": "for a short period.\n Request access through the approved ticketing process; managers must confirm the business need.\n Access must be removed promptly when a worker changes role or leaves the company.\nSystem owners must review privileged access at least quarterly. Standard user access must be reviewed at least\nevery six months."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.6637643937558675,
+          "reranker_score": 3.373722574906424e-05,
+          "content": "5. Device and Network Security\nCompany-managed laptops and mobile devices must use supported operating systems, automatic screen locking,\ndisk encryption, and endpoint protection software.\nEmployees must install security updates within the time period communicated by IT. Users must not disable antivirus,\nendpoint monitoring, firewall controls, or device management software.\nPublic Wi-Fi should be avoided for confidential work. When remote access is necessary, employees must use"
+        }
+      ],
+      "candidate_count": 20
+    },
+    "AZ03": {
+      "question": "İnternet xərci qəbzi hər ayın neçəsinə qədər təqdim edilməlidir?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_faq.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "qəbzi hər ayın 5-dək təqdim edilməlidir"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.14133918956203062,
+          "reranker_score": null,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.34960613740529145,
+          "reranker_score": null,
+          "content": "1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.6845297316019943,
+          "reranker_score": null,
+          "content": "2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.5786698343310253,
+          "reranker_score": null,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1,
+          "distance": 0.874710063587825,
+          "reranker_score": null,
+          "content": "1. Signing In\nOpen the Northstar internal portal in your browser. Enter your company email address and password, then\ncomplete multi-factor authentication if prompted.\nIf sign-in fails, check that Caps Lock is off and that your device has an internet connection."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.14133918956203062,
+          "reranker_score": 0.9987004995346069,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.34960613740529145,
+          "reranker_score": 0.0059110685251653194,
+          "content": "1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.6942484419832331,
+          "reranker_score": 0.0004044814850203693,
+          "content": "for a short period.\n Request access through the approved ticketing process; managers must confirm the business need.\n Access must be removed promptly when a worker changes role or leaves the company.\nSystem owners must review privileged access at least quarterly. Standard user access must be reviewed at least\nevery six months."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.6334599134701813,
+          "reranker_score": 0.0001476803736295551,
+          "content": "6. Compensation and Payroll\nSalary, payment currency, pay date, and any variable compensation are specified in the employment contract or a\nseparate written agreement. The standard payroll date is the last business day of each month.\nEmployees should review their payslips and report suspected errors to Payroll within five business days of receipt.\nApproved business expenses are reimbursed under the expense policy and require valid supporting receipts.\nBonus payments, commissions, and salary"
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.7069112125066184,
+          "reranker_score": 7.141901005525142e-05,
+          "content": "10. Exceptions, Compliance, and Review\nExceptions require a written business justification, an identified owner, a risk assessment, compensating controls,\nand approval from the IT Security Manager. Exceptions must have an expiration date.\nViolations may result in access suspension, mandatory retraining, or disciplinary action in accordance with company\nprocedures and applicable law.\nThis policy is reviewed at least annually and whenever a significant technology, threat, or regulatory change"
+        }
+      ],
+      "candidate_count": 20
+    },
+    "AZ04": {
+      "question": "İnternet xərci təsdiqləndikdən sonra ödəniş neçə iş günü ərzində edilir?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_faq.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "ödəniş 7 iş günü ərzində həyata keçirilir"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.2611171156597214,
+          "reranker_score": null,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.4905032082512786,
+          "reranker_score": null,
+          "content": "1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.5362060515524341,
+          "reranker_score": null,
+          "content": "2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.6695496978496545,
+          "reranker_score": null,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.41384028634474734,
+          "reranker_score": null,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.2611171156597214,
+          "reranker_score": 0.9974391460418701,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.5787998588342058,
+          "reranker_score": 0.003854363691061735,
+          "content": "6. Compensation and Payroll\nSalary, payment currency, pay date, and any variable compensation are specified in the employment contract or a\nseparate written agreement. The standard payroll date is the last business day of each month.\nEmployees should review their payslips and report suspected errors to Payroll within five business days of receipt.\nApproved business expenses are reimbursed under the expense policy and require valid supporting receipts.\nBonus payments, commissions, and salary"
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.4905032082512786,
+          "reranker_score": 0.0019043302163481712,
+          "content": "1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.6845448459690611,
+          "reranker_score": 0.0002824080875143409,
+          "content": "4. Annual Leave and Public Holidays\nThe standard annual paid-leave allowance is 20 working days per calendar year for a full-time employee, unless the\nemployment contract or applicable law provides a more favorable entitlement.\nAnnual leave should be requested through the HR system at least 10 working days before the intended start date.\nManager approval is required before non-refundable travel is booked. Approval depends on team coverage and\npreviously approved leave.\nUnused leave is handled"
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1,
+          "distance": 0.7047592295917935,
+          "reranker_score": 0.0002611903182696551,
+          "content": "When is payday?\nSalaries are normally paid on the last working day of each month. If the scheduled date falls on a public\nholiday, payment is usually made on the preceding working day."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "AZ05": {
+      "question": "Şirkətin ümumi həftəlik görüşü hansı gün və saatda başlayır?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_policy.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "çərşənbə günü saat 10:00-da başlayır"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.2873095191705478,
+          "reranker_score": null,
+          "content": "2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.33070869720639384,
+          "reranker_score": null,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.5253177999768104,
+          "reranker_score": null,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.33820213069276794,
+          "reranker_score": null,
+          "content": "2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\nÇalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.37931274275958693,
+          "reranker_score": null,
+          "content": "2. Working Hours and Attendance\nThe standard office schedule is Monday through Friday, 9:00 a.m. to 6:00 p.m., including a one-hour unpaid lunch\nbreak. Some teams may operate different schedules because of customer coverage or operational requirements.\nEmployees should arrive ready to work at the agreed start time and record attendance using the company’s approved\nsystem. Flexible schedules must be agreed with the direct manager in advance.\nIf an employee expects to be late or cannot attend"
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.2873095191705478,
+          "reranker_score": 0.9717254042625427,
+          "content": "2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.37931274275958693,
+          "reranker_score": 0.034100424498319626,
+          "content": "2. Working Hours and Attendance\nThe standard office schedule is Monday through Friday, 9:00 a.m. to 6:00 p.m., including a one-hour unpaid lunch\nbreak. Some teams may operate different schedules because of customer coverage or operational requirements.\nEmployees should arrive ready to work at the agreed start time and record attendance using the company’s approved\nsystem. Flexible schedules must be agreed with the direct manager in advance.\nIf an employee expects to be late or cannot attend"
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.4038944156924521,
+          "reranker_score": 0.00955939944833517,
+          "content": "1. Working Hours\nThe standard working day is eight hours, from 9:00 AM to 5:00 PM, Monday through Friday. Employees\nshould notify their manager if they expect to arrive late.\nA lunch break of one hour is provided. Teams may agree on a different schedule when business needs\nrequire it."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.33820213069276794,
+          "reranker_score": 0.008813166059553623,
+          "content": "2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\nÇalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.33070869720639384,
+          "reranker_score": 0.005159622989594936,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "AZ06": {
+      "question": "Şirkət hesablarının parolu minimum neçə simvoldan ibarət olmalıdır?",
+      "language": "AZ",
+      "expected_source": "multilingual_en_policy.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "at least 14 characters"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.5458031706533748,
+          "reranker_score": null,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.5994536796658825,
+          "reranker_score": null,
+          "content": "9. Third-Party Security\nVendors and service providers must receive only the minimum access needed to deliver an approved service.\nConfidential information may be shared only under an appropriate agreement and after the required risk review.\nBusiness owners must notify IT Security before connecting a new external service to company systems or\ntransferring company data to a vendor."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.6464568453392198,
+          "reranker_score": null,
+          "content": "1. Purpose and Scope\nThis Information Security Policy defines the minimum safeguards required to protect company information, systems,\ndevices, and business operations. It applies to all employees, contractors, temporary staff, and approved third parties\nwho access company resources.\nThe policy covers information in digital, printed, spoken, and stored formats. Department managers are responsible\nfor communicating relevant requirements to their teams."
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.4908886083175247,
+          "reranker_score": null,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.49638488193855923,
+          "reranker_score": null,
+          "content": "1. All employee account passwords must contain at least 14 characters."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.49638488193855923,
+          "reranker_score": 0.6066150069236755,
+          "content": "1. All employee account passwords must contain at least 14 characters."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.6023245506322079,
+          "reranker_score": 0.004451041109859943,
+          "content": "3. Identity and Access Management\nEvery user must access company systems through an individually assigned account. Shared accounts are prohibited\nunless an exception is formally approved by the IT Security Manager.\n Use a unique password for each company account and never share passwords with colleagues or managers.\n Enable multi-factor authentication wherever the service supports it.\n Lock the workstation whenever leaving it unattended, even for a short period.\n Request access through the"
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.5891107041524009,
+          "reranker_score": 0.0023596605751663446,
+          "content": "4. Passwords and Authentication\nPasswords must be difficult to guess and must not contain easily available personal details. Passwords and\nauthentication codes must not be sent through chat, email, or telephone.\nMulti-factor authentication requests must be denied if the user did not initiate the login. Repeated unexpected\nprompts must be reported to IT Security because they may indicate an account attack.\nPassword managers approved by the company may be used to generate and store credentials."
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.4908886083175247,
+          "reranker_score": 0.0010566838318482041,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.6782396687708259,
+          "reranker_score": 0.0007702931761741638,
+          "content": "for a short period.\n Request access through the approved ticketing process; managers must confirm the business need.\n Access must be removed promptly when a worker changes role or leaves the company.\nSystem owners must review privileged access at least quarterly. Standard user access must be reviewed at least\nevery six months."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "AZ07": {
+      "question": "Əməkdaşın təcili əlaqə məlumatları dəyişdikdə neçə saat ərzində yenilənməlidir?",
+      "language": "AZ",
+      "expected_source": "multilingual_en_faq.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "within 48 hours after any change"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.39265646766179485,
+          "reranker_score": null,
+          "content": "2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.42538446181232326,
+          "reranker_score": null,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.3226098565695368,
+          "reranker_score": null,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1,
+          "distance": 0.40970412910870035,
+          "reranker_score": null,
+          "content": "1. Employees must update their emergency contact information within 48 hours\nafter any change."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.4316201666024403,
+          "reranker_score": null,
+          "content": "2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\nÇalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1,
+          "distance": 0.40970412910870035,
+          "reranker_score": 0.9935368895530701,
+          "content": "1. Employees must update their emergency contact information within 48 hours\nafter any change."
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.4632209851855644,
+          "reranker_score": 0.0007763299508951604,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.524948313143903,
+          "reranker_score": 0.0005295418086461723,
+          "content": "for a short period.\n Request access through the approved ticketing process; managers must confirm the business need.\n Access must be removed promptly when a worker changes role or leaves the company.\nSystem owners must review privileged access at least quarterly. Standard user access must be reviewed at least\nevery six months."
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.5172286593312757,
+          "reranker_score": 0.00021654405281879008,
+          "content": "1. Working Hours\nThe standard working day is eight hours, from 9:00 AM to 5:00 PM, Monday through Friday. Employees\nshould notify their manager if they expect to arrive late.\nA lunch break of one hour is provided. Teams may agree on a different schedule when business needs\nrequire it."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.5018380143370491,
+          "reranker_score": 0.000191104321856983,
+          "content": "2. Working Hours and Attendance\nThe standard office schedule is Monday through Friday, 9:00 a.m. to 6:00 p.m., including a one-hour unpaid lunch\nbreak. Some teams may operate different schedules because of customer coverage or operational requirements.\nEmployees should arrive ready to work at the agreed start time and record attendance using the company’s approved\nsystem. Flexible schedules must be agreed with the direct manager in advance.\nIf an employee expects to be late or cannot attend"
+        }
+      ],
+      "candidate_count": 20
+    },
+    "AZ08": {
+      "question": "Şirkət tərəfindən verilən avadanlıq neçə ildən bir dəyişdirilə bilər?",
+      "language": "AZ",
+      "expected_source": "multilingual_en_faq.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "replacement every 36 months"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.5477173390579131,
+          "reranker_score": null,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1,
+          "distance": 0.43445371658029475,
+          "reranker_score": null,
+          "content": "2. Company-provided equipment is eligible for replacement every 36 months."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.5546839007314994,
+          "reranker_score": null,
+          "content": "technology, threat, or regulatory change occurs.\nThe IT Security Manager owns the document and maintains the revision history."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.5700408874436784,
+          "reranker_score": null,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.5798223543401044,
+          "reranker_score": null,
+          "content": "10. Exceptions, Compliance, and Review\nExceptions require a written business justification, an identified owner, a risk assessment, compensating controls,\nand approval from the IT Security Manager. Exceptions must have an expiration date.\nViolations may result in access suspension, mandatory retraining, or disciplinary action in accordance with company\nprocedures and applicable law.\nThis policy is reviewed at least annually and whenever a significant technology, threat, or regulatory change"
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1,
+          "distance": 0.43445371658029475,
+          "reranker_score": 0.9720456600189209,
+          "content": "2. Company-provided equipment is eligible for replacement every 36 months."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.5798223543401044,
+          "reranker_score": 0.0008072304772213101,
+          "content": "10. Exceptions, Compliance, and Review\nExceptions require a written business justification, an identified owner, a risk assessment, compensating controls,\nand approval from the IT Security Manager. Exceptions must have an expiration date.\nViolations may result in access suspension, mandatory retraining, or disciplinary action in accordance with company\nprocedures and applicable law.\nThis policy is reviewed at least annually and whenever a significant technology, threat, or regulatory change"
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.5477173390579131,
+          "reranker_score": 0.0004765612829942256,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.6579680061280062,
+          "reranker_score": 0.00040290519245900214,
+          "content": "for a short period.\n Request access through the approved ticketing process; managers must confirm the business need.\n Access must be removed promptly when a worker changes role or leaves the company.\nSystem owners must review privileged access at least quarterly. Standard user access must be reviewed at least\nevery six months."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.7033346042094325,
+          "reranker_score": 0.00032503585680387914,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "AZ09": {
+      "question": "Şirkət əməkdaşlarına illik bonus olaraq nə qədər pul ödənilir?",
+      "language": "AZ",
+      "expected_source": null,
+      "expected_page": null,
+      "expected_evidence": null,
+      "baseline": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.44217727788026673,
+          "reranker_score": null,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.48584234234235346,
+          "reranker_score": null,
+          "content": "receipts.\nBonus payments, commissions, and salary reviews are not guaranteed unless explicitly stated in a written agreement\nor required by applicable law."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.5248053823038834,
+          "reranker_score": null,
+          "content": "6. Compensation and Payroll\nSalary, payment currency, pay date, and any variable compensation are specified in the employment contract or a\nseparate written agreement. The standard payroll date is the last business day of each month.\nEmployees should review their payslips and report suspected errors to Payroll within five business days of receipt.\nApproved business expenses are reimbursed under the expense policy and require valid supporting receipts.\nBonus payments, commissions, and salary"
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.4347310628583807,
+          "reranker_score": null,
+          "content": "1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.508355859298341,
+          "reranker_score": null,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.5248053823038834,
+          "reranker_score": 0.0026834397576749325,
+          "content": "6. Compensation and Payroll\nSalary, payment currency, pay date, and any variable compensation are specified in the employment contract or a\nseparate written agreement. The standard payroll date is the last business day of each month.\nEmployees should review their payslips and report suspected errors to Payroll within five business days of receipt.\nApproved business expenses are reimbursed under the expense policy and require valid supporting receipts.\nBonus payments, commissions, and salary"
+        },
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1,
+          "distance": 0.600130212571489,
+          "reranker_score": 0.0025016965810209513,
+          "content": "2. Her çalışanın yıllık eğitim ve gelişim bütçesi 12000 TRY olarak belirlenmiştir."
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.5719896757203305,
+          "reranker_score": 0.0023322340566664934,
+          "content": "2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.4347310628583807,
+          "reranker_score": 0.0011559007689356804,
+          "content": "1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.6131491834550513,
+          "reranker_score": 0.0008328334079124033,
+          "content": "4. Annual Leave and Public Holidays\nThe standard annual paid-leave allowance is 20 working days per calendar year for a full-time employee, unless the\nemployment contract or applicable law provides a more favorable entitlement.\nAnnual leave should be requested through the HR system at least 10 working days before the intended start date.\nManager approval is required before non-refundable travel is booked. Approval depends on team coverage and\npreviously approved leave.\nUnused leave is handled"
+        }
+      ],
+      "candidate_count": 20
+    },
+    "AZ10": {
+      "question": "Şirkətin əməkdaşlara təqdim etdiyi noutbukların istehsalçısı hansı markadır?",
+      "language": "AZ",
+      "expected_source": null,
+      "expected_page": null,
+      "expected_evidence": null,
+      "baseline": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.6089949156190904,
+          "reranker_score": null,
+          "content": "1. Welcome and Employment Principles\nThis Employee Handbook summarizes common workplace practices for the fictional Sample Company. It is intended\nas a practical guide for employees and managers and should be read together with the employee’s contract and\napplicable local law.\nThe company aims to maintain a respectful, safe, inclusive, and productive workplace. Employees are expected to\nact honestly, communicate professionally, protect company information, and perform assigned responsibilities and perform assigned responsibilities with\nreasonable care."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.8523931083046066,
+          "reranker_score": null,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.6149102107750439,
+          "reranker_score": null,
+          "content": "Sample company document — fictional training material Page 3"
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.6152952362709423,
+          "reranker_score": null,
+          "content": "Sample company document — fictional training material Page 2"
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.6759577723691408,
+          "reranker_score": null,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.6759577723691408,
+          "reranker_score": 7.254361844388768e-05,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.8012196268571405,
+          "reranker_score": 4.006369272246957e-05,
+          "content": "9. Health, Safety, and Workplace Facilities\nEmployees must follow safety instructions, keep work areas reasonably clear, and report hazards, injuries, and\nunsafe conditions promptly.\nVisitors must follow reception and access procedures and must be accompanied in restricted areas. Emergency exits\nand safety equipment must remain unobstructed.\nEmployees working remotely are responsible for maintaining a reasonably safe workspace and taking appropriate\nbreaks. The company may provide ergonomic breaks. The company may provide ergonomic guidance or equipment subject to role and policy requirements."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.6089949156190904,
+          "reranker_score": 3.591300992411561e-05,
+          "content": "1. Welcome and Employment Principles\nThis Employee Handbook summarizes common workplace practices for the fictional Sample Company. It is intended\nas a practical guide for employees and managers and should be read together with the employee’s contract and\napplicable local law.\nThe company aims to maintain a respectful, safe, inclusive, and productive workplace. Employees are expected to\nact honestly, communicate professionally, protect company information, and perform assigned responsibilities and perform assigned responsibilities with\nreasonable care."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.7808965469074451,
+          "reranker_score": 2.977311669383198e-05,
+          "content": "6. Email, Web, and Phishing\nEmployees must inspect unexpected attachments, links, payment requests, and messages that create urgency. The\ndisplay name of a sender is not sufficient proof of identity.\nSuspicious messages must be reported using the email client’s phishing-report function or forwarded to\nsecurity@sample-company.example. Employees must not reply to suspected phishing messages or download\nunexpected files.\nCompany email must not be used to register for unrelated personal services. used to register for unrelated personal services. Automatic forwarding of company email\nto personal accounts is prohibited."
+        },
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1,
+          "distance": 0.7079547769603884,
+          "reranker_score": 2.908344322349876e-05,
+          "content": "2. Company-provided equipment is eligible for replacement every 36 months."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "TR01": {
+      "question": "Çalışanlar yılda kaç iş günü ücretli yıllık izin kullanabilir?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_policy.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "24 iş günü ücretli yıllık izin"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.2153235113021692,
+          "reranker_score": null,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.4807633680778305,
+          "reranker_score": null,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.43776650169434295,
+          "reranker_score": null,
+          "content": "2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\nÇalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir."
+        },
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1,
+          "distance": 0.5379513291697913,
+          "reranker_score": null,
+          "content": "2. Her çalışanın yıllık eğitim ve gelişim bütçesi 12000 TRY olarak belirlenmiştir."
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.29078217127610695,
+          "reranker_score": null,
+          "content": "2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.2153235113021692,
+          "reranker_score": 0.9995121955871582,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.3070264628122581,
+          "reranker_score": 0.8664717674255371,
+          "content": "4. Annual Leave and Public Holidays\nThe standard annual paid-leave allowance is 20 working days per calendar year for a full-time employee, unless the\nemployment contract or applicable law provides a more favorable entitlement.\nAnnual leave should be requested through the HR system at least 10 working days before the intended start date.\nManager approval is required before non-refundable travel is booked. Approval depends on team coverage and\npreviously approved leave.\nUnused leave is handled"
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.29078217127610695,
+          "reranker_score": 0.8063956499099731,
+          "content": "2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3,
+          "distance": 0.41807061074718554,
+          "reranker_score": 0.6934729218482971,
+          "content": "How much annual leave do I receive?\nThe handbook’s standard guideline is 20 working days per calendar year for a full-time employee. Your contract and\napplicable law may provide a different or more favorable entitlement."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3,
+          "distance": 0.524430651180818,
+          "reranker_score": 0.025130946189165115,
+          "content": "When should I request annual leave?\nSubmit the request through the HR system at least 10 working days before the intended start date and wait for\napproval before making non-refundable bookings."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "TR02": {
+      "question": "Yıllık izin başvurusu planlanan başlangıç tarihinden kaç gün önce yapılmalıdır?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_policy.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "en az 10 gün önce yapılmalıdır"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.2730235182286703,
+          "reranker_score": null,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.601327894164386,
+          "reranker_score": null,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3,
+          "distance": 0.320944115628206,
+          "reranker_score": null,
+          "content": "When should I request annual leave?\nSubmit the request through the HR system at least 10 working days before the intended start date and wait for\napproval before making non-refundable bookings."
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1,
+          "distance": 0.4451526337402504,
+          "reranker_score": null,
+          "content": "How do I request annual leave?\nSubmit a leave request to your direct manager at least ten working days before the planned start date.\nWait for written approval before making non-refundable travel arrangements."
+        },
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1,
+          "distance": 0.7689485526227722,
+          "reranker_score": null,
+          "content": "2. Her çalışanın yıllık eğitim ve gelişim bütçesi 12000 TRY olarak belirlenmiştir."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.2730235182286703,
+          "reranker_score": 0.9990563988685608,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1,
+          "distance": 0.4451526337402504,
+          "reranker_score": 0.9725192785263062,
+          "content": "How do I request annual leave?\nSubmit a leave request to your direct manager at least ten working days before the planned start date.\nWait for written approval before making non-refundable travel arrangements."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3,
+          "distance": 0.320944115628206,
+          "reranker_score": 0.9503188729286194,
+          "content": "When should I request annual leave?\nSubmit the request through the HR system at least 10 working days before the intended start date and wait for\napproval before making non-refundable bookings."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.6258091488954506,
+          "reranker_score": 0.9366336464881897,
+          "content": "4. Annual Leave and Public Holidays\nThe standard annual paid-leave allowance is 20 working days per calendar year for a full-time employee, unless the\nemployment contract or applicable law provides a more favorable entitlement.\nAnnual leave should be requested through the HR system at least 10 working days before the intended start date.\nManager approval is required before non-refundable travel is booked. Approval depends on team coverage and\npreviously approved leave.\nUnused leave is handled"
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.6578932669516158,
+          "reranker_score": 0.29421496391296387,
+          "content": "2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "TR03": {
+      "question": "İş seyahatlerinde otel konaklaması için gecelik azami ödeme limiti nedir?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_faq.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "azami ödeme limiti 1800 TRY"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1,
+          "distance": 0.11698098908949062,
+          "reranker_score": null,
+          "content": "1. İş seyahatlerinde otel konaklaması için gecelik azami ödeme limiti 1800 TRY'dir."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.5940072567214448,
+          "reranker_score": null,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.6206712062808097,
+          "reranker_score": null,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.535242584225214,
+          "reranker_score": null,
+          "content": "4. Annual Leave and Public Holidays\nThe standard annual paid-leave allowance is 20 working days per calendar year for a full-time employee, unless the\nemployment contract or applicable law provides a more favorable entitlement.\nAnnual leave should be requested through the HR system at least 10 working days before the intended start date.\nManager approval is required before non-refundable travel is booked. Approval depends on team coverage and\npreviously approved leave.\nUnused leave is handled"
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.5597529105650838,
+          "reranker_score": null,
+          "content": "2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1,
+          "distance": 0.11698098908949062,
+          "reranker_score": 0.999891996383667,
+          "content": "1. İş seyahatlerinde otel konaklaması için gecelik azami ödeme limiti 1800 TRY'dir."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.535242584225214,
+          "reranker_score": 0.0015307451831176877,
+          "content": "4. Annual Leave and Public Holidays\nThe standard annual paid-leave allowance is 20 working days per calendar year for a full-time employee, unless the\nemployment contract or applicable law provides a more favorable entitlement.\nAnnual leave should be requested through the HR system at least 10 working days before the intended start date.\nManager approval is required before non-refundable travel is booked. Approval depends on team coverage and\npreviously approved leave.\nUnused leave is handled"
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.5940072567214448,
+          "reranker_score": 0.0003905139456037432,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.5803619684164649,
+          "reranker_score": 0.00035557945375330746,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.5597529105650838,
+          "reranker_score": 0.00021824207215104252,
+          "content": "2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "TR04": {
+      "question": "Her çalışanın yıllık eğitim ve gelişim bütçesi ne kadardır?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_faq.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "bütçesi 12000 TRY"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1,
+          "distance": 0.2918199954000702,
+          "reranker_score": null,
+          "content": "2. Her çalışanın yıllık eğitim ve gelişim bütçesi 12000 TRY olarak belirlenmiştir."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.594640941596796,
+          "reranker_score": null,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3,
+          "distance": 0.4867590804367571,
+          "reranker_score": null,
+          "content": "How much annual leave do I receive?\nThe handbook’s standard guideline is 20 working days per calendar year for a full-time employee. Your contract and\napplicable law may provide a different or more favorable entitlement."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.498554310487047,
+          "reranker_score": null,
+          "content": "4. Annual Leave and Public Holidays\nThe standard annual paid-leave allowance is 20 working days per calendar year for a full-time employee, unless the\nemployment contract or applicable law provides a more favorable entitlement.\nAnnual leave should be requested through the HR system at least 10 working days before the intended start date.\nManager approval is required before non-refundable travel is booked. Approval depends on team coverage and\npreviously approved leave.\nUnused leave is handled"
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.5571716984096813,
+          "reranker_score": null,
+          "content": "2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1,
+          "distance": 0.2918199954000702,
+          "reranker_score": 0.9988213181495667,
+          "content": "2. Her çalışanın yıllık eğitim ve gelişim bütçesi 12000 TRY olarak belirlenmiştir."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.588935130912995,
+          "reranker_score": 0.004182493779808283,
+          "content": "7. Performance, Feedback, and Development\nManagers should provide regular feedback and clarify role expectations, priorities, and measurable objectives.\nFormal performance reviews are normally conducted twice per year.\nEmployees are encouraged to discuss development goals with their manager and identify relevant training. Training\napproval depends on role relevance, budget, and operational priorities.\nWhere performance does not meet expectations, the manager may agree on a documented the manager may agree on a documented improvement plan with\nspecific objectives, support actions, and a review date."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.498554310487047,
+          "reranker_score": 0.0002415662893326953,
+          "content": "4. Annual Leave and Public Holidays\nThe standard annual paid-leave allowance is 20 working days per calendar year for a full-time employee, unless the\nemployment contract or applicable law provides a more favorable entitlement.\nAnnual leave should be requested through the HR system at least 10 working days before the intended start date.\nManager approval is required before non-refundable travel is booked. Approval depends on team coverage and\npreviously approved leave.\nUnused leave is handled"
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.5835832594250716,
+          "reranker_score": 0.00020184421737212688,
+          "content": "6. Compensation and Payroll\nSalary, payment currency, pay date, and any variable compensation are specified in the employment contract or a\nseparate written agreement. The standard payroll date is the last business day of each month.\nEmployees should review their payslips and report suspected errors to Payroll within five business days of receipt.\nApproved business expenses are reimbursed under the expense policy and require valid supporting receipts.\nBonus payments, commissions, and salary"
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.5571716984096813,
+          "reranker_score": 0.0001673405058681965,
+          "content": "2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "TR05": {
+      "question": "Esnek çalışma düzeninde ortak çalışma saatleri hangi saatler arasındadır?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_policy.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "ortak çalışma saatleri 10:00 ile 15:00"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.197477546060856,
+          "reranker_score": null,
+          "content": "2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\nÇalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir."
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.2402089862487482,
+          "reranker_score": null,
+          "content": "1. Working Hours\nThe standard working day is eight hours, from 9:00 AM to 5:00 PM, Monday through Friday. Employees\nshould notify their manager if they expect to arrive late.\nA lunch break of one hour is provided. Teams may agree on a different schedule when business needs\nrequire it."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.26502266359812876,
+          "reranker_score": null,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.305347089371367,
+          "reranker_score": null,
+          "content": "2. Working Hours and Attendance\nThe standard office schedule is Monday through Friday, 9:00 a.m. to 6:00 p.m., including a one-hour unpaid lunch\nbreak. Some teams may operate different schedules because of customer coverage or operational requirements.\nEmployees should arrive ready to work at the agreed start time and record attendance using the company’s approved\nsystem. Flexible schedules must be agreed with the direct manager in advance.\nIf an employee expects to be late or cannot attend"
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.36522136269537075,
+          "reranker_score": null,
+          "content": "2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.197477546060856,
+          "reranker_score": 0.9997695088386536,
+          "content": "2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\nÇalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir."
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.2402089862487482,
+          "reranker_score": 0.07263670116662979,
+          "content": "1. Working Hours\nThe standard working day is eight hours, from 9:00 AM to 5:00 PM, Monday through Friday. Employees\nshould notify their manager if they expect to arrive late.\nA lunch break of one hour is provided. Teams may agree on a different schedule when business needs\nrequire it."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.305347089371367,
+          "reranker_score": 0.020645929500460625,
+          "content": "2. Working Hours and Attendance\nThe standard office schedule is Monday through Friday, 9:00 a.m. to 6:00 p.m., including a one-hour unpaid lunch\nbreak. Some teams may operate different schedules because of customer coverage or operational requirements.\nEmployees should arrive ready to work at the agreed start time and record attendance using the company’s approved\nsystem. Flexible schedules must be agreed with the direct manager in advance.\nIf an employee expects to be late or cannot attend"
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.36522136269537075,
+          "reranker_score": 0.010611421428620815,
+          "content": "2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.5094562146273182,
+          "reranker_score": 0.0032476764172315598,
+          "content": "3. Remote and Hybrid Work\nEligible roles may use a hybrid arrangement with manager approval. The default guideline is up to two remote\nworking days per week, subject to team coverage, performance, customer needs, and business requirements.\nRemote employees must be reachable during agreed core hours, attend scheduled meetings, maintain a suitable\nworking environment, and protect company information from unauthorized viewing or access.\nEmployees must use company-approved devices and collaboration"
+        }
+      ],
+      "candidate_count": 20
+    },
+    "TR06": {
+      "question": "Çalışanlar mesailerine saat kaç ile kaç arasında başlayabilir?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_policy.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "08:00 ile 10:00 arasında başlayabilir"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.1455810902217276,
+          "reranker_score": null,
+          "content": "2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\nÇalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.34208177413084306,
+          "reranker_score": null,
+          "content": "2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.3146474490021295,
+          "reranker_score": null,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.22898724444124408,
+          "reranker_score": null,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.23441385597213882,
+          "reranker_score": null,
+          "content": "1. Working Hours\nThe standard working day is eight hours, from 9:00 AM to 5:00 PM, Monday through Friday. Employees\nshould notify their manager if they expect to arrive late.\nA lunch break of one hour is provided. Teams may agree on a different schedule when business needs\nrequire it."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.1455810902217276,
+          "reranker_score": 0.991186797618866,
+          "content": "2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\nÇalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.24081456472748974,
+          "reranker_score": 0.3360041677951813,
+          "content": "2. Working Hours and Attendance\nThe standard office schedule is Monday through Friday, 9:00 a.m. to 6:00 p.m., including a one-hour unpaid lunch\nbreak. Some teams may operate different schedules because of customer coverage or operational requirements.\nEmployees should arrive ready to work at the agreed start time and record attendance using the company’s approved\nsystem. Flexible schedules must be agreed with the direct manager in advance.\nIf an employee expects to be late or cannot attend"
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.23441385597213882,
+          "reranker_score": 0.24328269064426422,
+          "content": "1. Working Hours\nThe standard working day is eight hours, from 9:00 AM to 5:00 PM, Monday through Friday. Employees\nshould notify their manager if they expect to arrive late.\nA lunch break of one hour is provided. Teams may agree on a different schedule when business needs\nrequire it."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.34208177413084306,
+          "reranker_score": 0.009485713206231594,
+          "content": "2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.3146474490021295,
+          "reranker_score": 0.0023596605751663446,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "TR07": {
+      "question": "Acil durum iletişim bilgileri değiştiğinde kaç saat içinde güncellenmelidir?",
+      "language": "TR",
+      "expected_source": "multilingual_en_faq.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "within 48 hours after any change"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.5366835995254137,
+          "reranker_score": null,
+          "content": "2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır."
+        },
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1,
+          "distance": 0.17172440507686748,
+          "reranker_score": null,
+          "content": "1. Employees must update their emergency contact information within 48 hours\nafter any change."
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.5208758294877254,
+          "reranker_score": null,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.5262599936622336,
+          "reranker_score": null,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.5308412711199431,
+          "reranker_score": null,
+          "content": "2. Working Hours and Attendance\nThe standard office schedule is Monday through Friday, 9:00 a.m. to 6:00 p.m., including a one-hour unpaid lunch\nbreak. Some teams may operate different schedules because of customer coverage or operational requirements.\nEmployees should arrive ready to work at the agreed start time and record attendance using the company’s approved\nsystem. Flexible schedules must be agreed with the direct manager in advance.\nIf an employee expects to be late or cannot attend"
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1,
+          "distance": 0.17172440507686748,
+          "reranker_score": 0.9772408604621887,
+          "content": "1. Employees must update their emergency contact information within 48 hours\nafter any change."
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.5208758294877254,
+          "reranker_score": 0.0001559802913106978,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.5735702730805987,
+          "reranker_score": 8.481103577651083e-05,
+          "content": "for a short period.\n Request access through the approved ticketing process; managers must confirm the business need.\n Access must be removed promptly when a worker changes role or leaves the company.\nSystem owners must review privileged access at least quarterly. Standard user access must be reviewed at least\nevery six months."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.5366835995254137,
+          "reranker_score": 5.829126530443318e-05,
+          "content": "2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.5262599936622336,
+          "reranker_score": 5.783766391687095e-05,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "TR08": {
+      "question": "Şirket tarafından sağlanan ekipman kaç ayda bir yenilenebilir?",
+      "language": "TR",
+      "expected_source": "multilingual_en_faq.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "replacement every 36 months"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1,
+          "distance": 0.2615643949624925,
+          "reranker_score": null,
+          "content": "2. Company-provided equipment is eligible for replacement every 36 months."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.6209302048386943,
+          "reranker_score": null,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.6567728829530277,
+          "reranker_score": null,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.6636781319331173,
+          "reranker_score": null,
+          "content": "10. Exceptions, Compliance, and Review\nExceptions require a written business justification, an identified owner, a risk assessment, compensating controls,\nand approval from the IT Security Manager. Exceptions must have an expiration date.\nViolations may result in access suspension, mandatory retraining, or disciplinary action in accordance with company\nprocedures and applicable law.\nThis policy is reviewed at least annually and whenever a significant technology, threat, or regulatory change"
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.664375548889542,
+          "reranker_score": null,
+          "content": "for a short period.\n Request access through the approved ticketing process; managers must confirm the business need.\n Access must be removed promptly when a worker changes role or leaves the company.\nSystem owners must review privileged access at least quarterly. Standard user access must be reviewed at least\nevery six months."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1,
+          "distance": 0.2615643949624925,
+          "reranker_score": 0.9553191661834717,
+          "content": "2. Company-provided equipment is eligible for replacement every 36 months."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.664375548889542,
+          "reranker_score": 0.00026323829661123455,
+          "content": "for a short period.\n Request access through the approved ticketing process; managers must confirm the business need.\n Access must be removed promptly when a worker changes role or leaves the company.\nSystem owners must review privileged access at least quarterly. Standard user access must be reviewed at least\nevery six months."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.6209302048386943,
+          "reranker_score": 0.00023597174731548876,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.6636781319331173,
+          "reranker_score": 0.00010310211655450985,
+          "content": "10. Exceptions, Compliance, and Review\nExceptions require a written business justification, an identified owner, a risk assessment, compensating controls,\nand approval from the IT Security Manager. Exceptions must have an expiration date.\nViolations may result in access suspension, mandatory retraining, or disciplinary action in accordance with company\nprocedures and applicable law.\nThis policy is reviewed at least annually and whenever a significant technology, threat, or regulatory change"
+        },
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1,
+          "distance": 0.6702955821697811,
+          "reranker_score": 4.101373633602634e-05,
+          "content": "1. Employees must update their emergency contact information within 48 hours\nafter any change."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "TR09": {
+      "question": "Aylık internet gideri desteği ne kadardır?",
+      "language": "TR",
+      "expected_source": "multilingual_az_faq.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "aylıq internet xərci kompensasiyası 75 AZN"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.27660399507836175,
+          "reranker_score": null,
+          "content": "1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.3079345051902943,
+          "reranker_score": null,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1,
+          "distance": 0.8113832699153234,
+          "reranker_score": null,
+          "content": "1. Signing In\nOpen the Northstar internal portal in your browser. Enter your company email address and password, then\ncomplete multi-factor authentication if prompted.\nIf sign-in fails, check that Caps Lock is off and that your device has an internet connection."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.6100257812618909,
+          "reranker_score": null,
+          "content": "5. Device and Network Security\nCompany-managed laptops and mobile devices must use supported operating systems, automatic screen locking,\ndisk encryption, and endpoint protection software.\nEmployees must install security updates within the time period communicated by IT. Users must not disable antivirus,\nendpoint monitoring, firewall controls, or device management software.\nPublic Wi-Fi should be avoided for confidential work. When remote access is necessary, employees must use"
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1,
+          "distance": 0.663300063047886,
+          "reranker_score": null,
+          "content": "Can I work remotely?\nRemote work may be available for up to two days per week when approved by your manager. Some roles\nmay require more frequent on-site attendance."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.27660399507836175,
+          "reranker_score": 0.5804709792137146,
+          "content": "1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.3079345051902943,
+          "reranker_score": 0.05592617020010948,
+          "content": "2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir."
+        },
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1,
+          "distance": 0.681340379153053,
+          "reranker_score": 5.144220995134674e-05,
+          "content": "1. İş seyahatlerinde otel konaklaması için gecelik azami ödeme limiti 1800 TRY'dir."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.6100257812618909,
+          "reranker_score": 2.8632557587116025e-05,
+          "content": "5. Device and Network Security\nCompany-managed laptops and mobile devices must use supported operating systems, automatic screen locking,\ndisk encryption, and endpoint protection software.\nEmployees must install security updates within the time period communicated by IT. Users must not disable antivirus,\nendpoint monitoring, firewall controls, or device management software.\nPublic Wi-Fi should be avoided for confidential work. When remote access is necessary, employees must use"
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.7201123932457332,
+          "reranker_score": 2.0462934116949327e-05,
+          "content": "for a short period.\n Request access through the approved ticketing process; managers must confirm the business need.\n Access must be removed promptly when a worker changes role or leaves the company.\nSystem owners must review privileged access at least quarterly. Standard user access must be reviewed at least\nevery six months."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "TR10": {
+      "question": "Şirket çalışanlarına günlük yemek yardımı olarak ne kadar ödeme yapıyor?",
+      "language": "TR",
+      "expected_source": null,
+      "expected_page": null,
+      "expected_evidence": null,
+      "baseline": [
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1,
+          "distance": 0.5577825572556617,
+          "reranker_score": null,
+          "content": "2. Her çalışanın yıllık eğitim ve gelişim bütçesi 12000 TRY olarak belirlenmiştir."
+        },
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1,
+          "distance": 0.6550535795409865,
+          "reranker_score": null,
+          "content": "1. İş seyahatlerinde otel konaklaması için gecelik azami ödeme limiti 1800 TRY'dir."
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.4771006537844624,
+          "reranker_score": null,
+          "content": "2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement."
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1,
+          "distance": 0.5068130816088852,
+          "reranker_score": null,
+          "content": "1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.5173387813096223,
+          "reranker_score": null,
+          "content": "1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.6202718809720693,
+          "reranker_score": 0.0006118340534158051,
+          "content": "2. Working Hours and Attendance\nThe standard office schedule is Monday through Friday, 9:00 a.m. to 6:00 p.m., including a one-hour unpaid lunch\nbreak. Some teams may operate different schedules because of customer coverage or operational requirements.\nEmployees should arrive ready to work at the agreed start time and record attendance using the company’s approved\nsystem. Flexible schedules must be agreed with the direct manager in advance.\nIf an employee expects to be late or cannot attend"
+        },
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1,
+          "distance": 0.6550535795409865,
+          "reranker_score": 0.0004044814850203693,
+          "content": "1. İş seyahatlerinde otel konaklaması için gecelik azami ödeme limiti 1800 TRY'dir."
+        },
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1,
+          "distance": 0.5577825572556617,
+          "reranker_score": 0.0002780309587251395,
+          "content": "2. Her çalışanın yıllık eğitim ve gelişim bütçesi 12000 TRY olarak belirlenmiştir."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.5351990375180707,
+          "reranker_score": 0.00027372167096473277,
+          "content": "6. Compensation and Payroll\nSalary, payment currency, pay date, and any variable compensation are specified in the employment contract or a\nseparate written agreement. The standard payroll date is the last business day of each month.\nEmployees should review their payslips and report suspected errors to Payroll within five business days of receipt.\nApproved business expenses are reimbursed under the expense policy and require valid supporting receipts.\nBonus payments, commissions, and salary"
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.5173387813096223,
+          "reranker_score": 0.0002131875662598759,
+          "content": "1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "EN01": {
+      "question": "What is the minimum password length for employee accounts?",
+      "language": "EN",
+      "expected_source": "multilingual_en_policy.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "at least 14 characters"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.2231683652354406,
+          "reranker_score": null,
+          "content": "1. All employee account passwords must contain at least 14 characters."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.44509294851330894,
+          "reranker_score": null,
+          "content": "3. Identity and Access Management\nEvery user must access company systems through an individually assigned account. Shared accounts are prohibited\nunless an exception is formally approved by the IT Security Manager.\n Use a unique password for each company account and never share passwords with colleagues or managers.\n Enable multi-factor authentication wherever the service supports it.\n Lock the workstation whenever leaving it unattended, even for a short period.\n Request access through the"
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.42236774073418104,
+          "reranker_score": null,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.44734540803377776,
+          "reranker_score": null,
+          "content": "4. Passwords and Authentication\nPasswords must be difficult to guess and must not contain easily available personal details. Passwords and\nauthentication codes must not be sent through chat, email, or telephone.\nMulti-factor authentication requests must be denied if the user did not initiate the login. Repeated unexpected\nprompts must be reported to IT Security because they may indicate an account attack.\nPassword managers approved by the company may be used to generate and store credentials."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.5243970703234697,
+          "reranker_score": null,
+          "content": "may be used to generate and store credentials. Storing passwords in\nplain-text documents, spreadsheets, or browser notes is prohibited."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.2231683652354406,
+          "reranker_score": 0.9899086952209473,
+          "content": "1. All employee account passwords must contain at least 14 characters."
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.42236774073418104,
+          "reranker_score": 0.09219619631767273,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.44509294851330894,
+          "reranker_score": 0.0046636550687253475,
+          "content": "3. Identity and Access Management\nEvery user must access company systems through an individually assigned account. Shared accounts are prohibited\nunless an exception is formally approved by the IT Security Manager.\n Use a unique password for each company account and never share passwords with colleagues or managers.\n Enable multi-factor authentication wherever the service supports it.\n Lock the workstation whenever leaving it unattended, even for a short period.\n Request access through the"
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.5809235067325269,
+          "reranker_score": 0.0019800399895757437,
+          "content": "4. Information Security\nCompany documents must be stored only in approved company systems. Employees must not share\npasswords or customer information with unauthorized people.\nLost devices or suspected security incidents must be reported to the IT team immediately."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.44734540803377776,
+          "reranker_score": 0.0012843081494793296,
+          "content": "4. Passwords and Authentication\nPasswords must be difficult to guess and must not contain easily available personal details. Passwords and\nauthentication codes must not be sent through chat, email, or telephone.\nMulti-factor authentication requests must be denied if the user did not initiate the login. Repeated unexpected\nprompts must be reported to IT Security because they may indicate an account attack.\nPassword managers approved by the company may be used to generate and store credentials."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "EN02": {
+      "question": "Is multi-factor authentication mandatory for employee accounts?",
+      "language": "EN",
+      "expected_source": "multilingual_en_policy.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "Multi-factor authentication is mandatory"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.17652121173773483,
+          "reranker_score": null,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.3363066851148846,
+          "reranker_score": null,
+          "content": "3. Identity and Access Management\nEvery user must access company systems through an individually assigned account. Shared accounts are prohibited\nunless an exception is formally approved by the IT Security Manager.\n Use a unique password for each company account and never share passwords with colleagues or managers.\n Enable multi-factor authentication wherever the service supports it.\n Lock the workstation whenever leaving it unattended, even for a short period.\n Request access through the"
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.4188406008183546,
+          "reranker_score": null,
+          "content": "4. Passwords and Authentication\nPasswords must be difficult to guess and must not contain easily available personal details. Passwords and\nauthentication codes must not be sent through chat, email, or telephone.\nMulti-factor authentication requests must be denied if the user did not initiate the login. Repeated unexpected\nprompts must be reported to IT Security because they may indicate an account attack.\nPassword managers approved by the company may be used to generate and store credentials."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.4846088918863263,
+          "reranker_score": null,
+          "content": "11. Quick Reference\n Do not share passwords or multi-factor authentication codes.\n Store confidential files only in approved company systems.\n Report suspicious emails, lost devices, and accidental disclosures immediately.\n Use the approved VPN when working remotely on untrusted networks.\n Request access through the formal process and use only the access required for your role."
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.4650896923569079,
+          "reranker_score": null,
+          "content": "1. All employee account passwords must contain at least 14 characters."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.17652121173773483,
+          "reranker_score": 0.9994926452636719,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.3363066851148846,
+          "reranker_score": 0.4729420840740204,
+          "content": "3. Identity and Access Management\nEvery user must access company systems through an individually assigned account. Shared accounts are prohibited\nunless an exception is formally approved by the IT Security Manager.\n Use a unique password for each company account and never share passwords with colleagues or managers.\n Enable multi-factor authentication wherever the service supports it.\n Lock the workstation whenever leaving it unattended, even for a short period.\n Request access through the"
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.4188406008183546,
+          "reranker_score": 0.40992921590805054,
+          "content": "4. Passwords and Authentication\nPasswords must be difficult to guess and must not contain easily available personal details. Passwords and\nauthentication codes must not be sent through chat, email, or telephone.\nMulti-factor authentication requests must be denied if the user did not initiate the login. Repeated unexpected\nprompts must be reported to IT Security because they may indicate an account attack.\nPassword managers approved by the company may be used to generate and store credentials."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.4846088918863263,
+          "reranker_score": 0.0979066863656044,
+          "content": "11. Quick Reference\n Do not share passwords or multi-factor authentication codes.\n Store confidential files only in approved company systems.\n Report suspicious emails, lost devices, and accidental disclosures immediately.\n Use the approved VPN when working remotely on untrusted networks.\n Request access through the formal process and use only the access required for your role."
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1,
+          "distance": 0.6610942148446739,
+          "reranker_score": 0.07146149128675461,
+          "content": "1. Signing In\nOpen the Northstar internal portal in your browser. Enter your company email address and password, then\ncomplete multi-factor authentication if prompted.\nIf sign-in fails, check that Caps Lock is off and that your device has an internet connection."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "EN03": {
+      "question": "How quickly must suspected account compromise be reported?",
+      "language": "EN",
+      "expected_source": "multilingual_en_policy.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "within 30 minutes"
+      ],
+      "baseline": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.24329365636448586,
+          "reranker_score": null,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.4640455099573465,
+          "reranker_score": null,
+          "content": "8. Security Incident Reporting\nA security incident includes suspected account compromise, lost devices, malware alerts, accidental disclosure,\nunauthorized access, and misdirected confidential email.\nEmployees must report suspected incidents immediately and should not attempt to investigate or conceal them. The\nreport should include the time discovered, affected system or data, observed symptoms, and actions already taken.\nThe IT Security team coordinates containment, investigation, recovery,"
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.5566439609747607,
+          "reranker_score": null,
+          "content": "6. Email, Web, and Phishing\nEmployees must inspect unexpected attachments, links, payment requests, and messages that create urgency. The\ndisplay name of a sender is not sufficient proof of identity.\nSuspicious messages must be reported using the email client’s phishing-report function or forwarded to\nsecurity@sample-company.example. Employees must not reply to suspected phishing messages or download\nunexpected files.\nCompany email must not be used to register for unrelated personal services. used to register for unrelated personal services. Automatic forwarding of company email\nto personal accounts is prohibited."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.5498361040454707,
+          "reranker_score": null,
+          "content": "4. Passwords and Authentication\nPasswords must be difficult to guess and must not contain easily available personal details. Passwords and\nauthentication codes must not be sent through chat, email, or telephone.\nMulti-factor authentication requests must be denied if the user did not initiate the login. Repeated unexpected\nprompts must be reported to IT Security because they may indicate an account attack.\nPassword managers approved by the company may be used to generate and store credentials."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.5288641506650963,
+          "reranker_score": null,
+          "content": "6. Compensation and Payroll\nSalary, payment currency, pay date, and any variable compensation are specified in the employment contract or a\nseparate written agreement. The standard payroll date is the last business day of each month.\nEmployees should review their payslips and report suspected errors to Payroll within five business days of receipt.\nApproved business expenses are reimbursed under the expense policy and require valid supporting receipts.\nBonus payments, commissions, and salary"
+        }
+      ],
+      "reranked": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.24329365636448586,
+          "reranker_score": 0.995718777179718,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.4640455099573465,
+          "reranker_score": 0.9256342649459839,
+          "content": "8. Security Incident Reporting\nA security incident includes suspected account compromise, lost devices, malware alerts, accidental disclosure,\nunauthorized access, and misdirected confidential email.\nEmployees must report suspected incidents immediately and should not attempt to investigate or conceal them. The\nreport should include the time discovered, affected system or data, observed symptoms, and actions already taken.\nThe IT Security team coordinates containment, investigation, recovery,"
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.5568980865974249,
+          "reranker_score": 0.0918697863817215,
+          "content": "4. Information Security\nCompany documents must be stored only in approved company systems. Employees must not share\npasswords or customer information with unauthorized people.\nLost devices or suspected security incidents must be reported to the IT team immediately."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.5288641506650963,
+          "reranker_score": 0.07906799018383026,
+          "content": "6. Compensation and Payroll\nSalary, payment currency, pay date, and any variable compensation are specified in the employment contract or a\nseparate written agreement. The standard payroll date is the last business day of each month.\nEmployees should review their payslips and report suspected errors to Payroll within five business days of receipt.\nApproved business expenses are reimbursed under the expense policy and require valid supporting receipts.\nBonus payments, commissions, and salary"
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.5498361040454707,
+          "reranker_score": 0.020606474950909615,
+          "content": "4. Passwords and Authentication\nPasswords must be difficult to guess and must not contain easily available personal details. Passwords and\nauthentication codes must not be sent through chat, email, or telephone.\nMulti-factor authentication requests must be denied if the user did not initiate the login. Repeated unexpected\nprompts must be reported to IT Security because they may indicate an account attack.\nPassword managers approved by the company may be used to generate and store credentials."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "EN04": {
+      "question": "How often must system owners review privileged access?",
+      "language": "EN",
+      "expected_source": "security_policy.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "review privileged access at least quarterly"
+      ],
+      "baseline": [
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.3398661589412242,
+          "reranker_score": null,
+          "content": "for a short period.\n Request access through the approved ticketing process; managers must confirm the business need.\n Access must be removed promptly when a worker changes role or leaves the company.\nSystem owners must review privileged access at least quarterly. Standard user access must be reviewed at least\nevery six months."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.4451025902287258,
+          "reranker_score": null,
+          "content": "9. Third-Party Security\nVendors and service providers must receive only the minimum access needed to deliver an approved service.\nConfidential information may be shared only under an appropriate agreement and after the required risk review.\nBusiness owners must notify IT Security before connecting a new external service to company systems or\ntransferring company data to a vendor."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.37577507782690234,
+          "reranker_score": null,
+          "content": "3. Identity and Access Management\nEvery user must access company systems through an individually assigned account. Shared accounts are prohibited\nunless an exception is formally approved by the IT Security Manager.\n Use a unique password for each company account and never share passwords with colleagues or managers.\n Enable multi-factor authentication wherever the service supports it.\n Lock the workstation whenever leaving it unattended, even for a short period.\n Request access through the"
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.44038345955966063,
+          "reranker_score": null,
+          "content": "remote access is necessary, employees must use the\ncompany-approved VPN and avoid accessing sensitive systems from shared computers.\nPersonally owned devices may access company resources only when permitted by the Bring Your Own Device\nstandard and enrolled in the required security controls."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.5284117952541771,
+          "reranker_score": null,
+          "content": "10. Exceptions, Compliance, and Review\nExceptions require a written business justification, an identified owner, a risk assessment, compensating controls,\nand approval from the IT Security Manager. Exceptions must have an expiration date.\nViolations may result in access suspension, mandatory retraining, or disciplinary action in accordance with company\nprocedures and applicable law.\nThis policy is reviewed at least annually and whenever a significant technology, threat, or regulatory change"
+        }
+      ],
+      "reranked": [
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.3398661589412242,
+          "reranker_score": 0.9980657696723938,
+          "content": "for a short period.\n Request access through the approved ticketing process; managers must confirm the business need.\n Access must be removed promptly when a worker changes role or leaves the company.\nSystem owners must review privileged access at least quarterly. Standard user access must be reviewed at least\nevery six months."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.5284117952541771,
+          "reranker_score": 0.03825005888938904,
+          "content": "10. Exceptions, Compliance, and Review\nExceptions require a written business justification, an identified owner, a risk assessment, compensating controls,\nand approval from the IT Security Manager. Exceptions must have an expiration date.\nViolations may result in access suspension, mandatory retraining, or disciplinary action in accordance with company\nprocedures and applicable law.\nThis policy is reviewed at least annually and whenever a significant technology, threat, or regulatory change"
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.4451025902287258,
+          "reranker_score": 0.005797401536256075,
+          "content": "9. Third-Party Security\nVendors and service providers must receive only the minimum access needed to deliver an approved service.\nConfidential information may be shared only under an appropriate agreement and after the required risk review.\nBusiness owners must notify IT Security before connecting a new external service to company systems or\ntransferring company data to a vendor."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.37577507782690234,
+          "reranker_score": 0.0007947254925966263,
+          "content": "3. Identity and Access Management\nEvery user must access company systems through an individually assigned account. Shared accounts are prohibited\nunless an exception is formally approved by the IT Security Manager.\n Use a unique password for each company account and never share passwords with colleagues or managers.\n Enable multi-factor authentication wherever the service supports it.\n Lock the workstation whenever leaving it unattended, even for a short period.\n Request access through the"
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.5708339949414889,
+          "reranker_score": 0.0007643033168278635,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "EN05": {
+      "question": "What should employees do when they receive an unexpected MFA prompt they did not initiate?",
+      "language": "EN",
+      "expected_source": "security_policy.pdf",
+      "expected_page": 2,
+      "expected_evidence": [
+        "Multi-factor authentication requests must be denied",
+        "Repeated unexpected prompts must be reported to IT Security"
+      ],
+      "baseline": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.5710277312021763,
+          "reranker_score": null,
+          "content": "1. Welcome and Employment Principles\nThis Employee Handbook summarizes common workplace practices for the fictional Sample Company. It is intended\nas a practical guide for employees and managers and should be read together with the employee’s contract and\napplicable local law.\nThe company aims to maintain a respectful, safe, inclusive, and productive workplace. Employees are expected to\nact honestly, communicate professionally, protect company information, and perform assigned responsibilities and perform assigned responsibilities with\nreasonable care."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.6136184973249361,
+          "reranker_score": null,
+          "content": "6. Email, Web, and Phishing\nEmployees must inspect unexpected attachments, links, payment requests, and messages that create urgency. The\ndisplay name of a sender is not sufficient proof of identity.\nSuspicious messages must be reported using the email client’s phishing-report function or forwarded to\nsecurity@sample-company.example. Employees must not reply to suspected phishing messages or download\nunexpected files.\nCompany email must not be used to register for unrelated personal services. used to register for unrelated personal services. Automatic forwarding of company email\nto personal accounts is prohibited."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.6295940558593843,
+          "reranker_score": null,
+          "content": "9. Health, Safety, and Workplace Facilities\nEmployees must follow safety instructions, keep work areas reasonably clear, and report hazards, injuries, and\nunsafe conditions promptly.\nVisitors must follow reception and access procedures and must be accompanied in restricted areas. Emergency exits\nand safety equipment must remain unobstructed.\nEmployees working remotely are responsible for maintaining a reasonably safe workspace and taking appropriate\nbreaks. The company may provide ergonomic breaks. The company may provide ergonomic guidance or equipment subject to role and policy requirements."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.6434200996952311,
+          "reranker_score": null,
+          "content": "6. Compensation and Payroll\nSalary, payment currency, pay date, and any variable compensation are specified in the employment contract or a\nseparate written agreement. The standard payroll date is the last business day of each month.\nEmployees should review their payslips and report suspected errors to Payroll within five business days of receipt.\nApproved business expenses are reimbursed under the expense policy and require valid supporting receipts.\nBonus payments, commissions, and salary"
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.5880775045324349,
+          "reranker_score": null,
+          "content": "Sample company document — fictional training material Page 1\nEMPLOYEE HANDBOOK\nSample Company | Version 1.0 | Effective date: 1 December 2026\nTraining-use notice: This document describes a fictional organization and contains illustrative policies only. It is not legal advice\nand must not be treated as an actual employer policy."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.7657710624649665,
+          "reranker_score": 0.7293270230293274,
+          "content": "4. Passwords and Authentication\nPasswords must be difficult to guess and must not contain easily available personal details. Passwords and\nauthentication codes must not be sent through chat, email, or telephone.\nMulti-factor authentication requests must be denied if the user did not initiate the login. Repeated unexpected\nprompts must be reported to IT Security because they may indicate an account attack.\nPassword managers approved by the company may be used to generate and store credentials."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.6136184973249361,
+          "reranker_score": 0.049958519637584686,
+          "content": "6. Email, Web, and Phishing\nEmployees must inspect unexpected attachments, links, payment requests, and messages that create urgency. The\ndisplay name of a sender is not sufficient proof of identity.\nSuspicious messages must be reported using the email client’s phishing-report function or forwarded to\nsecurity@sample-company.example. Employees must not reply to suspected phishing messages or download\nunexpected files.\nCompany email must not be used to register for unrelated personal services. used to register for unrelated personal services. Automatic forwarding of company email\nto personal accounts is prohibited."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.5750412821368681,
+          "reranker_score": 0.0061450921930372715,
+          "content": "coordinates containment, investigation, recovery, and required notifications. Employees must\npreserve relevant evidence and follow incident-response instructions."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.4426697937066453,
+          "reranker_score": 0.006003595422953367,
+          "content": "an employee expects to be late or cannot attend work, they must notify their manager as early as reasonably\npossible and follow the team’s absence-reporting procedure. Repeated unexplained absence may be handled under\nthe company’s attendance process."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.5425555971430964,
+          "reranker_score": 0.004962942097336054,
+          "content": "5. Sick Leave and Health-Related Absence\nEmployees who are unable to work because of illness should notify their manager as soon as practical, preferably\nbefore the normal start time. They should also follow the local process for submitting medical documentation.\nEmployees should not work when doing so would create a material health or safety risk. Managers should coordinate\ntemporary workload coverage without requesting unnecessary medical details.\nHR handles confidential health-related"
+        }
+      ],
+      "candidate_count": 20
+    },
+    "EN06": {
+      "question": "How should employees report suspicious phishing messages?",
+      "language": "EN",
+      "expected_source": "security_policy.pdf",
+      "expected_page": 2,
+      "expected_evidence": [
+        "Suspicious messages must be reported using the email client’s phishing-report function"
+      ],
+      "baseline": [
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.1717206380968257,
+          "reranker_score": null,
+          "content": "6. Email, Web, and Phishing\nEmployees must inspect unexpected attachments, links, payment requests, and messages that create urgency. The\ndisplay name of a sender is not sufficient proof of identity.\nSuspicious messages must be reported using the email client’s phishing-report function or forwarded to\nsecurity@sample-company.example. Employees must not reply to suspected phishing messages or download\nunexpected files.\nCompany email must not be used to register for unrelated personal services. used to register for unrelated personal services. Automatic forwarding of company email\nto personal accounts is prohibited."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.37602224435416953,
+          "reranker_score": null,
+          "content": "8. Security Incident Reporting\nA security incident includes suspected account compromise, lost devices, malware alerts, accidental disclosure,\nunauthorized access, and misdirected confidential email.\nEmployees must report suspected incidents immediately and should not attempt to investigate or conceal them. The\nreport should include the time discovered, affected system or data, observed symptoms, and actions already taken.\nThe IT Security team coordinates containment, investigation, recovery,"
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.5104736926754765,
+          "reranker_score": null,
+          "content": "11. Quick Reference\n Do not share passwords or multi-factor authentication codes.\n Store confidential files only in approved company systems.\n Report suspicious emails, lost devices, and accidental disclosures immediately.\n Use the approved VPN when working remotely on untrusted networks.\n Request access through the formal process and use only the access required for your role."
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1,
+          "distance": 0.5214682412973949,
+          "reranker_score": null,
+          "content": "Who should I contact about payroll errors?\nSend a message to the People Operations team with the pay period and a short description of the issue.\nDo not send your password or full payment-card details."
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.46758273894854163,
+          "reranker_score": null,
+          "content": "4. Information Security\nCompany documents must be stored only in approved company systems. Employees must not share\npasswords or customer information with unauthorized people.\nLost devices or suspected security incidents must be reported to the IT team immediately."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.1717206380968257,
+          "reranker_score": 0.966663122177124,
+          "content": "6. Email, Web, and Phishing\nEmployees must inspect unexpected attachments, links, payment requests, and messages that create urgency. The\ndisplay name of a sender is not sufficient proof of identity.\nSuspicious messages must be reported using the email client’s phishing-report function or forwarded to\nsecurity@sample-company.example. Employees must not reply to suspected phishing messages or download\nunexpected files.\nCompany email must not be used to register for unrelated personal services. used to register for unrelated personal services. Automatic forwarding of company email\nto personal accounts is prohibited."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.37602224435416953,
+          "reranker_score": 0.16981850564479828,
+          "content": "8. Security Incident Reporting\nA security incident includes suspected account compromise, lost devices, malware alerts, accidental disclosure,\nunauthorized access, and misdirected confidential email.\nEmployees must report suspected incidents immediately and should not attempt to investigate or conceal them. The\nreport should include the time discovered, affected system or data, observed symptoms, and actions already taken.\nThe IT Security team coordinates containment, investigation, recovery,"
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3,
+          "distance": 0.5104736926754765,
+          "reranker_score": 0.14270912110805511,
+          "content": "11. Quick Reference\n Do not share passwords or multi-factor authentication codes.\n Store confidential files only in approved company systems.\n Report suspicious emails, lost devices, and accidental disclosures immediately.\n Use the approved VPN when working remotely on untrusted networks.\n Request access through the formal process and use only the access required for your role."
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.5469347180614863,
+          "reranker_score": 0.04360952600836754,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.46758273894854163,
+          "reranker_score": 0.013742320239543915,
+          "content": "4. Information Security\nCompany documents must be stored only in approved company systems. Employees must not share\npasswords or customer information with unauthorized people.\nLost devices or suspected security incidents must be reported to the IT team immediately."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "EN07": {
+      "question": "Within how many business days should employees report suspected payslip errors?",
+      "language": "EN",
+      "expected_source": "employee_handbook.pdf",
+      "expected_page": 2,
+      "expected_evidence": [
+        "report suspected errors to Payroll within five business days"
+      ],
+      "baseline": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.3129961921044079,
+          "reranker_score": null,
+          "content": "6. Compensation and Payroll\nSalary, payment currency, pay date, and any variable compensation are specified in the employment contract or a\nseparate written agreement. The standard payroll date is the last business day of each month.\nEmployees should review their payslips and report suspected errors to Payroll within five business days of receipt.\nApproved business expenses are reimbursed under the expense policy and require valid supporting receipts.\nBonus payments, commissions, and salary"
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.44360885730893285,
+          "reranker_score": null,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.41338435218081393,
+          "reranker_score": null,
+          "content": "2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.5162764538164337,
+          "reranker_score": null,
+          "content": "8. Security Incident Reporting\nA security incident includes suspected account compromise, lost devices, malware alerts, accidental disclosure,\nunauthorized access, and misdirected confidential email.\nEmployees must report suspected incidents immediately and should not attempt to investigate or conceal them. The\nreport should include the time discovered, affected system or data, observed symptoms, and actions already taken.\nThe IT Security team coordinates containment, investigation, recovery,"
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.4947524801607439,
+          "reranker_score": null,
+          "content": "1. Working Hours\nThe standard working day is eight hours, from 9:00 AM to 5:00 PM, Monday through Friday. Employees\nshould notify their manager if they expect to arrive late.\nA lunch break of one hour is provided. Teams may agree on a different schedule when business needs\nrequire it."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.3129961921044079,
+          "reranker_score": 0.995685338973999,
+          "content": "6. Compensation and Payroll\nSalary, payment currency, pay date, and any variable compensation are specified in the employment contract or a\nseparate written agreement. The standard payroll date is the last business day of each month.\nEmployees should review their payslips and report suspected errors to Payroll within five business days of receipt.\nApproved business expenses are reimbursed under the expense policy and require valid supporting receipts.\nBonus payments, commissions, and salary"
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1,
+          "distance": 0.44360885730893285,
+          "reranker_score": 0.18227991461753845,
+          "content": "2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.5162764538164337,
+          "reranker_score": 0.012431650422513485,
+          "content": "8. Security Incident Reporting\nA security incident includes suspected account compromise, lost devices, malware alerts, accidental disclosure,\nunauthorized access, and misdirected confidential email.\nEmployees must report suspected incidents immediately and should not attempt to investigate or conceal them. The\nreport should include the time discovered, affected system or data, observed symptoms, and actions already taken.\nThe IT Security team coordinates containment, investigation, recovery,"
+        },
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1,
+          "distance": 0.5494726500815041,
+          "reranker_score": 0.0036499870475381613,
+          "content": "1. Employees must update their emergency contact information within 48 hours\nafter any change."
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1,
+          "distance": 0.41826218394916326,
+          "reranker_score": 0.0028118586633354425,
+          "content": "Who should I contact about payroll errors?\nSend a message to the People Operations team with the pay period and a short description of the issue.\nDo not send your password or full payment-card details."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "EN08": {
+      "question": "Where can employees search for internal documents in the company portal?",
+      "language": "EN",
+      "expected_source": "user_guide.pdf",
+      "expected_page": 1,
+      "expected_evidence": [
+        "Select the Documents tab",
+        "Use the search field"
+      ],
+      "baseline": [
+        {
+          "source": "user_guide.pdf",
+          "page": 1,
+          "distance": 0.4994785287214658,
+          "reranker_score": null,
+          "content": "Northstar Internal Portal User Guide\nTraining sample document for practicing PDF text extraction, chunking, and metadata handling."
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1,
+          "distance": 0.4793934585366997,
+          "reranker_score": null,
+          "content": "2. Finding Documents\nSelect the Documents tab from the main navigation. Use the search field to find a document by title or\nkeyword.\nUse the department filter to narrow results. Select a document title to open its details and view its current\nversion."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.6594300493910059,
+          "reranker_score": null,
+          "content": "Sample company document — fictional training material Page 1\nINFORMATION SECURITY POLICY\nSample Company | Version 1.0 | Effective date: 1 December 2026\nTraining-use notice: This document describes a fictional organization and contains illustrative policies only. It is not legal advice\nand must not be treated as an actual employer policy."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.655074298162203,
+          "reranker_score": null,
+          "content": "Sample company document — fictional training material Page 1\nEMPLOYEE HANDBOOK\nSample Company | Version 1.0 | Effective date: 1 December 2026\nTraining-use notice: This document describes a fictional organization and contains illustrative policies only. It is not legal advice\nand must not be treated as an actual employer policy."
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1,
+          "distance": 0.6351151775328812,
+          "reranker_score": null,
+          "content": "1. Signing In\nOpen the Northstar internal portal in your browser. Enter your company email address and password, then\ncomplete multi-factor authentication if prompted.\nIf sign-in fails, check that Caps Lock is off and that your device has an internet connection."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "user_guide.pdf",
+          "page": 1,
+          "distance": 0.6351151775328812,
+          "reranker_score": 0.03155902028083801,
+          "content": "1. Signing In\nOpen the Northstar internal portal in your browser. Enter your company email address and password, then\ncomplete multi-factor authentication if prompted.\nIf sign-in fails, check that Caps Lock is off and that your device has an internet connection."
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1,
+          "distance": 0.4793934585366997,
+          "reranker_score": 0.020177319645881653,
+          "content": "2. Finding Documents\nSelect the Documents tab from the main navigation. Use the search field to find a document by title or\nkeyword.\nUse the department filter to narrow results. Select a document title to open its details and view its current\nversion."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.631918904628586,
+          "reranker_score": 0.007176882121711969,
+          "content": "2.3 Confidential Information\nConfidential information includes customer records, employee personal data, contracts, financial forecasts, source\ncode, credentials, and non-public business plans. Access must be limited to people with a documented business\nneed.\n2.4 Handling Requirements\nConfidential files must be stored in approved company systems, protected with access controls, and transmitted only\nthrough approved secure channels. Printed confidential documents must not be left unattended in documents must not be left unattended in shared areas."
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.621689452497608,
+          "reranker_score": 0.006338921841233969,
+          "content": "4. Information Security\nCompany documents must be stored only in approved company systems. Employees must not share\npasswords or customer information with unauthorized people.\nLost devices or suspected security incidents must be reported to the IT team immediately."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1,
+          "distance": 0.709844846952586,
+          "reranker_score": 0.002225670963525772,
+          "content": "2. Information Classification\n2.1 Public Information\nPublic information is approved for release outside the company. Examples include published product descriptions,\npublic job advertisements, and approved press statements.\n2.2 Internal Information\nInternal information is intended for normal business use and must not be shared publicly without authorization.\nExamples include internal procedures, team schedules, and non-sensitive operational reports.\n2.3 Confidential Information\nConfidential"
+        }
+      ],
+      "candidate_count": 20
+    },
+    "EN09": {
+      "question": "How many weeks of paid parental leave does the company provide?",
+      "language": "EN",
+      "expected_source": null,
+      "expected_page": null,
+      "expected_evidence": null,
+      "baseline": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.36417131821717963,
+          "reranker_score": null,
+          "content": "4. Annual Leave and Public Holidays\nThe standard annual paid-leave allowance is 20 working days per calendar year for a full-time employee, unless the\nemployment contract or applicable law provides a more favorable entitlement.\nAnnual leave should be requested through the HR system at least 10 working days before the intended start date.\nManager approval is required before non-refundable travel is booked. Approval depends on team coverage and\npreviously approved leave.\nUnused leave is handled"
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.3609387205843194,
+          "reranker_score": null,
+          "content": "2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3,
+          "distance": 0.433703929421846,
+          "reranker_score": null,
+          "content": "How much annual leave do I receive?\nThe handbook’s standard guideline is 20 working days per calendar year for a full-time employee. Your contract and\napplicable law may provide a different or more favorable entitlement."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.4528892860760241,
+          "reranker_score": null,
+          "content": "approved leave.\nUnused leave is handled according to the employment contract and applicable law. Employees should consult HR for\nrules on carry-over, payment, and leave during a notice period."
+        },
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1,
+          "distance": 0.5878325671507352,
+          "reranker_score": null,
+          "content": "2. Company-provided equipment is eligible for replacement every 36 months."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.3609387205843194,
+          "reranker_score": 0.0586685985326767,
+          "content": "2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1,
+          "distance": 0.36417131821717963,
+          "reranker_score": 0.041773878037929535,
+          "content": "4. Annual Leave and Public Holidays\nThe standard annual paid-leave allowance is 20 working days per calendar year for a full-time employee, unless the\nemployment contract or applicable law provides a more favorable entitlement.\nAnnual leave should be requested through the HR system at least 10 working days before the intended start date.\nManager approval is required before non-refundable travel is booked. Approval depends on team coverage and\npreviously approved leave.\nUnused leave is handled"
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3,
+          "distance": 0.433703929421846,
+          "reranker_score": 0.0076066721230745316,
+          "content": "How much annual leave do I receive?\nThe handbook’s standard guideline is 20 working days per calendar year for a full-time employee. Your contract and\napplicable law may provide a different or more favorable entitlement."
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1,
+          "distance": 0.4730961830049506,
+          "reranker_score": 0.0055333878844976425,
+          "content": "1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır."
+        },
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1,
+          "distance": 0.5878325671507352,
+          "reranker_score": 0.0037800956051796675,
+          "content": "2. Company-provided equipment is eligible for replacement every 36 months."
+        }
+      ],
+      "candidate_count": 20
+    },
+    "EN10": {
+      "question": "Does the company reimburse employees for personal parking expenses?",
+      "language": "EN",
+      "expected_source": null,
+      "expected_page": null,
+      "expected_evidence": null,
+      "baseline": [
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.6733904497640697,
+          "reranker_score": null,
+          "content": "7. Data Storage, Transfer, and Disposal\nBusiness files must be stored in approved shared drives or managed business applications. Local desktop storage\nshould be temporary and must be synchronized to an approved location.\nConfidential data may be transferred externally only when there is a valid business purpose, an approved recipient,\nand appropriate encryption. Personal file-sharing accounts must not be used for company data.\nPaper records containing confidential information must be placed in"
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.6531129422893951,
+          "reranker_score": null,
+          "content": "9. Health, Safety, and Workplace Facilities\nEmployees must follow safety instructions, keep work areas reasonably clear, and report hazards, injuries, and\nunsafe conditions promptly.\nVisitors must follow reception and access procedures and must be accompanied in restricted areas. Emergency exits\nand safety equipment must remain unobstructed.\nEmployees working remotely are responsible for maintaining a reasonably safe workspace and taking appropriate\nbreaks. The company may provide ergonomic breaks. The company may provide ergonomic guidance or equipment subject to role and policy requirements."
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1,
+          "distance": 0.6750917974251085,
+          "reranker_score": null,
+          "content": "4. Information Security\nCompany documents must be stored only in approved company systems. Employees must not share\npasswords or customer information with unauthorized people.\nLost devices or suspected security incidents must be reported to the IT team immediately."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.66985439884237,
+          "reranker_score": null,
+          "content": "Sample company document — fictional training material Page 2\nThe company observes official public holidays applicable to the employee’s work location. If business operations\nrequire work on a public holiday, the manager and HR will confirm the applicable compensation or time-off\narrangement."
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1,
+          "distance": 0.5276538259921724,
+          "reranker_score": null,
+          "content": "1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+        }
+      ],
+      "reranked": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.6213379137065281,
+          "reranker_score": 0.0024060888681560755,
+          "content": "6. Compensation and Payroll\nSalary, payment currency, pay date, and any variable compensation are specified in the employment contract or a\nseparate written agreement. The standard payroll date is the last business day of each month.\nEmployees should review their payslips and report suspected errors to Payroll within five business days of receipt.\nApproved business expenses are reimbursed under the expense policy and require valid supporting receipts.\nBonus payments, commissions, and salary"
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.6531129422893951,
+          "reranker_score": 0.0003951153776142746,
+          "content": "9. Health, Safety, and Workplace Facilities\nEmployees must follow safety instructions, keep work areas reasonably clear, and report hazards, injuries, and\nunsafe conditions promptly.\nVisitors must follow reception and access procedures and must be accompanied in restricted areas. Emergency exits\nand safety equipment must remain unobstructed.\nEmployees working remotely are responsible for maintaining a reasonably safe workspace and taking appropriate\nbreaks. The company may provide ergonomic breaks. The company may provide ergonomic guidance or equipment subject to role and policy requirements."
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2,
+          "distance": 0.66985439884237,
+          "reranker_score": 0.0003301527176517993,
+          "content": "Sample company document — fictional training material Page 2\nThe company observes official public holidays applicable to the employee’s work location. If business operations\nrequire work on a public holiday, the manager and HR will confirm the applicable compensation or time-off\narrangement."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.7414881192555389,
+          "reranker_score": 0.0003053489199373871,
+          "content": "6. Email, Web, and Phishing\nEmployees must inspect unexpected attachments, links, payment requests, and messages that create urgency. The\ndisplay name of a sender is not sufficient proof of identity.\nSuspicious messages must be reported using the email client’s phishing-report function or forwarded to\nsecurity@sample-company.example. Employees must not reply to suspected phishing messages or download\nunexpected files.\nCompany email must not be used to register for unrelated personal services. used to register for unrelated personal services. Automatic forwarding of company email\nto personal accounts is prohibited."
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2,
+          "distance": 0.7084801510689333,
+          "reranker_score": 0.0002131875662598759,
+          "content": "remote access is necessary, employees must use the\ncompany-approved VPN and avoid accessing sensitive systems from shared computers.\nPersonally owned devices may access company resources only when permitted by the Bring Your Own Device\nstandard and enrolled in the required security controls."
+        }
+      ],
+      "candidate_count": 20
+    }
+  },
+  "metric_note": "Source/page metrics check expected source and page. Evidence metrics require all expected evidence phrases to appear in the same retrieved chunk. Evidence metrics are stricter than source/page metrics."
+}
