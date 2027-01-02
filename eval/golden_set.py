@@ -9,46 +9,105 @@ from pydantic import BaseModel, Field, model_validator
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 GOLDEN_FILE = PROJECT_ROOT / "eval" / "golden.json"
 
+QuestionType = Literal[
+    "simple",
+    "multi_doc",
+    "numeric",
+    "multilingual",
+    "unanswerable",
+]
+QuestionSplit = Literal["train", "test"]
+
 
 class GoldenItem(BaseModel):
     id: str = Field(min_length=1)
     question: str = Field(min_length=5)
     language: Literal["AZ", "TR", "EN"]
-    expected_source: str | None
-    expected_page: int | None
+    type: QuestionType
+    split: QuestionSplit = "train"
+    expected_source: str | list[str] | None
+    expected_page: int | list[int] | None
     reference_answer: str | None
     expected_evidence: list[str] | None = None
 
     @model_validator(mode="after")
     def validate_answerability(self):
-        fields = (
-            self.expected_source,
-            self.expected_page,
-            self.reference_answer,
-            self.expected_evidence,
-        )
-
         if self.expected_source is None:
-            if any(value is not None for value in fields[1:]):
+            if any(
+                value is not None
+                for value in (
+                    self.expected_page,
+                    self.reference_answer,
+                    self.expected_evidence,
+                )
+            ):
                 raise ValueError(
                     "Unanswerable questions must have null page, answer, and evidence."
                 )
-        else:
-            if self.expected_page is None or self.expected_page < 1:
+
+            if self.type != "unanswerable":
                 raise ValueError(
-                    "Answerable questions must have a valid expected_page."
+                    "Questions without an expected source must have type='unanswerable'."
                 )
 
-            if not self.reference_answer:
-                raise ValueError("Answerable questions must have a reference_answer.")
+            return self
 
-            if not self.expected_evidence:
-                raise ValueError("Answerable questions must have expected_evidence.")
+        if self.type == "unanswerable":
+            raise ValueError("Answerable questions cannot have type='unanswerable'.")
 
-            if any(not phrase.strip() for phrase in self.expected_evidence):
-                raise ValueError("Evidence phrases cannot be empty.")
+        sources = (
+            self.expected_source
+            if isinstance(self.expected_source, list)
+            else [self.expected_source]
+        )
+
+        pages = (
+            self.expected_page
+            if isinstance(self.expected_page, list)
+            else [self.expected_page]
+        )
+
+        if not sources or any(not source.strip() for source in sources):
+            raise ValueError("Expected sources cannot be empty.")
+
+        if len(sources) != len(set(sources)):
+            raise ValueError("Expected sources cannot contain duplicates.")
+
+        if len(pages) != len(sources):
+            raise ValueError(
+                "The number of expected pages must match the number of sources."
+            )
+
+        if any(page is None or page < 1 for page in pages):
+            raise ValueError("Every expected page must be at least 1.")
+
+        if len(sources) > 1 and self.type != "multi_doc":
+            raise ValueError(
+                "Questions with multiple sources must have type='multi_doc'."
+            )
+
+        if len(sources) == 1 and self.type == "multi_doc":
+            raise ValueError("Multi-document questions must have at least two sources.")
+
+        if not self.reference_answer:
+            raise ValueError("Answerable questions must have a reference_answer.")
+
+        if not self.expected_evidence:
+            raise ValueError("Answerable questions must have expected_evidence.")
+
+        if any(not phrase.strip() for phrase in self.expected_evidence):
+            raise ValueError("Evidence phrases cannot be empty.")
 
         return self
+
+
+def get_expected_sources(
+    expected: str | list[str] | None,
+) -> list[str]:
+    if expected is None:
+        return []
+
+    return expected if isinstance(expected, list) else [expected]
 
 
 def normalize_text(text: str) -> str:
@@ -71,7 +130,7 @@ def has_expected_evidence(
     )
 
 
-def load_golden_set() -> list[GoldenItem]:
+def load_golden_set(split: QuestionSplit | None = None) -> list[GoldenItem]:
     raw_data = json.loads(GOLDEN_FILE.read_text(encoding="utf-8"))
 
     items = [GoldenItem.model_validate(item) for item in raw_data]
@@ -81,12 +140,15 @@ def load_golden_set() -> list[GoldenItem]:
     if len(ids) != len(set(ids)):
         raise ValueError("Golden Set contains duplicate IDs.")
 
+    if split is not None:
+        items = [item for item in items if item.split == split]
+
     return items
 
 
 def recall_at_k(
     results: list[list[str]],
-    expected: list[str | None],
+    expected: list[str | list[str] | None],
     k: int,
 ) -> float:
     if k < 1:
@@ -104,14 +166,21 @@ def recall_at_k(
     if not answerable_indices:
         raise ValueError("Recall@k requires at least one answerable question.")
 
-    hits = sum(expected[index] in results[index][:k] for index in answerable_indices)
+    hits = 0
+
+    for index in answerable_indices:
+        required_sources = set(get_expected_sources(expected[index]))
+        retrieved_sources = set(results[index][:k])
+
+        if required_sources.issubset(retrieved_sources):
+            hits += 1
 
     return hits / len(answerable_indices)
 
 
 def mrr(
     results: list[list[str]],
-    expected: list[str | None],
+    expected: list[str | list[str] | None],
 ) -> float:
     if len(results) != len(expected):
         raise ValueError(
@@ -128,14 +197,18 @@ def mrr(
     reciprocal_ranks = []
 
     for index in answerable_indices:
-        expected_source = expected[index]
+        required_sources = get_expected_sources(expected[index])
         ranked_sources = results[index]
 
-        if expected_source in ranked_sources:
-            rank = ranked_sources.index(expected_source) + 1
-            reciprocal_ranks.append(1 / rank)
-        else:
+        if not all(source in ranked_sources for source in required_sources):
             reciprocal_ranks.append(0.0)
+            continue
+
+        last_required_rank = max(
+            ranked_sources.index(source) + 1 for source in required_sources
+        )
+
+        reciprocal_ranks.append(1 / last_required_rank)
 
     return sum(reciprocal_ranks) / len(reciprocal_ranks)
 
@@ -153,6 +226,13 @@ def evaluate_retrieval_system(retrieval_function, items, k=5):
 
         results.append(sources)
         expected.append(item.expected_source)
+
+    if not expected:
+        return {
+            "recall_at_k": None,
+            "hits": 0,
+            "total": 0,
+        }
 
     score = recall_at_k(results, expected, k)
 

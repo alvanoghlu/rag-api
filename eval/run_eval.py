@@ -4,6 +4,7 @@ import json
 import re
 import sys
 import time
+from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
@@ -22,6 +23,7 @@ from search import hybrid_search
 DEFAULT_TOP_K = 5
 DEFAULT_CANDIDATE_LIMIT = 20
 DEFAULT_USER_ID = 1
+DEFAULT_SPLIT = "train"
 
 RESULTS_DIR = PROJECT_ROOT / "eval" / "results"
 
@@ -51,11 +53,13 @@ def build_config(
     candidate_limit: int,
     user_id: int,
     retrieval_only: bool,
+    split: str = DEFAULT_SPLIT,
 ) -> dict:
     return {
         "top_k": top_k,
         "candidate_limit": candidate_limit,
         "user_id": user_id,
+        "split": split,
         "chunking": get_chunking_config(),
         "prompt_version": rag.PROMPT_PATH.name,
         "model": llm.MODEL_NAME,
@@ -78,6 +82,18 @@ def retrieve(
     )
 
 
+def build_result_metadata(item: GoldenItem) -> dict:
+    return {
+        "id": item.id,
+        "question": item.question,
+        "language": item.language,
+        "type": item.type,
+        "split": item.split,
+        "expected_source": item.expected_source,
+        "expected_page": item.expected_page,
+    }
+
+
 def evaluate_retrieval(
     items: list[GoldenItem],
     top_k: int,
@@ -90,6 +106,7 @@ def evaluate_retrieval(
         print(f"[{index}/{len(items)}] Retrieval: {item.id}")
 
         started_at = time.perf_counter()
+        result = build_result_metadata(item)
 
         try:
             retrieved = retrieve(
@@ -101,20 +118,15 @@ def evaluate_retrieval(
 
             latency_ms = (time.perf_counter() - started_at) * 1000
 
-            results.append(
+            result.update(
                 {
-                    "id": item.id,
-                    "question": item.question,
-                    "language": item.language,
-                    "expected_source": item.expected_source,
-                    "expected_page": item.expected_page,
-                    "retrieved_sources": [result[1] for result in retrieved],
+                    "retrieved_sources": [row[1] for row in retrieved],
                     "retrieved_pages": [
                         {
-                            "source": result[1],
-                            "page": result[2],
+                            "source": row[1],
+                            "page": row[2],
                         }
-                        for result in retrieved
+                        for row in retrieved
                     ],
                     "retrieval_status": "success",
                     "generation_status": "not_run",
@@ -127,13 +139,8 @@ def evaluate_retrieval(
         except Exception as error:  # noqa: BLE001
             latency_ms = (time.perf_counter() - started_at) * 1000
 
-            results.append(
+            result.update(
                 {
-                    "id": item.id,
-                    "question": item.question,
-                    "language": item.language,
-                    "expected_source": item.expected_source,
-                    "expected_page": item.expected_page,
                     "retrieved_sources": [],
                     "retrieved_pages": [],
                     "retrieval_status": "error",
@@ -146,52 +153,21 @@ def evaluate_retrieval(
 
             print(f"  ERROR: {type(error).__name__}: {error}")
 
-        results[-1]["answer"] = None
-        results[-1]["context"] = ""
-        results[-1]["abstained"] = None
-        results[-1]["judge_faithful"] = None
-        results[-1]["judge_reason"] = None
-
-    return results
-
-
-def evaluate_generation(
-    item: GoldenItem,
-    result: dict,
-    top_k: int,
-    user_id: int,
-) -> None:
-    retrieved = retrieve(
-        item=item,
-        top_k=top_k,
-        candidate_limit=DEFAULT_CANDIDATE_LIMIT,
-        user_id=user_id,
-    )
-
-    filtered = rag.filter_by_distance(retrieved)
-    context = rag.build_context(filtered)
-
-    result["context"] = context
-
-    # RAG pipeline eyni retrieval nəticələrini yenidən istifadə edir.
-    with patch("rag.search", return_value=retrieved):
-        rag_result = rag.answer(
-            item.question,
-            k=top_k,
-            user_id=user_id,
+        result.update(
+            {
+                "answer": None,
+                "context": "",
+                "abstained": None,
+                "answerability_correct": None,
+                "returned_sources": [],
+                "judge_faithful": None,
+                "judge_reason": None,
+            }
         )
 
-    answer = rag_result["answer"]
-    returned_sources = rag_result["sources"]
-    abstained = is_abstention(answer, item.language)
+        results.append(result)
 
-    result["answer"] = answer
-    result["returned_sources"] = returned_sources
-    result["abstained"] = abstained
-    result["answerability_correct"] = (
-        not abstained if item.expected_source is not None else abstained
-    )
-    result["generation_status"] = "success"
+    return results
 
 
 def evaluate_judge(result: dict) -> None:
@@ -232,28 +208,26 @@ def run_full_evaluation(
         print(f"[{index}/{len(items)}] Full evaluation: {item.id}")
 
         started_at = time.perf_counter()
+        result = build_result_metadata(item)
 
-        result = {
-            "id": item.id,
-            "question": item.question,
-            "language": item.language,
-            "expected_source": item.expected_source,
-            "expected_page": item.expected_page,
-            "retrieved_sources": [],
-            "retrieved_pages": [],
-            "returned_sources": [],
-            "answer": None,
-            "context": "",
-            "retrieval_status": "not_run",
-            "generation_status": "not_run",
-            "judge_status": "not_run",
-            "abstained": None,
-            "answerability_correct": None,
-            "judge_faithful": None,
-            "judge_reason": None,
-            "latency_ms": None,
-            "error": None,
-        }
+        result.update(
+            {
+                "retrieved_sources": [],
+                "retrieved_pages": [],
+                "returned_sources": [],
+                "answer": None,
+                "context": "",
+                "retrieval_status": "not_run",
+                "generation_status": "not_run",
+                "judge_status": "not_run",
+                "abstained": None,
+                "answerability_correct": None,
+                "judge_faithful": None,
+                "judge_reason": None,
+                "latency_ms": None,
+                "error": None,
+            }
+        )
 
         try:
             retrieved = retrieve(
@@ -301,8 +275,6 @@ def run_full_evaluation(
                 result["retrieval_status"] = "error"
             elif result["generation_status"] == "not_run":
                 result["generation_status"] = "error"
-            elif result["judge_status"] == "not_run":
-                result["judge_status"] = "not_run"
 
             print(f"  ERROR: {result['error']}")
 
@@ -323,7 +295,7 @@ def run_full_evaluation(
     return results
 
 
-def calculate_retrieval_metrics(
+def _calculate_retrieval_core(
     results: list[dict],
     top_k: int,
 ) -> dict:
@@ -331,10 +303,11 @@ def calculate_retrieval_metrics(
 
     if not answerable:
         return {
+            "total_questions": len(results),
             "answerable_questions": 0,
             "recall_at_k": None,
             "mrr": None,
-            "retrieval_success_rate": 0.0,
+            "retrieval_success_rate": None,
         }
 
     source_lists = [item["retrieved_sources"] for item in answerable]
@@ -343,6 +316,7 @@ def calculate_retrieval_metrics(
     successful = sum(item["retrieval_status"] == "success" for item in answerable)
 
     return {
+        "total_questions": len(results),
         "answerable_questions": len(answerable),
         "recall_at_k": recall_at_k(source_lists, expected_sources, top_k),
         "mrr": mrr(source_lists, expected_sources),
@@ -350,8 +324,50 @@ def calculate_retrieval_metrics(
     }
 
 
+def calculate_retrieval_metrics(
+    results: list[dict],
+    top_k: int,
+) -> dict:
+    metrics = _calculate_retrieval_core(results, top_k)
+
+    grouped = defaultdict(list)
+
+    for result in results:
+        grouped[result.get("type", "unknown")].append(result)
+
+    metrics["by_type"] = {
+        question_type: _calculate_retrieval_core(group, top_k)
+        for question_type, group in sorted(grouped.items())
+    }
+
+    return metrics
+
+
+def _calculate_full_type_metrics(
+    results: list[dict],
+    top_k: int,
+) -> dict:
+    metrics = _calculate_retrieval_core(results, top_k)
+
+    generation_success = [
+        item for item in results if item["generation_status"] == "success"
+    ]
+
+    metrics["generation_success"] = len(generation_success)
+    metrics["generation_errors"] = len(results) - len(generation_success)
+
+    metrics["answerability_accuracy"] = (
+        sum(item["answerability_correct"] for item in generation_success)
+        / len(generation_success)
+        if generation_success
+        else None
+    )
+
+    return metrics
+
+
 def calculate_full_metrics(results: list[dict], top_k: int) -> dict:
-    retrieval_metrics = calculate_retrieval_metrics(results, top_k)
+    retrieval_metrics = _calculate_retrieval_core(results, top_k)
 
     generation_success = [
         item for item in results if item["generation_status"] == "success"
@@ -373,8 +389,19 @@ def calculate_full_metrics(results: list[dict], top_k: int) -> dict:
 
     faithful_count = sum(item["judge_faithful"] is True for item in judge_success)
 
+    grouped = defaultdict(list)
+
+    for result in results:
+        grouped[result.get("type", "unknown")].append(result)
+
+    by_type = {
+        question_type: _calculate_full_type_metrics(group, top_k)
+        for question_type, group in sorted(grouped.items())
+    }
+
     return {
         **retrieval_metrics,
+        "by_type": by_type,
         "total_questions": len(results),
         "generation_success": len(generation_success),
         "generation_errors": len(results) - len(generation_success),
@@ -438,6 +465,8 @@ def build_report(
         f"- Run ID: `{run_id}`",
         f"- Created at: `{datetime.now().astimezone().isoformat()}`",
         f"- Mode: `{'retrieval-only' if retrieval_only else 'full'}`",
+        f"- Dataset split: `{config['split']}`",
+        f"- Evaluated questions: {len(results)}",
         "",
         "## Configuration",
         "",
@@ -449,7 +478,7 @@ def build_report(
         f"- Model: `{config['model']}`",
         f"- Max distance: {config['max_distance']}",
         "",
-        "## Metrics",
+        "## Overall Metrics",
         "",
         f"- Answerable questions: {metrics['answerable_questions']}",
         f"- Recall@{config['top_k']}: {format_percentage(metrics['recall_at_k'])}",
@@ -457,11 +486,7 @@ def build_report(
     ]
 
     if retrieval_only:
-        latencies = [
-            item["latency_ms"] for item in results if item["latency_ms"] is not None
-        ]
-
-        average_latency = sum(latencies) / len(latencies) if latencies else None
+        average_latency = metrics.get("average_retrieval_latency_ms")
 
         lines.extend(
             [
@@ -488,6 +513,45 @@ def build_report(
             ]
         )
 
+    lines.extend(
+        [
+            "",
+            "## Metrics by Question Type",
+            "",
+            "| Type | Questions | Answerable | Recall@k | MRR | Retrieval success |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+
+    for question_type, values in metrics["by_type"].items():
+        lines.append(
+            f"| {question_type} "
+            f"| {values['total_questions']} "
+            f"| {values['answerable_questions']} "
+            f"| {format_percentage(values['recall_at_k'])} "
+            f"| {format_number(values['mrr'])} "
+            f"| {format_percentage(values['retrieval_success_rate'])} |"
+        )
+
+    if not retrieval_only:
+        lines.extend(
+            [
+                "",
+                "### Generation Accuracy by Type",
+                "",
+                "| Type | Generation success | Generation errors | Answerability accuracy |",
+                "|---|---:|---:|---:|",
+            ]
+        )
+
+        for question_type, values in metrics["by_type"].items():
+            lines.append(
+                f"| {question_type} "
+                f"| {values['generation_success']} "
+                f"| {values['generation_errors']} "
+                f"| {format_percentage(values['answerability_accuracy'])} |"
+            )
+
     failures = [
         item
         for item in results
@@ -502,6 +566,8 @@ def build_report(
         for item in failures:
             lines.append(
                 f"- **{item['id']}** — "
+                f"Type: `{item['type']}`; "
+                f"Split: `{item['split']}`; "
                 f"Retrieval: {item['retrieval_status']}; "
                 f"Generation: {item['generation_status']}; "
                 f"Judge: {item['judge_status']}; "
@@ -516,7 +582,9 @@ def build_report(
             "## Metric Notes",
             "",
             "- Recall@k and MRR are document/source-level metrics.",
-            "- They do not measure exact chunk-level relevance.",
+            "- Multi-document questions count as hits only when all expected sources are retrieved.",
+            "- Multi-document MRR uses the rank at which the last required source appears.",
+            "- Unanswerable questions are excluded from Recall@k and MRR.",
             "- Faithfulness is calculated only from successful Judge evaluations.",
             "- Abstentions and empty contexts are excluded from Judge scoring.",
             "- Full-mode latency includes retrieval, generation, and Judge.",
@@ -567,13 +635,21 @@ def run_evaluation(
     top_k: int,
     candidate_limit: int,
     user_id: int,
+    split: str = DEFAULT_SPLIT,
 ) -> None:
-    items = load_golden_set()
+    if split == "all":
+        items = load_golden_set()
+    else:
+        items = load_golden_set(split=split)
+
+    if not items:
+        raise ValueError(f"No golden questions found for split: {split}")
 
     print("=" * 70)
     print("RAG EVALUATION")
     print("=" * 70)
     print(f"Questions: {len(items)}")
+    print(f"Split: {split}")
     print(f"Mode: {'retrieval-only' if retrieval_only else 'full'}")
     print(f"Top-k: {top_k}")
     print(f"Candidate limit: {candidate_limit}")
@@ -583,6 +659,7 @@ def run_evaluation(
         candidate_limit=candidate_limit,
         user_id=user_id,
         retrieval_only=retrieval_only,
+        split=split,
     )
 
     if retrieval_only:
@@ -623,17 +700,30 @@ def run_evaluation(
     print("\n" + "=" * 70)
     print("EVALUATION SUMMARY")
     print("=" * 70)
+    print(f"Split: {split}")
     print(f"Recall@{top_k}: {format_percentage(metrics['recall_at_k'])}")
     print(f"MRR: {format_number(metrics['mrr'])}")
 
+    print("\nMetrics by type:")
+
+    for question_type, values in metrics["by_type"].items():
+        print(
+            f"  {question_type}: "
+            f"Recall@{top_k}={format_percentage(values['recall_at_k'])}, "
+            f"MRR={format_number(values['mrr'])}"
+        )
+
     if not retrieval_only:
-        print(f"Faithfulness: {format_percentage(metrics['faithfulness_rate'])}")
+        print(f"\nFaithfulness: {format_percentage(metrics['faithfulness_rate'])}")
         print(f"Abstention rate: {format_percentage(metrics['abstention_rate'])}")
+        print(
+            f"Answerability accuracy: {format_percentage(metrics['answerability_accuracy'])}"
+        )
         print(f"Average latency: {format_number(metrics['average_latency_ms'], 2)} ms")
 
     else:
         print(
-            "Average retrieval latency: "
+            "\nAverage retrieval latency: "
             f"{format_number(metrics['average_retrieval_latency_ms'], 2)} ms"
         )
 
@@ -671,6 +761,13 @@ def main() -> None:
         help="User ID for retrieval. Default: 1.",
     )
 
+    parser.add_argument(
+        "--split",
+        choices=["train", "test", "all"],
+        default=DEFAULT_SPLIT,
+        help="Dataset split. Default: train. Use test only for final evaluation.",
+    )
+
     args = parser.parse_args()
 
     if args.top_k < 1:
@@ -687,6 +784,7 @@ def main() -> None:
         top_k=args.top_k,
         candidate_limit=args.candidate_limit,
         user_id=args.user_id,
+        split=args.split,
     )
 
 

@@ -8,7 +8,9 @@
     "reference_answer": "Həftədə maksimum 3 gün.",
     "expected_evidence": [
       "həftədə maksimum 3 gün məsafədən işləyə bilərlər"
-    ]
+    ],
+    "type": "numeric",
+    "split": "test"
   },
   {
     "id": "AZ02",
@@ -19,7 +21,9 @@
     "reference_answer": "Aylıq internet xərci kompensasiyası 75 AZN təşkil edir.",
     "expected_evidence": [
       "aylıq internet xərci kompensasiyası 75 AZN"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "AZ03",
@@ -30,7 +34,9 @@
     "reference_answer": "Hər ayın 5-dək təqdim edilməlidir.",
     "expected_evidence": [
       "qəbzi hər ayın 5-dək təqdim edilməlidir"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "AZ04",
@@ -41,7 +47,9 @@
     "reference_answer": "Təsdiqdən sonra 7 iş günü ərzində.",
     "expected_evidence": [
       "ödəniş 7 iş günü ərzində həyata keçirilir"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "AZ05",
@@ -52,7 +60,9 @@
     "reference_answer": "Hər həftənin çərşənbə günü saat 10:00-da.",
     "expected_evidence": [
       "çərşənbə günü saat 10:00-da başlayır"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "AZ06",
@@ -63,7 +73,9 @@
     "reference_answer": "Minimum 14 simvol.",
     "expected_evidence": [
       "at least 14 characters"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "AZ07",
@@ -74,7 +86,9 @@
     "reference_answer": "Dəyişiklikdən sonra 48 saat ərzində.",
     "expected_evidence": [
       "within 48 hours after any change"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "AZ08",
@@ -85,7 +99,9 @@
     "reference_answer": "Hər 36 aydan bir.",
     "expected_evidence": [
       "replacement every 36 months"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "AZ09",
@@ -94,7 +110,9 @@
     "expected_source": null,
     "expected_page": null,
     "reference_answer": null,
-    "expected_evidence": null
+    "expected_evidence": null,
+    "type": "unanswerable",
+    "split": "test"
   },
   {
     "id": "AZ10",
@@ -103,7 +121,9 @@
     "expected_source": null,
     "expected_page": null,
     "reference_answer": null,
-    "expected_evidence": null
+    "expected_evidence": null,
+    "type": "unanswerable",
+    "split": "train"
   },
   {
     "id": "TR01",
@@ -114,7 +134,9 @@
     "reference_answer": "Yılda 24 iş günü ücretli yıllık izin.",
     "expected_evidence": [
       "24 iş günü ücretli yıllık izin"
-    ]
+    ],
+    "type": "numeric",
+    "split": "test"
   },
   {
     "id": "TR02",
@@ -125,7 +147,9 @@
     "reference_answer": "En az 10 gün önce.",
     "expected_evidence": [
       "en az 10 gün önce yapılmalıdır"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "TR03",
@@ -136,7 +160,9 @@
     "reference_answer": "Gecelik azami 1800 TRY.",
     "expected_evidence": [
       "azami ödeme limiti 1800 TRY"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "TR04",
@@ -147,7 +173,9 @@
     "reference_answer": "Yıllık 12000 TRY.",
     "expected_evidence": [
       "bütçesi 12000 TRY"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "TR05",
@@ -158,7 +186,9 @@
     "reference_answer": "10:00 ile 15:00 arasındadır.",
     "expected_evidence": [
       "ortak çalışma saatleri 10:00 ile 15:00"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "TR06",
@@ -169,7 +199,9 @@
     "reference_answer": "08:00 ile 10:00 arasında başlayabilirler.",
     "expected_evidence": [
       "08:00 ile 10:00 arasında başlayabilir"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "TR07",
@@ -180,7 +212,9 @@
     "reference_answer": "Değişiklikten sonraki 48 saat içinde.",
     "expected_evidence": [
       "within 48 hours after any change"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "TR08",
@@ -191,7 +225,9 @@
     "reference_answer": "Her 36 ayda bir.",
     "expected_evidence": [
       "replacement every 36 months"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "TR09",
@@ -202,7 +238,9 @@
     "reference_answer": "Aylık 75 AZN.",
     "expected_evidence": [
       "aylıq internet xərci kompensasiyası 75 AZN"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "TR10",
@@ -211,7 +249,9 @@
     "expected_source": null,
     "expected_page": null,
     "reference_answer": null,
-    "expected_evidence": null
+    "expected_evidence": null,
+    "type": "unanswerable",
+    "split": "test"
   },
   {
     "id": "EN01",
@@ -222,7 +262,9 @@
     "reference_answer": "At least 14 characters.",
     "expected_evidence": [
       "at least 14 characters"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "EN02",
@@ -233,7 +275,9 @@
     "reference_answer": "Yes. Multi-factor authentication is mandatory for every employee account.",
     "expected_evidence": [
       "Multi-factor authentication is mandatory"
-    ]
+    ],
+    "type": "simple",
+    "split": "test"
   },
   {
     "id": "EN03",
@@ -244,7 +288,9 @@
     "reference_answer": "Within 30 minutes.",
     "expected_evidence": [
       "within 30 minutes"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "EN04",
@@ -255,7 +301,9 @@
     "reference_answer": "At least quarterly.",
     "expected_evidence": [
       "review privileged access at least quarterly"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "EN05",
@@ -267,7 +315,9 @@
     "expected_evidence": [
       "Multi-factor authentication requests must be denied",
       "Repeated unexpected prompts must be reported to IT Security"
-    ]
+    ],
+    "type": "simple",
+    "split": "train"
   },
   {
     "id": "EN06",
@@ -278,7 +328,9 @@
     "reference_answer": "Use the email client's phishing-report function or forward the message to security@sample-company.example.",
     "expected_evidence": [
       "Suspicious messages must be reported using the email client’s phishing-report function"
-    ]
+    ],
+    "type": "simple",
+    "split": "train"
   },
   {
     "id": "EN07",
@@ -289,7 +341,9 @@
     "reference_answer": "Within five business days of receiving the payslip.",
     "expected_evidence": [
       "report suspected errors to Payroll within five business days"
-    ]
+    ],
+    "type": "numeric",
+    "split": "train"
   },
   {
     "id": "EN08",
@@ -301,7 +355,9 @@
     "expected_evidence": [
       "Select the Documents tab",
       "Use the search field"
-    ]
+    ],
+    "type": "simple",
+    "split": "train"
   },
   {
     "id": "EN09",
@@ -310,12 +366,997 @@
     "expected_source": null,
     "expected_page": null,
     "reference_answer": null,
-    "expected_evidence": null
+    "expected_evidence": null,
+    "type": "unanswerable",
+    "split": "train"
   },
   {
     "id": "EN10",
     "question": "Does the company reimburse employees for personal parking expenses?",
     "language": "EN",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null,
+    "type": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "Q31",
+    "question": "İllik məzuniyyət neçə iş günüdür və müraciət ən azı neçə iş günü əvvəl edilməlidir?",
+    "language": "AZ",
+    "type": "multi_doc",
+    "split": "test",
+    "expected_source": [
+      "company_policy.pdf",
+      "employee_handbook.pdf"
+    ],
+    "expected_page": [
+      1,
+      1
+    ],
+    "reference_answer": "Employees receive 20 working days of annual leave and should submit requests at least 10 working days in advance.",
+    "expected_evidence": [
+      "20 working days",
+      "at least 10 working days in advance"
+    ]
+  },
+  {
+    "id": "Q32",
+    "question": "Kaybolan şirket cihazı için kime hemen bildirim yapılmalı ve işten ayrılırken şirket varlıklarına ne yapılmalıdır?",
+    "language": "TR",
+    "type": "multi_doc",
+    "split": "test",
+    "expected_source": [
+      "company_policy.pdf",
+      "employee_handbook.pdf"
+    ],
+    "expected_page": [
+      1,
+      3
+    ],
+    "reference_answer": "A lost device must be reported to IT immediately. Company property must be returned when employment ends.",
+    "expected_evidence": [
+      "report lost devices to IT immediately",
+      "return all company property"
+    ]
+  },
+  {
+    "id": "Q33",
+    "question": "How often must privileged access be reviewed, and how often are employee performance reviews conducted?",
+    "language": "EN",
+    "type": "multi_doc",
+    "split": "test",
+    "expected_source": [
+      "security_policy.pdf",
+      "employee_handbook.pdf"
+    ],
+    "expected_page": [
+      1,
+      2
+    ],
+    "reference_answer": "Privileged access is reviewed quarterly, while employee performance reviews are conducted twice a year.",
+    "expected_evidence": [
+      "privileged access quarterly",
+      "twice per year"
+    ]
+  },
+  {
+    "id": "Q34",
+    "question": "Daxili sənədləri portalda necə tapmaq olar və fişinq mesajı aşkar edilərsə nə etmək lazımdır?",
+    "language": "AZ",
+    "type": "multi_doc",
+    "split": "test",
+    "expected_source": [
+      "user_guide.pdf",
+      "security_policy.pdf"
+    ],
+    "expected_page": [
+      1,
+      2
+    ],
+    "reference_answer": "Use the Documents tab and search field to find documents. Report phishing through the reporting function or forward it to the security email address.",
+    "expected_evidence": [
+      "Documents tab",
+      "search field",
+      "phishing-report function"
+    ]
+  },
+  {
+    "id": "Q35",
+    "question": "Çalışanlar haftada kaç gün uzaktan çalışabilir ve başka bir ülkeden çalışmak için ne gerekir?",
+    "language": "TR",
+    "type": "multi_doc",
+    "split": "test",
+    "expected_source": [
+      "company_policy.pdf",
+      "employee_handbook.pdf"
+    ],
+    "expected_page": [
+      1,
+      1
+    ],
+    "reference_answer": "Employees may work remotely up to two days per week with manager approval. Working remotely from another country requires prior written approval.",
+    "expected_evidence": [
+      "up to 2 days per week",
+      "prior written approval"
+    ]
+  },
+  {
+    "id": "Q36",
+    "question": "What must be arranged before confidential information is shared with a vendor, and where must company documents be stored?",
+    "language": "EN",
+    "type": "multi_doc",
+    "split": "test",
+    "expected_source": [
+      "security_policy.pdf",
+      "company_policy.pdf"
+    ],
+    "expected_page": [
+      3,
+      1
+    ],
+    "reference_answer": "Sharing confidential information with a vendor requires an appropriate agreement and risk review. Company documents must be stored in approved company systems.",
+    "expected_evidence": [
+      "appropriate agreement",
+      "required risk review",
+      "approved company systems"
+    ]
+  },
+  {
+    "id": "Q37",
+    "question": "Şifresini unutan əməkdaş parolu necə yeniləyə bilər və performans qiymətləndirməsi ildə neçə dəfə keçirilir?",
+    "language": "AZ",
+    "type": "multi_doc",
+    "split": "train",
+    "expected_source": [
+      "faq.pdf",
+      "employee_handbook.pdf"
+    ],
+    "expected_page": [
+      1,
+      2
+    ],
+    "reference_answer": "Employees can reset their password through the company sign-in page using Forgot password and verification. Performance reviews are conducted twice a year.",
+    "expected_evidence": [
+      "Forgot password",
+      "verification",
+      "twice per year"
+    ]
+  },
+  {
+    "id": "Q38",
+    "question": "Parol paylaşımı konusunda kural nedir ve çalışan kendi başlatmadığı bir MFA isteği aldığında ne yapmalıdır?",
+    "language": "TR",
+    "type": "multi_doc",
+    "split": "train",
+    "expected_source": [
+      "security_policy.pdf",
+      "multilingual_en_policy.pdf"
+    ],
+    "expected_page": [
+      1,
+      1
+    ],
+    "reference_answer": "Passwords must never be shared. MFA is mandatory for employee accounts.",
+    "expected_evidence": [
+      "never share passwords",
+      "MFA mandatory"
+    ]
+  },
+  {
+    "id": "Q39",
+    "question": "How should an employee submit a support request, and where must company documents be stored?",
+    "language": "EN",
+    "type": "multi_doc",
+    "split": "train",
+    "expected_source": [
+      "user_guide.pdf",
+      "company_policy.pdf"
+    ],
+    "expected_page": [
+      1,
+      1
+    ],
+    "reference_answer": "Submit a request through Help Desk by selecting New Request and providing the issue details. Company documents must be stored in approved company systems.",
+    "expected_evidence": [
+      "Help Desk",
+      "New Request",
+      "approved company systems"
+    ]
+  },
+  {
+    "id": "Q40",
+    "question": "What must employees return when leaving the company, and what happens to their system access?",
+    "language": "EN",
+    "type": "multi_doc",
+    "split": "train",
+    "expected_source": [
+      "employee_handbook.pdf",
+      "security_policy.pdf"
+    ],
+    "expected_page": [
+      3,
+      1
+    ],
+    "reference_answer": "Employees must return company property and transfer business files and responsibilities. Their access must be removed promptly when they leave.",
+    "expected_evidence": [
+      "return company property",
+      "transfer business files",
+      "access removed promptly"
+    ]
+  },
+  {
+    "id": "Q41",
+    "question": "Aylıq internet kompensasiyası neçə AZN-dir və qəbz ayın neçəsinə qədər təqdim edilməlidir?",
+    "language": "AZ",
+    "type": "numeric",
+    "split": "test",
+    "expected_source": "multilingual_az_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "75 AZN kompensasiya verilir və qəbz hər ayın 5-dək təqdim edilməlidir.",
+    "expected_evidence": [
+      "75 AZN",
+      "ayın 5-dək"
+    ]
+  },
+  {
+    "id": "Q42",
+    "question": "Şirkət avadanlığı neçə aydan bir yenilənir?",
+    "language": "AZ",
+    "type": "numeric",
+    "split": "train",
+    "expected_source": "multilingual_en_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Şirkət avadanlığı hər 36 aydan bir yenilənir.",
+    "expected_evidence": [
+      "every 36 months"
+    ]
+  },
+  {
+    "id": "Q43",
+    "question": "Bir əməkdaş üçün illik təlim və inkişaf büdcəsi nə qədərdir?",
+    "language": "AZ",
+    "type": "numeric",
+    "split": "train",
+    "expected_source": "multilingual_tr_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "İllik təlim və inkişaf büdcəsi 12000 TRY-dir.",
+    "expected_evidence": [
+      "12000 TRY"
+    ]
+  },
+  {
+    "id": "Q44",
+    "question": "Şirketin İstanbul ofisinde kaç toplantı odası bulunmaktadır?",
+    "language": "TR",
+    "type": "unanswerable",
+    "split": "test",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q45",
+    "question": "Şirket yeni işe alınan çalışanlara kaç aylık deneme süresi uyguluyor?",
+    "language": "TR",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q46",
+    "question": "Bir çalışan şüpheli hesap ele geçirilmesini kaç dakika içinde bildirmelidir?",
+    "language": "TR",
+    "type": "numeric",
+    "split": "train",
+    "expected_source": "multilingual_en_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Şüpheli hesap ele geçirilmesi 30 dakika içinde bildirilmelidir.",
+    "expected_evidence": [
+      "within 30 minutes"
+    ]
+  },
+  {
+    "id": "Q47",
+    "question": "How many characters must an employee's account password contain at minimum?",
+    "language": "EN",
+    "type": "numeric",
+    "split": "test",
+    "expected_source": "multilingual_en_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "At least 14 characters.",
+    "expected_evidence": [
+      "at least 14 characters"
+    ]
+  },
+  {
+    "id": "Q48",
+    "question": "How many business days after approval is the internet expense payment made?",
+    "language": "EN",
+    "type": "numeric",
+    "split": "test",
+    "expected_source": "multilingual_az_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Within 7 business days after approval.",
+    "expected_evidence": [
+      "7 iş günü ərzində"
+    ]
+  },
+  {
+    "id": "Q49",
+    "question": "How many days in advance should an employee normally submit an annual leave request?",
+    "language": "EN",
+    "type": "numeric",
+    "split": "train",
+    "expected_source": "employee_handbook.pdf",
+    "expected_page": 1,
+    "reference_answer": "At least 10 working days before the intended start date.",
+    "expected_evidence": [
+      "at least 10 working days before"
+    ]
+  },
+  {
+    "id": "Q50",
+    "question": "How frequently must standard user access be reviewed?",
+    "language": "EN",
+    "type": "numeric",
+    "split": "train",
+    "expected_source": "security_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Every six months.",
+    "expected_evidence": [
+      "every six months"
+    ]
+  },
+  {
+    "id": "Q51",
+    "question": "How many days per week can employees work remotely under the Azerbaijani remote-work policy?",
+    "language": "EN",
+    "type": "multilingual",
+    "split": "test",
+    "expected_source": "multilingual_az_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "A maximum of three days per week.",
+    "expected_evidence": [
+      "həftədə maksimum 3 gün"
+    ]
+  },
+  {
+    "id": "Q52",
+    "question": "Aylık internet gideri için çalışanlara ne kadar ödeme yapılır?",
+    "language": "TR",
+    "type": "multilingual",
+    "split": "test",
+    "expected_source": "multilingual_az_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Monthly compensation is 75 AZN.",
+    "expected_evidence": [
+      "75 AZN"
+    ]
+  },
+  {
+    "id": "Q53",
+    "question": "By what date each month must employees submit the receipt for internet expenses?",
+    "language": "EN",
+    "type": "multilingual",
+    "split": "train",
+    "expected_source": "multilingual_az_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "The receipt must be submitted by the 5th of each month.",
+    "expected_evidence": [
+      "ayın 5-dək"
+    ]
+  },
+  {
+    "id": "Q54",
+    "question": "How many days of annual paid leave are granted under the Turkish policy?",
+    "language": "EN",
+    "type": "multilingual",
+    "split": "train",
+    "expected_source": "multilingual_tr_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "24 working days per year.",
+    "expected_evidence": [
+      "24 iş günü"
+    ]
+  },
+  {
+    "id": "Q55",
+    "question": "Within what time range may employees start their workday under the Turkish policy?",
+    "language": "EN",
+    "type": "multilingual",
+    "split": "train",
+    "expected_source": "multilingual_tr_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Employees may start their workday between 08:00 and 10:00.",
+    "expected_evidence": [
+      "08:00–10:00"
+    ]
+  },
+  {
+    "id": "Q56",
+    "question": "What is the annual training and development budget per employee in the Turkish FAQ?",
+    "language": "EN",
+    "type": "multilingual",
+    "split": "train",
+    "expected_source": "multilingual_tr_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "12,000 TRY per employee.",
+    "expected_evidence": [
+      "12000 TRY"
+    ]
+  },
+  {
+    "id": "Q57",
+    "question": "Bir çalışan acil durum iletişim bilgilerini değişiklikten sonra ne kadar sürede güncellemelidir?",
+    "language": "TR",
+    "type": "multilingual",
+    "split": "train",
+    "expected_source": "multilingual_en_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Within 48 hours after the change.",
+    "expected_evidence": [
+      "within 48 hours"
+    ]
+  },
+  {
+    "id": "Q58",
+    "question": "Azərbaycan dilindəki FAQ sənədinə əsasən aylıq internet kompensasiyası nə qədərdir?",
+    "language": "AZ",
+    "type": "multilingual",
+    "split": "train",
+    "expected_source": "multilingual_az_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "75 AZN per month.",
+    "expected_evidence": [
+      "75 AZN"
+    ]
+  },
+  {
+    "id": "Q59",
+    "question": "Within how many minutes must a suspected account compromise be reported under the English policy?",
+    "language": "EN",
+    "type": "multilingual",
+    "split": "train",
+    "expected_source": "multilingual_en_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Within 30 minutes.",
+    "expected_evidence": [
+      "within 30 minutes"
+    ]
+  },
+  {
+    "id": "Q60",
+    "question": "What is the maximum hotel reimbursement per night in the Turkish travel FAQ?",
+    "language": "EN",
+    "type": "multilingual",
+    "split": "train",
+    "expected_source": "multilingual_tr_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "1800 TRY per night.",
+    "expected_evidence": [
+      "1800 TRY per night"
+    ]
+  },
+  {
+    "id": "Q61",
+    "question": "Şirkətin əməkdaşlara verdiyi illik bayram hədiyyəsinin pul dəyəri nə qədərdir?",
+    "language": "AZ",
+    "type": "unanswerable",
+    "split": "test",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q62",
+    "question": "Şirkətin Bakı ofisində neçə avtomobil üçün parkinq yeri var?",
+    "language": "AZ",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q63",
+    "question": "Şirkətin baş direktorunun şəxsi telefon nömrəsi nədir?",
+    "language": "AZ",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q64",
+    "question": "Şirket çalışanlarına günlük yemek yardımı olarak kaç TRY ödeniyor?",
+    "language": "TR",
+    "type": "unanswerable",
+    "split": "test",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q65",
+    "question": "Şirketin çalışanlara sağladığı özel sağlık sigortasının yıllık limiti nedir?",
+    "language": "TR",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q66",
+    "question": "Şirketin yıllık kuruluş yıldönümü etkinliği hangi otelde düzenleniyor?",
+    "language": "TR",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q67",
+    "question": "What is the exact annual revenue target for the company's sales department?",
+    "language": "EN",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q68",
+    "question": "Which brand and model of laptop is assigned to each new employee?",
+    "language": "EN",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q69",
+    "question": "What is the name of the company's external cybersecurity insurance provider?",
+    "language": "EN",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q70",
+    "question": "How many employees will the company hire during the next financial year?",
+    "language": "EN",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q71",
+    "question": "İllik məzuniyyət hüququ və məzuniyyət müraciətinin əvvəlcədən verilmə müddəti nə qədərdir?",
+    "language": "AZ",
+    "type": "multi_doc",
+    "split": "train",
+    "expected_source": [
+      "company_policy.pdf",
+      "employee_handbook.pdf"
+    ],
+    "expected_page": [
+      1,
+      1
+    ],
+    "reference_answer": "Employees receive 20 working days of annual leave and should request it at least 10 working days in advance.",
+    "expected_evidence": [
+      "20 working days",
+      "at least 10 working days"
+    ]
+  },
+  {
+    "id": "Q72",
+    "question": "Şirket hesabı için parola en az kaç karakter olmalı ve MFA kullanımı zorunlu mudur?",
+    "language": "TR",
+    "type": "multi_doc",
+    "split": "train",
+    "expected_source": [
+      "multilingual_en_policy.pdf",
+      "security_policy.pdf"
+    ],
+    "expected_page": [
+      1,
+      1
+    ],
+    "reference_answer": "Passwords must contain at least 14 characters and MFA is mandatory.",
+    "expected_evidence": [
+      "14 characters",
+      "MFA mandatory"
+    ]
+  },
+  {
+    "id": "Q73",
+    "question": "How can an employee locate internal documents and report a phishing message?",
+    "language": "EN",
+    "type": "multi_doc",
+    "split": "train",
+    "expected_source": [
+      "user_guide.pdf",
+      "security_policy.pdf"
+    ],
+    "expected_page": [
+      1,
+      2
+    ],
+    "reference_answer": "Use the Documents tab and search field to locate documents. Report phishing through the reporting function or forward it to the security email address.",
+    "expected_evidence": [
+      "Documents tab",
+      "search field",
+      "phishing-report function"
+    ]
+  },
+  {
+    "id": "Q74",
+    "question": "Təchizatçıya məxfi məlumat ötürülməzdən əvvəl hansı yoxlamalar aparılmalı və şirkət sənədləri harada saxlanmalıdır?",
+    "language": "AZ",
+    "type": "multi_doc",
+    "split": "train",
+    "expected_source": [
+      "security_policy.pdf",
+      "company_policy.pdf"
+    ],
+    "expected_page": [
+      3,
+      1
+    ],
+    "reference_answer": "An appropriate agreement and risk review are required before sharing confidential information with a vendor. Company documents must be stored in approved company systems.",
+    "expected_evidence": [
+      "appropriate agreement",
+      "risk review",
+      "approved company systems"
+    ]
+  },
+  {
+    "id": "Q75",
+    "question": "Şirkət hesabları üçün MFA istifadəsi məcburidirmi?",
+    "language": "AZ",
+    "type": "simple",
+    "split": "train",
+    "expected_source": "multilingual_en_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Bəli, MFA məcburidir.",
+    "expected_evidence": [
+      "MFA mandatory"
+    ]
+  },
+  {
+    "id": "Q76",
+    "question": "Dahili belgeleri bulmak için portalda hangi sekme kullanılmalıdır?",
+    "language": "TR",
+    "type": "simple",
+    "split": "train",
+    "expected_source": "user_guide.pdf",
+    "expected_page": 1,
+    "reference_answer": "Documents sekmesi ve arama alanı kullanılmalıdır.",
+    "expected_evidence": [
+      "Documents tab",
+      "search field"
+    ]
+  },
+  {
+    "id": "Q77",
+    "question": "Əməkdaş profilində bildiriş parametrlərini haradan dəyişə bilər?",
+    "language": "AZ",
+    "type": "simple",
+    "split": "train",
+    "expected_source": "user_guide.pdf",
+    "expected_page": 1,
+    "reference_answer": "Profil menyusundakı My Profile bölməsindən.",
+    "expected_evidence": [
+      "profile menu",
+      "My Profile"
+    ]
+  },
+  {
+    "id": "Q78",
+    "question": "Haftalık ekip toplantısı hangi gün ve saatte yapılır?",
+    "language": "TR",
+    "type": "simple",
+    "split": "train",
+    "expected_source": "multilingual_az_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Çarşamba günü saat 10:00'da.",
+    "expected_evidence": [
+      "Wednesday 10:00"
+    ]
+  },
+  {
+    "id": "Q79",
+    "question": "How should employees report a phishing email?",
+    "language": "EN",
+    "type": "simple",
+    "split": "train",
+    "expected_source": "security_policy.pdf",
+    "expected_page": 2,
+    "reference_answer": "Use the phishing-report function or forward the message to security@sample-company.example.",
+    "expected_evidence": [
+      "phishing-report function",
+      "security@sample-company.example"
+    ]
+  },
+  {
+    "id": "Q80",
+    "question": "Əməkdaşlar öz parollarını başqa şəxslərlə paylaşa bilərlərmi?",
+    "language": "AZ",
+    "type": "simple",
+    "split": "train",
+    "expected_source": "security_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Xeyr. Parollar heç vaxt paylaşılmamalıdır.",
+    "expected_evidence": [
+      "never share passwords"
+    ]
+  },
+  {
+    "id": "Q81",
+    "question": "Komanda həftəlik iclasını saat neçədə keçirir?",
+    "language": "AZ",
+    "type": "numeric",
+    "split": "train",
+    "expected_source": "multilingual_az_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Hər çərşənbə günü saat 10:00-da.",
+    "expected_evidence": [
+      "Wednesday 10:00"
+    ]
+  },
+  {
+    "id": "Q82",
+    "question": "Aylıq internet xərci üçün kompensasiya neçə AZN-dir?",
+    "language": "AZ",
+    "type": "numeric",
+    "split": "train",
+    "expected_source": "multilingual_az_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "75 AZN.",
+    "expected_evidence": [
+      "75 AZN"
+    ]
+  },
+  {
+    "id": "Q83",
+    "question": "Əməkhaqqı hər ayın hansı günü ödənilir?",
+    "language": "AZ",
+    "type": "numeric",
+    "split": "train",
+    "expected_source": "employee_handbook.pdf",
+    "expected_page": 2,
+    "reference_answer": "Əməkhaqqı hər ayın son iş günü ödənilir.",
+    "expected_evidence": [
+      "last business day of each month"
+    ]
+  },
+  {
+    "id": "Q84",
+    "question": "İnternet xərci kompensasiyası təsdiqdən neçə iş günü sonra ödənilir?",
+    "language": "AZ",
+    "type": "numeric",
+    "split": "train",
+    "expected_source": "multilingual_az_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Təsdiqdən sonra 7 iş günü ərzində.",
+    "expected_evidence": [
+      "7 business days"
+    ]
+  },
+  {
+    "id": "Q85",
+    "question": "Şirket çalışanlarına yılda kaç gün ücretli hastalık izni veriyor?",
+    "language": "TR",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q86",
+    "question": "Otel konaklaması için gecelik en yüksek geri ödeme tutarı kaç TRY'dir?",
+    "language": "TR",
+    "type": "numeric",
+    "split": "train",
+    "expected_source": "multilingual_tr_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Gecelik 1800 TRY.",
+    "expected_evidence": [
+      "1800 TRY"
+    ]
+  },
+  {
+    "id": "Q87",
+    "question": "Çalışan başına yıllık eğitim bütçesi kaç TRY'dir?",
+    "language": "TR",
+    "type": "numeric",
+    "split": "train",
+    "expected_source": "multilingual_tr_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Yıllık 12000 TRY.",
+    "expected_evidence": [
+      "12000 TRY"
+    ]
+  },
+  {
+    "id": "Q88",
+    "question": "What is the minimum required password length?",
+    "language": "EN",
+    "type": "numeric",
+    "split": "train",
+    "expected_source": "multilingual_en_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "At least 14 characters.",
+    "expected_evidence": [
+      "14 characters"
+    ]
+  },
+  {
+    "id": "Q89",
+    "question": "İşçi acil durum iletişim bilgilerini değiştirdikdən sonra neçə saat ərzində yeniləməlidir?",
+    "language": "AZ",
+    "type": "multilingual",
+    "split": "train",
+    "expected_source": "multilingual_en_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "48 saat ərzində.",
+    "expected_evidence": [
+      "within 48 hours"
+    ]
+  },
+  {
+    "id": "Q90",
+    "question": "Şirkət avadanlığı neçə aydan bir dəyişdirilir?",
+    "language": "AZ",
+    "type": "multilingual",
+    "split": "train",
+    "expected_source": "multilingual_en_faq.pdf",
+    "expected_page": 1,
+    "reference_answer": "Hər 36 aydan bir.",
+    "expected_evidence": [
+      "every 36 months"
+    ]
+  },
+  {
+    "id": "Q91",
+    "question": "Şüpheli hesap ele geçirilmesi kaç dakika içinde bildirilmelidir?",
+    "language": "TR",
+    "type": "multilingual",
+    "split": "train",
+    "expected_source": "multilingual_en_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "30 dakika içinde.",
+    "expected_evidence": [
+      "within 30 minutes"
+    ]
+  },
+  {
+    "id": "Q92",
+    "question": "Çalışan parolası en az kaç karakter uzunluğunda olmalıdır?",
+    "language": "TR",
+    "type": "multilingual",
+    "split": "train",
+    "expected_source": "multilingual_en_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "En az 14 karakter.",
+    "expected_evidence": [
+      "14 characters"
+    ]
+  },
+  {
+    "id": "Q93",
+    "question": "According to the Azerbaijani policy, how many days per week is remote work permitted?",
+    "language": "EN",
+    "type": "multilingual",
+    "split": "train",
+    "expected_source": "multilingual_az_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "Up to three days per week.",
+    "expected_evidence": [
+      "maksimum 3 gün"
+    ]
+  },
+  {
+    "id": "Q94",
+    "question": "What are the core working hours under the Turkish policy?",
+    "language": "EN",
+    "type": "multilingual",
+    "split": "train",
+    "expected_source": "multilingual_tr_policy.pdf",
+    "expected_page": 1,
+    "reference_answer": "10:00 to 15:00.",
+    "expected_evidence": [
+      "10–15"
+    ]
+  },
+  {
+    "id": "Q95",
+    "question": "Şirkətin baş direktorunun şəxsi elektron poçt ünvanı nədir?",
+    "language": "AZ",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q96",
+    "question": "Şirkətin əməkdaşlar üçün gündəlik yemək büdcəsi neçə AZN-dir?",
+    "language": "AZ",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q97",
+    "question": "Şirket çalışanlarına aylık ulaşım desteği olarak kaç TRY ödeniyor?",
+    "language": "TR",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q98",
+    "question": "Şirketin çalışanlara verdiği yıllık performans bonusunun kesin tutarı nedir?",
+    "language": "TR",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q99",
+    "question": "Yeni çalışanlara verilen dizüstü bilgisayarın marka ve modeli nedir?",
+    "language": "TR",
+    "type": "unanswerable",
+    "split": "train",
+    "expected_source": null,
+    "expected_page": null,
+    "reference_answer": null,
+    "expected_evidence": null
+  },
+  {
+    "id": "Q100",
+    "question": "Şirketin gelecek mali yıl için satış departmanına belirlediği kesin gelir hedefi nedir?",
+    "language": "TR",
+    "type": "unanswerable",
+    "split": "train",
     "expected_source": null,
     "expected_page": null,
     "reference_answer": null,
