@@ -1,4 +1,6 @@
 import json
+import re
+import unicodedata
 from pathlib import Path
 from typing import Literal
 
@@ -15,6 +17,7 @@ class GoldenItem(BaseModel):
     expected_source: str | None
     expected_page: int | None
     reference_answer: str | None
+    expected_evidence: list[str] | None = None
 
     @model_validator(mode="after")
     def validate_answerability(self):
@@ -22,12 +25,13 @@ class GoldenItem(BaseModel):
             self.expected_source,
             self.expected_page,
             self.reference_answer,
+            self.expected_evidence,
         )
 
         if self.expected_source is None:
             if any(value is not None for value in fields[1:]):
                 raise ValueError(
-                    "Unanswerable questions must have null page and answer."
+                    "Unanswerable questions must have null page, answer, and evidence."
                 )
         else:
             if self.expected_page is None or self.expected_page < 1:
@@ -38,7 +42,33 @@ class GoldenItem(BaseModel):
             if not self.reference_answer:
                 raise ValueError("Answerable questions must have a reference_answer.")
 
+            if not self.expected_evidence:
+                raise ValueError("Answerable questions must have expected_evidence.")
+
+            if any(not phrase.strip() for phrase in self.expected_evidence):
+                raise ValueError("Evidence phrases cannot be empty.")
+
         return self
+
+
+def normalize_text(text: str) -> str:
+    normalized = unicodedata.normalize("NFKC", text)
+    normalized = normalized.casefold()
+    return re.sub(r"\s+", " ", normalized).strip()
+
+
+def has_expected_evidence(
+    content: str,
+    expected_evidence: list[str] | None,
+) -> bool:
+    if not expected_evidence:
+        return False
+
+    normalized_content = normalize_text(content)
+
+    return all(
+        normalize_text(phrase) in normalized_content for phrase in expected_evidence
+    )
 
 
 def load_golden_set() -> list[GoldenItem]:
@@ -139,3 +169,7 @@ if __name__ == "__main__":
     print(f"Golden Set loaded: {len(items)} questions")
     print(f"Answerable: {sum(item.expected_source is not None for item in items)}")
     print(f"Unanswerable: {sum(item.expected_source is None for item in items)}")
+    print(
+        "Questions with evidence:",
+        sum(bool(item.expected_evidence) for item in items),
+    )

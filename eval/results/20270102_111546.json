@@ -1,0 +1,1595 @@
+{
+  "run_id": "20270102_111546",
+  "created_at": "2027-01-02T11:15:46.780219+04:00",
+  "config": {
+    "top_k": 5,
+    "candidate_limit": 5,
+    "user_id": 1,
+    "chunking": {
+      "size": 500,
+      "overlap": 50,
+      "unit": "characters"
+    },
+    "prompt_version": "rag_v3.txt",
+    "model": "gemini-3.5-flash-lite",
+    "max_distance": 0.48,
+    "retrieval_only": false
+  },
+  "metrics": {
+    "answerable_questions": 25,
+    "recall_at_k": 1.0,
+    "mrr": 0.9033333333333333,
+    "retrieval_success_rate": 1.0,
+    "total_questions": 30,
+    "generation_success": 29,
+    "generation_errors": 1,
+    "judge_success": 22,
+    "judge_errors": 0,
+    "judge_skipped": 7,
+    "faithfulness_rate": 0.9545454545454546,
+    "faithful_count": 21,
+    "unfaithful_count": 1,
+    "abstention_rate": 0.2413793103448276,
+    "false_abstentions": 2,
+    "false_answers": 0,
+    "answerability_accuracy": 0.9310344827586207,
+    "average_latency_ms": 5114.104,
+    "latency_scope": "retrieval + generation + judge"
+  },
+  "results": [
+    {
+      "id": "AZ01",
+      "question": "Şirkət əməkdaşları həftədə maksimum neçə gün məsafədən işləyə bilərlər?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_policy.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_tr_policy.pdf",
+        "multilingual_az_faq.pdf",
+        "multilingual_tr_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər.",
+      "context": "<context>\n<chunk source=\"multilingual_az_policy.pdf\" page=\"1\">\n1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər.\n</chunk>\n<chunk source=\"multilingual_az_policy.pdf\" page=\"1\">\n2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır.\n</chunk>\n<chunk source=\"multilingual_az_faq.pdf\" page=\"1\">\n2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir.\n</chunk>\n<chunk source=\"multilingual_tr_policy.pdf\" page=\"1\">\n2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\nÇalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer directly matches the first rule in the context stating that employees can work remotely a maximum of 3 days a week.",
+      "latency_ms": 2348.22,
+      "error": null
+    },
+    {
+      "id": "AZ02",
+      "question": "Aylıq internet xərci kompensasiyası nə qədərdir?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_faq.pdf",
+        "multilingual_az_faq.pdf",
+        "employee_handbook.pdf",
+        "user_guide.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir.",
+      "context": "<context>\n<chunk source=\"multilingual_az_faq.pdf\" page=\"1\">\n1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir.\n</chunk>\n<chunk source=\"multilingual_az_faq.pdf\" page=\"1\">\n2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer states that the monthly internet expense compensation for employees is 75 AZN, which is directly supported by the first chunk of the context.",
+      "latency_ms": 1631.55,
+      "error": null
+    },
+    {
+      "id": "AZ03",
+      "question": "İnternet xərci qəbzi hər ayın neçəsinə qədər təqdim edilməlidir?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_faq.pdf",
+        "multilingual_az_faq.pdf",
+        "multilingual_az_policy.pdf",
+        "user_guide.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir.",
+      "context": "<context>\n<chunk source=\"multilingual_az_faq.pdf\" page=\"1\">\n2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir.\n</chunk>\n<chunk source=\"multilingual_az_faq.pdf\" page=\"1\">\n1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer states that the internet expense receipt must be submitted by the 5th of each month, which is directly supported by the context.",
+      "latency_ms": 2132.43,
+      "error": null
+    },
+    {
+      "id": "AZ04",
+      "question": "İnternet xərci təsdiqləndikdən sonra ödəniş neçə iş günü ərzində edilir?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_faq.pdf",
+        "multilingual_az_faq.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_tr_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "İnternet xərci təsdiqləndikdən sonra ödəniş 7 iş günü ərzində həyata keçirilir.",
+      "context": "<context>\n<chunk source=\"multilingual_az_faq.pdf\" page=\"1\">\n2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir.\n</chunk>\n<chunk source=\"multilingual_az_policy.pdf\" page=\"1\">\n1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer correctly states that the internet expense payment is made within 7 business days after approval, which is directly supported by the context.",
+      "latency_ms": 1621.72,
+      "error": null
+    },
+    {
+      "id": "AZ05",
+      "question": "Şirkətin ümumi həftəlik görüşü hansı gün və saatda başlayır?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_policy.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_tr_policy.pdf",
+        "multilingual_tr_policy.pdf",
+        "employee_handbook.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Şirkətin ümumi həftəlik görüşü hər həftənin çərşənbə günü saat 10:00-da başlayır.",
+      "context": "<context>\n<chunk source=\"multilingual_az_policy.pdf\" page=\"1\">\n2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır.\n</chunk>\n<chunk source=\"multilingual_az_policy.pdf\" page=\"1\">\n1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər.\n</chunk>\n<chunk source=\"multilingual_tr_policy.pdf\" page=\"1\">\n2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\nÇalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir.\n</chunk>\n<chunk source=\"employee_handbook.pdf\" page=\"1\">\n2. Working Hours and Attendance\nThe standard office schedule is Monday through Friday, 9:00 a.m. to 6:00 p.m., including a one-hour unpaid lunch\nbreak. Some teams may operate different schedules because of customer coverage or operational requirements.\nEmployees should arrive ready to work at the agreed start time and record attendance using the company’s approved\nsystem. Flexible schedules must be agreed with the direct manager in advance.\nIf an employee expects to be late or cannot attend\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer states that the general team meeting starts every Wednesday at 10:00, which is directly supported by the context: '2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin çərşənbə günü saat 10:00-da başlayır.'",
+      "latency_ms": 1954.85,
+      "error": null
+    },
+    {
+      "id": "AZ06",
+      "question": "Şirkət hesablarının parolu minimum neçə simvoldan ibarət olmalıdır?",
+      "language": "AZ",
+      "expected_source": "multilingual_en_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_policy.pdf",
+        "multilingual_en_policy.pdf",
+        "security_policy.pdf",
+        "multilingual_en_policy.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        }
+      ],
+      "returned_sources": [],
+      "answer": "Bilmirəm.",
+      "context": "<context>\n\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "skipped_abstention",
+      "abstained": true,
+      "answerability_correct": false,
+      "judge_faithful": null,
+      "judge_reason": null,
+      "latency_ms": 43.51,
+      "error": null
+    },
+    {
+      "id": "AZ07",
+      "question": "Əməkdaşın təcili əlaqə məlumatları dəyişdikdə neçə saat ərzində yenilənməlidir?",
+      "language": "AZ",
+      "expected_source": "multilingual_en_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_policy.pdf",
+        "multilingual_az_faq.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_en_faq.pdf",
+        "multilingual_tr_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [],
+      "answer": null,
+      "context": "<context>\n<chunk source=\"multilingual_az_policy.pdf\" page=\"1\">\n2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır.\n</chunk>\n<chunk source=\"multilingual_az_faq.pdf\" page=\"1\">\n2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir.\n</chunk>\n<chunk source=\"multilingual_az_policy.pdf\" page=\"1\">\n1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər.\n</chunk>\n<chunk source=\"multilingual_en_faq.pdf\" page=\"1\">\n1. Employees must update their emergency contact information within 48 hours\nafter any change.\n</chunk>\n<chunk source=\"multilingual_tr_policy.pdf\" page=\"1\">\n2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\nÇalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "error",
+      "judge_status": "not_run",
+      "abstained": null,
+      "answerability_correct": null,
+      "judge_faithful": null,
+      "judge_reason": null,
+      "latency_ms": 10204.12,
+      "error": "ReadTimeout: The read operation timed out"
+    },
+    {
+      "id": "AZ08",
+      "question": "Şirkət tərəfindən verilən avadanlıq neçə ildən bir dəyişdirilə bilər?",
+      "language": "AZ",
+      "expected_source": "multilingual_en_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_policy.pdf",
+        "multilingual_en_faq.pdf",
+        "security_policy.pdf",
+        "multilingual_az_faq.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Şirkət tərəfindən verilən avadanlıq hər 36 ayda bir dəyişdirilə bilər.",
+      "context": "<context>\n<chunk source=\"multilingual_en_faq.pdf\" page=\"1\">\n2. Company-provided equipment is eligible for replacement every 36 months.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer accurately translates the English context claim that company-provided equipment is eligible for replacement every 36 months into Azerbaijani, and every factual claim is directly supported by the context.",
+      "latency_ms": 1837.19,
+      "error": null
+    },
+    {
+      "id": "AZ09",
+      "question": "Şirkət əməkdaşlarına illik bonus olaraq nə qədər pul ödənilir?",
+      "language": "AZ",
+      "expected_source": null,
+      "expected_page": null,
+      "retrieved_sources": [
+        "multilingual_az_policy.pdf",
+        "employee_handbook.pdf",
+        "employee_handbook.pdf",
+        "multilingual_az_faq.pdf",
+        "multilingual_az_faq.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [],
+      "answer": "Bilmirəm.",
+      "context": "<context>\n<chunk source=\"multilingual_az_policy.pdf\" page=\"1\">\n1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər.\n</chunk>\n<chunk source=\"multilingual_az_faq.pdf\" page=\"1\">\n1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "skipped_abstention",
+      "abstained": true,
+      "answerability_correct": true,
+      "judge_faithful": null,
+      "judge_reason": null,
+      "latency_ms": 632.71,
+      "error": null
+    },
+    {
+      "id": "AZ10",
+      "question": "Şirkətin əməkdaşlara təqdim etdiyi noutbukların istehsalçısı hansı markadır?",
+      "language": "AZ",
+      "expected_source": null,
+      "expected_page": null,
+      "retrieved_sources": [
+        "employee_handbook.pdf",
+        "multilingual_az_faq.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "multilingual_az_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [],
+      "answer": "Bilmirəm.",
+      "context": "<context>\n\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "skipped_abstention",
+      "abstained": true,
+      "answerability_correct": true,
+      "judge_faithful": null,
+      "judge_reason": null,
+      "latency_ms": 51.86,
+      "error": null
+    },
+    {
+      "id": "TR01",
+      "question": "Çalışanlar yılda kaç iş günü ücretli yıllık izin kullanabilir?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_tr_policy.pdf",
+        "company_policy.pdf",
+        "multilingual_az_faq.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_az_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir.",
+      "context": "<context>\n<chunk source=\"multilingual_tr_policy.pdf\" page=\"1\">\n1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır.\n</chunk>\n<chunk source=\"company_policy.pdf\" page=\"1\">\n2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement.\n</chunk>\n<chunk source=\"multilingual_az_policy.pdf\" page=\"1\">\n1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The claim that employees can take 24 working days of paid annual leave per year is directly supported by the Turkish policy context ('Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir.').",
+      "latency_ms": 1455.5,
+      "error": null
+    },
+    {
+      "id": "TR02",
+      "question": "Yıllık izin başvurusu planlanan başlangıç tarihinden kaç gün önce yapılmalıdır?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_tr_policy.pdf",
+        "employee_handbook.pdf",
+        "multilingual_az_policy.pdf",
+        "faq.pdf",
+        "multilingual_tr_faq.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Yıllık izin başvurusu, planlanan başlangıç tarihinden en az 10 gün önce yapılmalıdır.",
+      "context": "<context>\n<chunk source=\"multilingual_tr_policy.pdf\" page=\"1\">\n1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır.\n</chunk>\n<chunk source=\"employee_handbook.pdf\" page=\"3\">\nWhen should I request annual leave?\nSubmit the request through the HR system at least 10 working days before the intended start date and wait for\napproval before making non-refundable bookings.\n</chunk>\n<chunk source=\"faq.pdf\" page=\"1\">\nHow do I request annual leave?\nSubmit a leave request to your direct manager at least ten working days before the planned start date.\nWait for written approval before making non-refundable travel arrangements.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer states that the annual leave application must be made at least 10 days before the planned start date, which is directly supported by the context ('Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan başlangıç tarihinden en az 10 gün önce yapılmalıdır.').",
+      "latency_ms": 57923.88,
+      "error": null
+    },
+    {
+      "id": "TR03",
+      "question": "İş seyahatlerinde otel konaklaması için gecelik azami ödeme limiti nedir?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_tr_faq.pdf",
+        "employee_handbook.pdf",
+        "multilingual_az_faq.pdf",
+        "company_policy.pdf",
+        "multilingual_tr_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "The maximum nightly payment limit for hotel accommodations during business trips is 1800 TRY.",
+      "context": "<context>\n<chunk source=\"multilingual_tr_faq.pdf\" page=\"1\">\n1. İş seyahatlerinde otel konaklaması için gecelik azami ödeme limiti 1800 TRY&#x27;dir.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer accurately reflects the information in the context that the maximum nightly payment limit for hotel accommodations on business trips is 1800 TRY.",
+      "latency_ms": 5639.64,
+      "error": null
+    },
+    {
+      "id": "TR04",
+      "question": "Her çalışanın yıllık eğitim ve gelişim bütçesi ne kadardır?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_tr_faq.pdf",
+        "employee_handbook.pdf",
+        "multilingual_tr_policy.pdf",
+        "employee_handbook.pdf",
+        "company_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Her çalışanın yıllık eğitim ve gelişim bütçesi 12000 TRY olarak belirlenmiştir.",
+      "context": "<context>\n<chunk source=\"multilingual_tr_faq.pdf\" page=\"1\">\n2. Her çalışanın yıllık eğitim ve gelişim bütçesi 12000 TRY olarak belirlenmiştir.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer is an exact match to the factual claim provided in the context.",
+      "latency_ms": 1629.27,
+      "error": null
+    },
+    {
+      "id": "TR05",
+      "question": "Esnek çalışma düzeninde ortak çalışma saatleri hangi saatler arasındadır?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_tr_policy.pdf",
+        "company_policy.pdf",
+        "multilingual_az_policy.pdf",
+        "employee_handbook.pdf",
+        "multilingual_az_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.",
+      "context": "<context>\n<chunk source=\"multilingual_tr_policy.pdf\" page=\"1\">\n2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\nÇalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir.\n</chunk>\n<chunk source=\"company_policy.pdf\" page=\"1\">\n1. Working Hours\nThe standard working day is eight hours, from 9:00 AM to 5:00 PM, Monday through Friday. Employees\nshould notify their manager if they expect to arrive late.\nA lunch break of one hour is provided. Teams may agree on a different schedule when business needs\nrequire it.\n</chunk>\n<chunk source=\"multilingual_az_policy.pdf\" page=\"1\">\n1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər.\n</chunk>\n<chunk source=\"employee_handbook.pdf\" page=\"1\">\n2. Working Hours and Attendance\nThe standard office schedule is Monday through Friday, 9:00 a.m. to 6:00 p.m., including a one-hour unpaid lunch\nbreak. Some teams may operate different schedules because of customer coverage or operational requirements.\nEmployees should arrive ready to work at the agreed start time and record attendance using the company’s approved\nsystem. Flexible schedules must be agreed with the direct manager in advance.\nIf an employee expects to be late or cannot attend\n</chunk>\n<chunk source=\"multilingual_az_policy.pdf\" page=\"1\">\n2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer states that core working hours in the flexible working arrangement are between 10:00 and 15:00, which is directly supported by the context (\"2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\").",
+      "latency_ms": 1776.51,
+      "error": null
+    },
+    {
+      "id": "TR06",
+      "question": "Çalışanlar mesailerine saat kaç ile kaç arasında başlayabilir?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_tr_policy.pdf",
+        "multilingual_tr_policy.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_az_policy.pdf",
+        "company_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Çalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir.",
+      "context": "<context>\n<chunk source=\"multilingual_tr_policy.pdf\" page=\"1\">\n2. Esnek çalışma düzeninde ortak çalışma saatleri 10:00 ile 15:00 arasındadır.\nÇalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir.\n</chunk>\n<chunk source=\"multilingual_tr_policy.pdf\" page=\"1\">\n1. Çalışanlar yılda 24 iş günü ücretli yıllık izin kullanabilir. İzin başvurusu, planlanan\nbaşlangıç tarihinden en az 10 gün önce yapılmalıdır.\n</chunk>\n<chunk source=\"multilingual_az_policy.pdf\" page=\"1\">\n1. Şirkət əməkdaşları həftədə maksimum 3 gün məsafədən işləyə bilərlər.\n</chunk>\n<chunk source=\"multilingual_az_policy.pdf\" page=\"1\">\n2. Komanda üzvlərinin ofisdə iştirakı ilə keçirilən ümumi görüş hər həftənin\nçərşənbə günü saat 10:00-da başlayır.\n</chunk>\n<chunk source=\"company_policy.pdf\" page=\"1\">\n1. Working Hours\nThe standard working day is eight hours, from 9:00 AM to 5:00 PM, Monday through Friday. Employees\nshould notify their manager if they expect to arrive late.\nA lunch break of one hour is provided. Teams may agree on a different schedule when business needs\nrequire it.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer states that employees can start their shifts between 08:00 and 10:00, which is directly supported by the context ('Çalışanlar mesailerine 08:00 ile 10:00 arasında başlayabilir.').",
+      "latency_ms": 4509.77,
+      "error": null
+    },
+    {
+      "id": "TR07",
+      "question": "Acil durum iletişim bilgileri değiştiğinde kaç saat içinde güncellenmelidir?",
+      "language": "TR",
+      "expected_source": "multilingual_en_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_en_faq.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_en_policy.pdf",
+        "multilingual_az_faq.pdf",
+        "employee_handbook.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Acil durum iletişim bilgileri değiştiği andan itibaren 48 saat içinde güncellenmelidir.",
+      "context": "<context>\n<chunk source=\"multilingual_en_faq.pdf\" page=\"1\">\n1. Employees must update their emergency contact information within 48 hours\nafter any change.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer accurately translates and reflects the factual claim in the context that employees must update their emergency contact information within 48 hours of a change.",
+      "latency_ms": 8578.53,
+      "error": null
+    },
+    {
+      "id": "TR08",
+      "question": "Şirket tarafından sağlanan ekipman kaç ayda bir yenilenebilir?",
+      "language": "TR",
+      "expected_source": "multilingual_en_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_en_faq.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_tr_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Şirket tarafından sağlanan ekipman her 36 ayda bir yenilenebilir.",
+      "context": "<context>\n<chunk source=\"multilingual_en_faq.pdf\" page=\"1\">\n2. Company-provided equipment is eligible for replacement every 36 months.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer is a direct translation of the context provided, which states that company-provided equipment is eligible for replacement every 36 months.",
+      "latency_ms": 1218.57,
+      "error": null
+    },
+    {
+      "id": "TR09",
+      "question": "Aylık internet gideri desteği ne kadardır?",
+      "language": "TR",
+      "expected_source": "multilingual_az_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_faq.pdf",
+        "multilingual_az_faq.pdf",
+        "user_guide.pdf",
+        "security_policy.pdf",
+        "faq.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Aylık internet gideri desteği 75 AZN'dir.",
+      "context": "<context>\n<chunk source=\"multilingual_az_faq.pdf\" page=\"1\">\n1. Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir.\n</chunk>\n<chunk source=\"multilingual_az_faq.pdf\" page=\"1\">\n2. İnternet xərci qəbzi hər ayın 5-dək təqdim edilməlidir. Təsdiqdən sonra ödəniş 7\niş günü ərzində həyata keçirilir.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer states that the monthly internet expense support is 75 AZN, which directly corresponds to the context stating 'Əməkdaşlar üçün aylıq internet xərci kompensasiyası 75 AZN təşkil edir.'",
+      "latency_ms": 1532.36,
+      "error": null
+    },
+    {
+      "id": "TR10",
+      "question": "Şirket çalışanlarına günlük yemek yardımı olarak ne kadar ödeme yapıyor?",
+      "language": "TR",
+      "expected_source": null,
+      "expected_page": null,
+      "retrieved_sources": [
+        "company_policy.pdf",
+        "multilingual_tr_faq.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_tr_faq.pdf",
+        "multilingual_az_faq.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [],
+      "answer": "Bilmiyorum.",
+      "context": "<context>\n<chunk source=\"company_policy.pdf\" page=\"1\">\n2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "skipped_abstention",
+      "abstained": true,
+      "answerability_correct": true,
+      "judge_faithful": null,
+      "judge_reason": null,
+      "latency_ms": 31186.43,
+      "error": null
+    },
+    {
+      "id": "EN01",
+      "question": "What is the minimum password length for employee accounts?",
+      "language": "EN",
+      "expected_source": "multilingual_en_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_en_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "multilingual_en_policy.pdf",
+        "faq.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "The minimum password length for employee accounts is 14 characters.",
+      "context": "<context>\n<chunk source=\"multilingual_en_policy.pdf\" page=\"1\">\n1. All employee account passwords must contain at least 14 characters.\n</chunk>\n<chunk source=\"security_policy.pdf\" page=\"1\">\n3. Identity and Access Management\nEvery user must access company systems through an individually assigned account. Shared accounts are prohibited\nunless an exception is formally approved by the IT Security Manager.\n Use a unique password for each company account and never share passwords with colleagues or managers.\n Enable multi-factor authentication wherever the service supports it.\n Lock the workstation whenever leaving it unattended, even for a short period.\n Request access through the\n</chunk>\n<chunk source=\"security_policy.pdf\" page=\"2\">\n4. Passwords and Authentication\nPasswords must be difficult to guess and must not contain easily available personal details. Passwords and\nauthentication codes must not be sent through chat, email, or telephone.\nMulti-factor authentication requests must be denied if the user did not initiate the login. Repeated unexpected\nprompts must be reported to IT Security because they may indicate an account attack.\nPassword managers approved by the company may be used to generate and store credentials.\n</chunk>\n<chunk source=\"multilingual_en_policy.pdf\" page=\"1\">\n2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The context explicitly states that all employee account passwords must contain at least 14 characters, which directly supports the answer.",
+      "latency_ms": 3013.51,
+      "error": null
+    },
+    {
+      "id": "EN02",
+      "question": "Is multi-factor authentication mandatory for employee accounts?",
+      "language": "EN",
+      "expected_source": "multilingual_en_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_en_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "multilingual_en_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Yes, multi-factor authentication is mandatory for every employee account.",
+      "context": "<context>\n<chunk source=\"multilingual_en_policy.pdf\" page=\"1\">\n2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes.\n</chunk>\n<chunk source=\"security_policy.pdf\" page=\"1\">\n3. Identity and Access Management\nEvery user must access company systems through an individually assigned account. Shared accounts are prohibited\nunless an exception is formally approved by the IT Security Manager.\n Use a unique password for each company account and never share passwords with colleagues or managers.\n Enable multi-factor authentication wherever the service supports it.\n Lock the workstation whenever leaving it unattended, even for a short period.\n Request access through the\n</chunk>\n<chunk source=\"security_policy.pdf\" page=\"2\">\n4. Passwords and Authentication\nPasswords must be difficult to guess and must not contain easily available personal details. Passwords and\nauthentication codes must not be sent through chat, email, or telephone.\nMulti-factor authentication requests must be denied if the user did not initiate the login. Repeated unexpected\nprompts must be reported to IT Security because they may indicate an account attack.\nPassword managers approved by the company may be used to generate and store credentials.\n</chunk>\n<chunk source=\"multilingual_en_policy.pdf\" page=\"1\">\n1. All employee account passwords must contain at least 14 characters.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The context states that multi-factor authentication is mandatory for every employee account.",
+      "latency_ms": 1425.33,
+      "error": null
+    },
+    {
+      "id": "EN03",
+      "question": "How quickly must suspected account compromise be reported?",
+      "language": "EN",
+      "expected_source": "multilingual_en_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_en_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "multilingual_az_faq.pdf",
+        "employee_handbook.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        }
+      ],
+      "answer": "According to the policies, suspected account compromise must be reported within 30 minutes, or immediately depending on the specific policy guidelines.",
+      "context": "<context>\n<chunk source=\"multilingual_en_policy.pdf\" page=\"1\">\n2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes.\n</chunk>\n<chunk source=\"security_policy.pdf\" page=\"2\">\n8. Security Incident Reporting\nA security incident includes suspected account compromise, lost devices, malware alerts, accidental disclosure,\nunauthorized access, and misdirected confidential email.\nEmployees must report suspected incidents immediately and should not attempt to investigate or conceal them. The\nreport should include the time discovered, affected system or data, observed symptoms, and actions already taken.\nThe IT Security team coordinates containment, investigation, recovery,\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": false,
+      "judge_reason": "The context states that suspected account compromise must be reported within 30 minutes in one place and immediately in another, but the answer introduces the claim that it depends on specific policy guidelines which conflates and reinterprets the conflicting context rather than stating the facts directly.",
+      "latency_ms": 1764.89,
+      "error": null
+    },
+    {
+      "id": "EN04",
+      "question": "How often must system owners review privileged access?",
+      "language": "EN",
+      "expected_source": "security_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "System owners must review privileged access at least quarterly.",
+      "context": "<context>\n<chunk source=\"security_policy.pdf\" page=\"1\">\nfor a short period.\n Request access through the approved ticketing process; managers must confirm the business need.\n Access must be removed promptly when a worker changes role or leaves the company.\nSystem owners must review privileged access at least quarterly. Standard user access must be reviewed at least\nevery six months.\n</chunk>\n<chunk source=\"security_policy.pdf\" page=\"3\">\n9. Third-Party Security\nVendors and service providers must receive only the minimum access needed to deliver an approved service.\nConfidential information may be shared only under an appropriate agreement and after the required risk review.\nBusiness owners must notify IT Security before connecting a new external service to company systems or\ntransferring company data to a vendor.\n</chunk>\n<chunk source=\"security_policy.pdf\" page=\"1\">\n3. Identity and Access Management\nEvery user must access company systems through an individually assigned account. Shared accounts are prohibited\nunless an exception is formally approved by the IT Security Manager.\n Use a unique password for each company account and never share passwords with colleagues or managers.\n Enable multi-factor authentication wherever the service supports it.\n Lock the workstation whenever leaving it unattended, even for a short period.\n Request access through the\n</chunk>\n<chunk source=\"security_policy.pdf\" page=\"2\">\nremote access is necessary, employees must use the\ncompany-approved VPN and avoid accessing sensitive systems from shared computers.\nPersonally owned devices may access company resources only when permitted by the Bring Your Own Device\nstandard and enrolled in the required security controls.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer directly matches the text in the context stating that system owners must review privileged access at least quarterly.",
+      "latency_ms": 2294.63,
+      "error": null
+    },
+    {
+      "id": "EN05",
+      "question": "What should employees do when they receive an unexpected MFA prompt they did not initiate?",
+      "language": "EN",
+      "expected_source": "security_policy.pdf",
+      "expected_page": 2,
+      "retrieved_sources": [
+        "employee_handbook.pdf",
+        "employee_handbook.pdf",
+        "security_policy.pdf",
+        "faq.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        }
+      ],
+      "returned_sources": [],
+      "answer": "I don't know.",
+      "context": "<context>\n<chunk source=\"employee_handbook.pdf\" page=\"1\">\nan employee expects to be late or cannot attend work, they must notify their manager as early as reasonably\npossible and follow the team’s absence-reporting procedure. Repeated unexplained absence may be handled under\nthe company’s attendance process.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "skipped_abstention",
+      "abstained": true,
+      "answerability_correct": false,
+      "judge_faithful": null,
+      "judge_reason": null,
+      "latency_ms": 765.87,
+      "error": null
+    },
+    {
+      "id": "EN06",
+      "question": "How should employees report suspicious phishing messages?",
+      "language": "EN",
+      "expected_source": "security_policy.pdf",
+      "expected_page": 2,
+      "retrieved_sources": [
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "company_policy.pdf",
+        "employee_handbook.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        }
+      ],
+      "answer": "Suspicious messages must be reported using the email client's phishing-report function or forwarded to security@sample-company.example.",
+      "context": "<context>\n<chunk source=\"security_policy.pdf\" page=\"2\">\n6. Email, Web, and Phishing\nEmployees must inspect unexpected attachments, links, payment requests, and messages that create urgency. The\ndisplay name of a sender is not sufficient proof of identity.\nSuspicious messages must be reported using the email client’s phishing-report function or forwarded to\nsecurity@sample-company.example. Employees must not reply to suspected phishing messages or download\nunexpected files.\nCompany email must not be used to register for unrelated personal services. used to register for unrelated personal services. Automatic forwarding of company email\nto personal accounts is prohibited.\n</chunk>\n<chunk source=\"security_policy.pdf\" page=\"2\">\n8. Security Incident Reporting\nA security incident includes suspected account compromise, lost devices, malware alerts, accidental disclosure,\nunauthorized access, and misdirected confidential email.\nEmployees must report suspected incidents immediately and should not attempt to investigate or conceal them. The\nreport should include the time discovered, affected system or data, observed symptoms, and actions already taken.\nThe IT Security team coordinates containment, investigation, recovery,\n</chunk>\n<chunk source=\"company_policy.pdf\" page=\"1\">\n4. Information Security\nCompany documents must be stored only in approved company systems. Employees must not share\npasswords or customer information with unauthorized people.\nLost devices or suspected security incidents must be reported to the IT team immediately.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer directly reflects the policy stated in the context regarding how to report suspicious messages.",
+      "latency_ms": 2429.15,
+      "error": null
+    },
+    {
+      "id": "EN07",
+      "question": "Within how many business days should employees report suspected payslip errors?",
+      "language": "EN",
+      "expected_source": "employee_handbook.pdf",
+      "expected_page": 2,
+      "retrieved_sources": [
+        "employee_handbook.pdf",
+        "multilingual_en_policy.pdf",
+        "company_policy.pdf",
+        "faq.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        }
+      ],
+      "answer": "Employees should report suspected payslip errors within five business days of receipt.",
+      "context": "<context>\n<chunk source=\"employee_handbook.pdf\" page=\"2\">\n6. Compensation and Payroll\nSalary, payment currency, pay date, and any variable compensation are specified in the employment contract or a\nseparate written agreement. The standard payroll date is the last business day of each month.\nEmployees should review their payslips and report suspected errors to Payroll within five business days of receipt.\nApproved business expenses are reimbursed under the expense policy and require valid supporting receipts.\nBonus payments, commissions, and salary\n</chunk>\n<chunk source=\"multilingual_en_policy.pdf\" page=\"1\">\n2. Multi-factor authentication is mandatory for every employee account. Suspected\naccount compromise must be reported within 30 minutes.\n</chunk>\n<chunk source=\"company_policy.pdf\" page=\"1\">\n2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement.\n</chunk>\n<chunk source=\"faq.pdf\" page=\"1\">\nWho should I contact about payroll errors?\nSend a message to the People Operations team with the pay period and a short description of the issue.\nDo not send your password or full payment-card details.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer directly reflects the statement in the employee handbook that employees should review payslips and report suspected errors to Payroll within five business days of receipt.",
+      "latency_ms": 1265.33,
+      "error": null
+    },
+    {
+      "id": "EN08",
+      "question": "Where can employees search for internal documents in the company portal?",
+      "language": "EN",
+      "expected_source": "user_guide.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "user_guide.pdf",
+        "user_guide.pdf",
+        "security_policy.pdf",
+        "employee_handbook.pdf",
+        "employee_handbook.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "user_guide.pdf",
+          "page": 1
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        }
+      ],
+      "returned_sources": [
+        {
+          "source": "user_guide.pdf",
+          "page": 1
+        }
+      ],
+      "answer": "Employees can search for internal documents by selecting the Documents tab from the main navigation and using the search field to find a document by title or keyword.",
+      "context": "<context>\n<chunk source=\"user_guide.pdf\" page=\"1\">\n2. Finding Documents\nSelect the Documents tab from the main navigation. Use the search field to find a document by title or\nkeyword.\nUse the department filter to narrow results. Select a document title to open its details and view its current\nversion.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "success",
+      "abstained": false,
+      "answerability_correct": true,
+      "judge_faithful": true,
+      "judge_reason": "The answer accurately reflects the instructions in the context regarding finding documents using the Documents tab, main navigation, and search field for title or keyword, without adding unsupported information.",
+      "latency_ms": 1818.43,
+      "error": null
+    },
+    {
+      "id": "EN09",
+      "question": "How many weeks of paid parental leave does the company provide?",
+      "language": "EN",
+      "expected_source": null,
+      "expected_page": null,
+      "retrieved_sources": [
+        "employee_handbook.pdf",
+        "company_policy.pdf",
+        "employee_handbook.pdf",
+        "employee_handbook.pdf",
+        "employee_handbook.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3
+        }
+      ],
+      "returned_sources": [],
+      "answer": "I don't know.",
+      "context": "<context>\n<chunk source=\"employee_handbook.pdf\" page=\"1\">\n4. Annual Leave and Public Holidays\nThe standard annual paid-leave allowance is 20 working days per calendar year for a full-time employee, unless the\nemployment contract or applicable law provides a more favorable entitlement.\nAnnual leave should be requested through the HR system at least 10 working days before the intended start date.\nManager approval is required before non-refundable travel is booked. Approval depends on team coverage and\npreviously approved leave.\nUnused leave is handled\n</chunk>\n<chunk source=\"company_policy.pdf\" page=\"1\">\n2. Annual Leave\nFull-time employees receive twenty working days of paid annual leave per calendar year. Leave requests\nshould be submitted to the manager at least ten working days in advance.\nManagers review requests based on team coverage and business priorities. Unused leave is handled\naccording to applicable local law and the employee agreement.\n</chunk>\n<chunk source=\"employee_handbook.pdf\" page=\"3\">\nWhen should I request annual leave?\nSubmit the request through the HR system at least 10 working days before the intended start date and wait for\napproval before making non-refundable bookings.\n</chunk>\n<chunk source=\"employee_handbook.pdf\" page=\"3\">\nHow much annual leave do I receive?\nThe handbook’s standard guideline is 20 working days per calendar year for a full-time employee. Your contract and\napplicable law may provide a different or more favorable entitlement.\n</chunk>\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "skipped_abstention",
+      "abstained": true,
+      "answerability_correct": true,
+      "judge_faithful": null,
+      "judge_reason": null,
+      "latency_ms": 688.74,
+      "error": null
+    },
+    {
+      "id": "EN10",
+      "question": "Does the company reimburse employees for personal parking expenses?",
+      "language": "EN",
+      "expected_source": null,
+      "expected_page": null,
+      "retrieved_sources": [
+        "multilingual_az_faq.pdf",
+        "security_policy.pdf",
+        "employee_handbook.pdf",
+        "employee_handbook.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        }
+      ],
+      "returned_sources": [],
+      "answer": "I don't know.",
+      "context": "<context>\n\n</context>",
+      "retrieval_status": "success",
+      "generation_status": "success",
+      "judge_status": "skipped_abstention",
+      "abstained": true,
+      "answerability_correct": true,
+      "judge_faithful": null,
+      "judge_reason": null,
+      "latency_ms": 48.62,
+      "error": null
+    }
+  ]
+}

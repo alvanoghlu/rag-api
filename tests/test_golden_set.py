@@ -77,7 +77,38 @@ def test_unanswerable_item_requires_null_page_and_answer():
             expected_source=None,
             expected_page=1,
             reference_answer=None,
+            expected_evidence=None,
         )
+
+
+def test_answerable_item_requires_evidence():
+    with pytest.raises(ValueError):
+        GoldenItem(
+            id="INVALID",
+            question="What is the answer to this question?",
+            language="EN",
+            expected_source="policy.pdf",
+            expected_page=1,
+            reference_answer="The answer is 14.",
+            expected_evidence=None,
+        )
+
+
+def test_answerable_item_accepts_multiple_evidence_phrases():
+    item = GoldenItem(
+        id="VALID",
+        question="What should an employee do?",
+        language="EN",
+        expected_source="policy.pdf",
+        expected_page=1,
+        reference_answer="Deny the request and report it.",
+        expected_evidence=[
+            "requests must be denied",
+            "reported to IT Security",
+        ],
+    )
+
+    assert len(item.expected_evidence) == 2
 
 
 def test_recall_at_k_rejects_invalid_k():

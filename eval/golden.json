@@ -5,7 +5,10 @@
     "language": "AZ",
     "expected_source": "multilingual_az_policy.pdf",
     "expected_page": 1,
-    "reference_answer": "Həftədə maksimum 3 gün."
+    "reference_answer": "Həftədə maksimum 3 gün.",
+    "expected_evidence": [
+      "həftədə maksimum 3 gün məsafədən işləyə bilərlər"
+    ]
   },
   {
     "id": "AZ02",
@@ -13,7 +16,10 @@
     "language": "AZ",
     "expected_source": "multilingual_az_faq.pdf",
     "expected_page": 1,
-    "reference_answer": "Aylıq internet xərci kompensasiyası 75 AZN təşkil edir."
+    "reference_answer": "Aylıq internet xərci kompensasiyası 75 AZN təşkil edir.",
+    "expected_evidence": [
+      "aylıq internet xərci kompensasiyası 75 AZN"
+    ]
   },
   {
     "id": "AZ03",
@@ -21,7 +27,10 @@
     "language": "AZ",
     "expected_source": "multilingual_az_faq.pdf",
     "expected_page": 1,
-    "reference_answer": "Hər ayın 5-dək təqdim edilməlidir."
+    "reference_answer": "Hər ayın 5-dək təqdim edilməlidir.",
+    "expected_evidence": [
+      "qəbzi hər ayın 5-dək təqdim edilməlidir"
+    ]
   },
   {
     "id": "AZ04",
@@ -29,7 +38,10 @@
     "language": "AZ",
     "expected_source": "multilingual_az_faq.pdf",
     "expected_page": 1,
-    "reference_answer": "Təsdiqdən sonra 7 iş günü ərzində."
+    "reference_answer": "Təsdiqdən sonra 7 iş günü ərzində.",
+    "expected_evidence": [
+      "ödəniş 7 iş günü ərzində həyata keçirilir"
+    ]
   },
   {
     "id": "AZ05",
@@ -37,7 +49,10 @@
     "language": "AZ",
     "expected_source": "multilingual_az_policy.pdf",
     "expected_page": 1,
-    "reference_answer": "Hər həftənin çərşənbə günü saat 10:00-da."
+    "reference_answer": "Hər həftənin çərşənbə günü saat 10:00-da.",
+    "expected_evidence": [
+      "çərşənbə günü saat 10:00-da başlayır"
+    ]
   },
   {
     "id": "AZ06",
@@ -45,7 +60,10 @@
     "language": "AZ",
     "expected_source": "multilingual_en_policy.pdf",
     "expected_page": 1,
-    "reference_answer": "Minimum 14 simvol."
+    "reference_answer": "Minimum 14 simvol.",
+    "expected_evidence": [
+      "at least 14 characters"
+    ]
   },
   {
     "id": "AZ07",
@@ -53,7 +71,10 @@
     "language": "AZ",
     "expected_source": "multilingual_en_faq.pdf",
     "expected_page": 1,
-    "reference_answer": "Dəyişiklikdən sonra 48 saat ərzində."
+    "reference_answer": "Dəyişiklikdən sonra 48 saat ərzində.",
+    "expected_evidence": [
+      "within 48 hours after any change"
+    ]
   },
   {
     "id": "AZ08",
@@ -61,7 +82,10 @@
     "language": "AZ",
     "expected_source": "multilingual_en_faq.pdf",
     "expected_page": 1,
-    "reference_answer": "Hər 36 aydan bir."
+    "reference_answer": "Hər 36 aydan bir.",
+    "expected_evidence": [
+      "replacement every 36 months"
+    ]
   },
   {
     "id": "AZ09",
@@ -69,7 +93,8 @@
     "language": "AZ",
     "expected_source": null,
     "expected_page": null,
-    "reference_answer": null
+    "reference_answer": null,
+    "expected_evidence": null
   },
   {
     "id": "AZ10",
@@ -77,7 +102,8 @@
     "language": "AZ",
     "expected_source": null,
     "expected_page": null,
-    "reference_answer": null
+    "reference_answer": null,
+    "expected_evidence": null
   },
   {
     "id": "TR01",
@@ -85,7 +111,10 @@
     "language": "TR",
     "expected_source": "multilingual_tr_policy.pdf",
     "expected_page": 1,
-    "reference_answer": "Yılda 24 iş günü ücretli yıllık izin."
+    "reference_answer": "Yılda 24 iş günü ücretli yıllık izin.",
+    "expected_evidence": [
+      "24 iş günü ücretli yıllık izin"
+    ]
   },
   {
     "id": "TR02",
@@ -93,7 +122,10 @@
     "language": "TR",
     "expected_source": "multilingual_tr_policy.pdf",
     "expected_page": 1,
-    "reference_answer": "En az 10 gün önce."
+    "reference_answer": "En az 10 gün önce.",
+    "expected_evidence": [
+      "en az 10 gün önce yapılmalıdır"
+    ]
   },
   {
     "id": "TR03",
@@ -101,7 +133,10 @@
     "language": "TR",
     "expected_source": "multilingual_tr_faq.pdf",
     "expected_page": 1,
-    "reference_answer": "Gecelik azami 1800 TRY."
+    "reference_answer": "Gecelik azami 1800 TRY.",
+    "expected_evidence": [
+      "azami ödeme limiti 1800 TRY"
+    ]
   },
   {
     "id": "TR04",
@@ -109,7 +144,10 @@
     "language": "TR",
     "expected_source": "multilingual_tr_faq.pdf",
     "expected_page": 1,
-    "reference_answer": "Yıllık 12000 TRY."
+    "reference_answer": "Yıllık 12000 TRY.",
+    "expected_evidence": [
+      "bütçesi 12000 TRY"
+    ]
   },
   {
     "id": "TR05",
@@ -117,7 +155,10 @@
     "language": "TR",
     "expected_source": "multilingual_tr_policy.pdf",
     "expected_page": 1,
-    "reference_answer": "10:00 ile 15:00 arasındadır."
+    "reference_answer": "10:00 ile 15:00 arasındadır.",
+    "expected_evidence": [
+      "ortak çalışma saatleri 10:00 ile 15:00"
+    ]
   },
   {
     "id": "TR06",
@@ -125,7 +166,10 @@
     "language": "TR",
     "expected_source": "multilingual_tr_policy.pdf",
     "expected_page": 1,
-    "reference_answer": "08:00 ile 10:00 arasında başlayabilirler."
+    "reference_answer": "08:00 ile 10:00 arasında başlayabilirler.",
+    "expected_evidence": [
+      "08:00 ile 10:00 arasında başlayabilir"
+    ]
   },
   {
     "id": "TR07",
@@ -133,7 +177,10 @@
     "language": "TR",
     "expected_source": "multilingual_en_faq.pdf",
     "expected_page": 1,
-    "reference_answer": "Değişiklikten sonraki 48 saat içinde."
+    "reference_answer": "Değişiklikten sonraki 48 saat içinde.",
+    "expected_evidence": [
+      "within 48 hours after any change"
+    ]
   },
   {
     "id": "TR08",
@@ -141,7 +188,10 @@
     "language": "TR",
     "expected_source": "multilingual_en_faq.pdf",
     "expected_page": 1,
-    "reference_answer": "Her 36 ayda bir."
+    "reference_answer": "Her 36 ayda bir.",
+    "expected_evidence": [
+      "replacement every 36 months"
+    ]
   },
   {
     "id": "TR09",
@@ -149,7 +199,10 @@
     "language": "TR",
     "expected_source": "multilingual_az_faq.pdf",
     "expected_page": 1,
-    "reference_answer": "Aylık 75 AZN."
+    "reference_answer": "Aylık 75 AZN.",
+    "expected_evidence": [
+      "aylıq internet xərci kompensasiyası 75 AZN"
+    ]
   },
   {
     "id": "TR10",
@@ -157,7 +210,8 @@
     "language": "TR",
     "expected_source": null,
     "expected_page": null,
-    "reference_answer": null
+    "reference_answer": null,
+    "expected_evidence": null
   },
   {
     "id": "EN01",
@@ -165,7 +219,10 @@
     "language": "EN",
     "expected_source": "multilingual_en_policy.pdf",
     "expected_page": 1,
-    "reference_answer": "At least 14 characters."
+    "reference_answer": "At least 14 characters.",
+    "expected_evidence": [
+      "at least 14 characters"
+    ]
   },
   {
     "id": "EN02",
@@ -173,7 +230,10 @@
     "language": "EN",
     "expected_source": "multilingual_en_policy.pdf",
     "expected_page": 1,
-    "reference_answer": "Yes. Multi-factor authentication is mandatory for every employee account."
+    "reference_answer": "Yes. Multi-factor authentication is mandatory for every employee account.",
+    "expected_evidence": [
+      "Multi-factor authentication is mandatory"
+    ]
   },
   {
     "id": "EN03",
@@ -181,7 +241,10 @@
     "language": "EN",
     "expected_source": "multilingual_en_policy.pdf",
     "expected_page": 1,
-    "reference_answer": "Within 30 minutes."
+    "reference_answer": "Within 30 minutes.",
+    "expected_evidence": [
+      "within 30 minutes"
+    ]
   },
   {
     "id": "EN04",
@@ -189,7 +252,10 @@
     "language": "EN",
     "expected_source": "security_policy.pdf",
     "expected_page": 1,
-    "reference_answer": "At least quarterly."
+    "reference_answer": "At least quarterly.",
+    "expected_evidence": [
+      "review privileged access at least quarterly"
+    ]
   },
   {
     "id": "EN05",
@@ -197,7 +263,11 @@
     "language": "EN",
     "expected_source": "security_policy.pdf",
     "expected_page": 2,
-    "reference_answer": "They must deny the request. Repeated unexpected prompts must be reported to IT Security."
+    "reference_answer": "They must deny the request. Repeated unexpected prompts must be reported to IT Security.",
+    "expected_evidence": [
+      "Multi-factor authentication requests must be denied",
+      "Repeated unexpected prompts must be reported to IT Security"
+    ]
   },
   {
     "id": "EN06",
@@ -205,7 +275,10 @@
     "language": "EN",
     "expected_source": "security_policy.pdf",
     "expected_page": 2,
-    "reference_answer": "Use the email client's phishing-report function or forward the message to security@sample-company.example."
+    "reference_answer": "Use the email client's phishing-report function or forward the message to security@sample-company.example.",
+    "expected_evidence": [
+      "Suspicious messages must be reported using the email client’s phishing-report function"
+    ]
   },
   {
     "id": "EN07",
@@ -213,7 +286,10 @@
     "language": "EN",
     "expected_source": "employee_handbook.pdf",
     "expected_page": 2,
-    "reference_answer": "Within five business days of receiving the payslip."
+    "reference_answer": "Within five business days of receiving the payslip.",
+    "expected_evidence": [
+      "report suspected errors to Payroll within five business days"
+    ]
   },
   {
     "id": "EN08",
@@ -221,7 +297,11 @@
     "language": "EN",
     "expected_source": "user_guide.pdf",
     "expected_page": 1,
-    "reference_answer": "Open the Documents tab and use the search field to search by title or keyword."
+    "reference_answer": "Open the Documents tab and use the search field to search by title or keyword.",
+    "expected_evidence": [
+      "Select the Documents tab",
+      "Use the search field"
+    ]
   },
   {
     "id": "EN09",
@@ -229,7 +309,8 @@
     "language": "EN",
     "expected_source": null,
     "expected_page": null,
-    "reference_answer": null
+    "reference_answer": null,
+    "expected_evidence": null
   },
   {
     "id": "EN10",
@@ -237,6 +318,7 @@
     "language": "EN",
     "expected_source": null,
     "expected_page": null,
-    "reference_answer": null
+    "reference_answer": null,
+    "expected_evidence": null
   }
 ]

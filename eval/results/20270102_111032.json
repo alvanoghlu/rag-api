@@ -1,0 +1,1407 @@
+{
+  "run_id": "20270102_111032",
+  "created_at": "2027-01-02T11:10:32.939606+04:00",
+  "config": {
+    "top_k": 5,
+    "candidate_limit": 10,
+    "user_id": 1,
+    "chunking": {
+      "size": 500,
+      "overlap": 50,
+      "unit": "characters"
+    },
+    "prompt_version": "rag_v3.txt",
+    "model": "gemini-3.5-flash-lite",
+    "max_distance": 0.48,
+    "retrieval_only": true
+  },
+  "metrics": {
+    "answerable_questions": 25,
+    "recall_at_k": 1.0,
+    "mrr": 0.8833333333333333,
+    "retrieval_success_rate": 1.0,
+    "average_retrieval_latency_ms": 71.11933333333333
+  },
+  "results": [
+    {
+      "id": "AZ01",
+      "question": "Şirkət əməkdaşları həftədə maksimum neçə gün məsafədən işləyə bilərlər?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_policy.pdf",
+        "multilingual_tr_policy.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_az_faq.pdf",
+        "multilingual_tr_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 814.46,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "AZ02",
+      "question": "Aylıq internet xərci kompensasiyası nə qədərdir?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_faq.pdf",
+        "multilingual_az_faq.pdf",
+        "employee_handbook.pdf",
+        "user_guide.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 54.11,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "AZ03",
+      "question": "İnternet xərci qəbzi hər ayın neçəsinə qədər təqdim edilməlidir?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_faq.pdf",
+        "multilingual_az_faq.pdf",
+        "multilingual_az_policy.pdf",
+        "user_guide.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 52.47,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "AZ04",
+      "question": "İnternet xərci təsdiqləndikdən sonra ödəniş neçə iş günü ərzində edilir?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_faq.pdf",
+        "multilingual_az_faq.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_tr_policy.pdf",
+        "multilingual_az_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 41.97,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "AZ05",
+      "question": "Şirkətin ümumi həftəlik görüşü hansı gün və saatda başlayır?",
+      "language": "AZ",
+      "expected_source": "multilingual_az_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_policy.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_tr_policy.pdf",
+        "multilingual_tr_policy.pdf",
+        "employee_handbook.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 48.83,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "AZ06",
+      "question": "Şirkət hesablarının parolu minimum neçə simvoldan ibarət olmalıdır?",
+      "language": "AZ",
+      "expected_source": "multilingual_en_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_policy.pdf",
+        "security_policy.pdf",
+        "multilingual_en_policy.pdf",
+        "security_policy.pdf",
+        "multilingual_en_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 49.87,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "AZ07",
+      "question": "Əməkdaşın təcili əlaqə məlumatları dəyişdikdə neçə saat ərzində yenilənməlidir?",
+      "language": "AZ",
+      "expected_source": "multilingual_en_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_policy.pdf",
+        "multilingual_az_faq.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_en_faq.pdf",
+        "multilingual_tr_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 49.34,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "AZ08",
+      "question": "Şirkət tərəfindən verilən avadanlıq neçə ildən bir dəyişdirilə bilər?",
+      "language": "AZ",
+      "expected_source": "multilingual_en_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_policy.pdf",
+        "multilingual_en_faq.pdf",
+        "security_policy.pdf",
+        "multilingual_az_faq.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 45.38,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "AZ09",
+      "question": "Şirkət əməkdaşlarına illik bonus olaraq nə qədər pul ödənilir?",
+      "language": "AZ",
+      "expected_source": null,
+      "expected_page": null,
+      "retrieved_sources": [
+        "multilingual_az_policy.pdf",
+        "employee_handbook.pdf",
+        "employee_handbook.pdf",
+        "multilingual_az_faq.pdf",
+        "multilingual_az_faq.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 46.51,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "AZ10",
+      "question": "Şirkətin əməkdaşlara təqdim etdiyi noutbukların istehsalçısı hansı markadır?",
+      "language": "AZ",
+      "expected_source": null,
+      "expected_page": null,
+      "retrieved_sources": [
+        "employee_handbook.pdf",
+        "multilingual_az_faq.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "multilingual_az_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 44.79,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "TR01",
+      "question": "Çalışanlar yılda kaç iş günü ücretli yıllık izin kullanabilir?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_tr_policy.pdf",
+        "multilingual_tr_policy.pdf",
+        "company_policy.pdf",
+        "multilingual_az_faq.pdf",
+        "multilingual_az_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 44.36,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "TR02",
+      "question": "Yıllık izin başvurusu planlanan başlangıç tarihinden kaç gün önce yapılmalıdır?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_tr_policy.pdf",
+        "multilingual_az_policy.pdf",
+        "employee_handbook.pdf",
+        "faq.pdf",
+        "multilingual_tr_faq.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 42.47,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "TR03",
+      "question": "İş seyahatlerinde otel konaklaması için gecelik azami ödeme limiti nedir?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_tr_faq.pdf",
+        "multilingual_tr_policy.pdf",
+        "employee_handbook.pdf",
+        "multilingual_az_faq.pdf",
+        "company_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 45.63,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "TR04",
+      "question": "Her çalışanın yıllık eğitim ve gelişim bütçesi ne kadardır?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_tr_faq.pdf",
+        "multilingual_tr_policy.pdf",
+        "employee_handbook.pdf",
+        "employee_handbook.pdf",
+        "company_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 44.87,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "TR05",
+      "question": "Esnek çalışma düzeninde ortak çalışma saatleri hangi saatler arasındadır?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_tr_policy.pdf",
+        "company_policy.pdf",
+        "multilingual_az_policy.pdf",
+        "employee_handbook.pdf",
+        "multilingual_az_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 42.23,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "TR06",
+      "question": "Çalışanlar mesailerine saat kaç ile kaç arasında başlayabilir?",
+      "language": "TR",
+      "expected_source": "multilingual_tr_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_tr_policy.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_tr_policy.pdf",
+        "multilingual_az_policy.pdf",
+        "company_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 41.92,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "TR07",
+      "question": "Acil durum iletişim bilgileri değiştiğinde kaç saat içinde güncellenmelidir?",
+      "language": "TR",
+      "expected_source": "multilingual_en_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_policy.pdf",
+        "multilingual_en_faq.pdf",
+        "multilingual_en_policy.pdf",
+        "multilingual_az_faq.pdf",
+        "employee_handbook.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 45.3,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "TR08",
+      "question": "Şirket tarafından sağlanan ekipman kaç ayda bir yenilenebilir?",
+      "language": "TR",
+      "expected_source": "multilingual_en_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_en_faq.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_tr_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_en_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 47.65,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "TR09",
+      "question": "Aylık internet gideri desteği ne kadardır?",
+      "language": "TR",
+      "expected_source": "multilingual_az_faq.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_az_faq.pdf",
+        "multilingual_az_faq.pdf",
+        "user_guide.pdf",
+        "security_policy.pdf",
+        "faq.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 43.33,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "TR10",
+      "question": "Şirket çalışanlarına günlük yemek yardımı olarak ne kadar ödeme yapıyor?",
+      "language": "TR",
+      "expected_source": null,
+      "expected_page": null,
+      "retrieved_sources": [
+        "multilingual_tr_faq.pdf",
+        "company_policy.pdf",
+        "multilingual_tr_faq.pdf",
+        "multilingual_az_policy.pdf",
+        "multilingual_az_faq.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_tr_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 41.51,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "EN01",
+      "question": "What is the minimum password length for employee accounts?",
+      "language": "EN",
+      "expected_source": "multilingual_en_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_en_policy.pdf",
+        "security_policy.pdf",
+        "multilingual_en_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 41.9,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "EN02",
+      "question": "Is multi-factor authentication mandatory for employee accounts?",
+      "language": "EN",
+      "expected_source": "multilingual_en_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_en_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "multilingual_en_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 43.73,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "EN03",
+      "question": "How quickly must suspected account compromise be reported?",
+      "language": "EN",
+      "expected_source": "multilingual_en_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "multilingual_en_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "employee_handbook.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 43.65,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "EN04",
+      "question": "How often must system owners review privileged access?",
+      "language": "EN",
+      "expected_source": "security_policy.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 43.95,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "EN05",
+      "question": "What should employees do when they receive an unexpected MFA prompt they did not initiate?",
+      "language": "EN",
+      "expected_source": "security_policy.pdf",
+      "expected_page": 2,
+      "retrieved_sources": [
+        "employee_handbook.pdf",
+        "security_policy.pdf",
+        "employee_handbook.pdf",
+        "security_policy.pdf",
+        "faq.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 44.45,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "EN06",
+      "question": "How should employees report suspicious phishing messages?",
+      "language": "EN",
+      "expected_source": "security_policy.pdf",
+      "expected_page": 2,
+      "retrieved_sources": [
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "security_policy.pdf",
+        "faq.pdf",
+        "employee_handbook.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 3
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 42.6,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "EN07",
+      "question": "Within how many business days should employees report suspected payslip errors?",
+      "language": "EN",
+      "expected_source": "employee_handbook.pdf",
+      "expected_page": 2,
+      "retrieved_sources": [
+        "employee_handbook.pdf",
+        "multilingual_en_policy.pdf",
+        "company_policy.pdf",
+        "company_policy.pdf",
+        "faq.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        },
+        {
+          "source": "multilingual_en_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "faq.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 46.67,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "EN08",
+      "question": "Where can employees search for internal documents in the company portal?",
+      "language": "EN",
+      "expected_source": "user_guide.pdf",
+      "expected_page": 1,
+      "retrieved_sources": [
+        "user_guide.pdf",
+        "user_guide.pdf",
+        "security_policy.pdf",
+        "employee_handbook.pdf",
+        "company_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "user_guide.pdf",
+          "page": 1
+        },
+        {
+          "source": "user_guide.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 45.35,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "EN09",
+      "question": "How many weeks of paid parental leave does the company provide?",
+      "language": "EN",
+      "expected_source": null,
+      "expected_page": null,
+      "retrieved_sources": [
+        "employee_handbook.pdf",
+        "company_policy.pdf",
+        "employee_handbook.pdf",
+        "employee_handbook.pdf",
+        "employee_handbook.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "company_policy.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 2
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 3
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 45.46,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    },
+    {
+      "id": "EN10",
+      "question": "Does the company reimburse employees for personal parking expenses?",
+      "language": "EN",
+      "expected_source": null,
+      "expected_page": null,
+      "retrieved_sources": [
+        "multilingual_az_faq.pdf",
+        "security_policy.pdf",
+        "employee_handbook.pdf",
+        "employee_handbook.pdf",
+        "security_policy.pdf"
+      ],
+      "retrieved_pages": [
+        {
+          "source": "multilingual_az_faq.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 2
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "employee_handbook.pdf",
+          "page": 1
+        },
+        {
+          "source": "security_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_status": "success",
+      "generation_status": "not_run",
+      "judge_status": "not_run",
+      "latency_ms": 48.82,
+      "error": null,
+      "answer": null,
+      "context": "",
+      "abstained": null,
+      "judge_faithful": null,
+      "judge_reason": null
+    }
+  ]
+}
